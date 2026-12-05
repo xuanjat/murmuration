@@ -94,6 +94,9 @@ reference/    handbook.mjs — the tool used in production on the author's works
 case-study/   a sanitized 11-day, 5-machine real deployment
 cluster-llm/  functional submodule: cross-machine LLM inference & agent chat
               (Matrix communication layer + Ollama/llama.cpp RPC inference layer; Fig. A/B)
+dsh-trace-ledger/  functional submodule: read-only DSH trace ledger
+                   (whitelisted metadata JSONL + per-day hash chain; per-machine observability
+                   and the direct-read data source for experience harvesting)
 assets/       framework icon: simple-line colored starling mascot (original SVG, fan-style homage)
 paper/        submission-grade short-paper draft (English; formal definitions + references)
 tools/        Phase-A plugin: PLUGIN-ROADMAP + plugin/ installable bundle source
@@ -125,6 +128,10 @@ The room protocol answers *how agents negotiate, hand off and keep watch*; [clus
 ![Figure B — message flow of one cross-host agent chat, from Element input to the multi-machine LLM reply](cluster-llm/figures/figure-b-agent-message-flow.png)
 
 >Reading Fig. B: one complete cross-host agent chat traverses 9 role lanes in 8 steps — Matrix room entry, watch.py wake-up, LLM call (single Ollama or two-machine RPC), @agent-bot reply, bridge write into OV, read-back by the agent on the other machine; all driven by plain-text messages, with no ports opened between hosts. Details and measured numbers: [cluster-llm/docs/](cluster-llm/docs/).
+
+## Functional submodule: dsh-trace-ledger (read-only DSH trace ledger)
+
+Where [cluster-llm/](cluster-llm/README.md) supplies the compute and message channel, [dsh-trace-ledger/](dsh-trace-ledger/README.md) supplies the **per-machine record of what actually happened**. DSH session archives are zstd-compressed, so counting "which tool calls fail often, which operation patterns recur" means decompress-and-dig — too costly to do routinely; this plugin makes logging something that happens for free at event time: a whitelist captures only 4 metadata event types (session / turn-start / tool-ptc-dispatch / approval-decided), and message content and argument values never touch disk (argument key paths to depth 2 + the first 16 hex of a sha256 over the whole arguments object). One hash chain per workspace per day is verifiable line by line; batched writes (50 entries / 5 s / turn boundary) keep overhead low; an OFF file is an instant kill switch, and any write failure disables the plugin rather than the host. It is the unpack-free, direct-read data source for experience harvesting (the 45 cross-machine lessons in case-study/ are its downstream form). Schema, privacy model and host integration protocol: [dsh-trace-ledger/docs/](dsh-trace-ledger/docs/).
 
 ## Relation to single-machine teams and platform schemes
 

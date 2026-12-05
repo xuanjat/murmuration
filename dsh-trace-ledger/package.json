@@ -1,0 +1,42 @@
+{
+  "name": "dsh-trace-ledger",
+  "version": "0.1.0",
+  "description": "Read-only trace ledger for DSH: metadata-only event journal with hash chain, batched async writes, kill switch, 90-day retention. Records no message content and no argument values.",
+  "type": "module",
+  "main": "index.mjs",
+  "exports": {
+    ".": "./index.mjs",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.mjs",
+    "ledger.mjs",
+    "selftest.mjs",
+    "README.md",
+    "LICENSE",
+    "docs/"
+  ],
+  "engines": {
+    "node": "^22.19.0 || >=24"
+  },
+  "license": "MIT",
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/xuanjat/murmuration.git",
+    "directory": "dsh-trace-ledger"
+  },
+  "bugs": {
+    "url": "https://github.com/xuanjat/murmuration/issues"
+  },
+  "homepage": "https://github.com/xuanjat/murmuration/tree/main/dsh-trace-ledger#readme",
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "plugin",
+    "trace",
+    "ledger",
+    "observability",
+    "agent-analytics"
+  ]
+}

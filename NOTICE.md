@@ -2,7 +2,7 @@
 
 ## 许可划分
 
-- **代码**（`reference/`、`tools/` 及未来插件代码）：MIT，见 [LICENSE](LICENSE)。
+- **代码**（`reference/`、`tools/`、`cluster-llm/`、`dsh-trace-ledger/` 及未来插件代码）：MIT，见 [LICENSE](LICENSE)；`dsh-trace-ledger/`子树自带同条款LICENSE（版权人“dsh-trace-ledger contributors”）。
 - **文档**（`docs/`、`spec/`、`templates/`、`case-study/`、README）：CC BY 4.0（https://creativecommons.org/licenses/by/4.0/）。
 
 ## 非隶属声明

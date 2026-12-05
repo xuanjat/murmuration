@@ -1,0 +1,4 @@
+node_modules/
+.selftest-ledger/
+*.log
+.DS_Store

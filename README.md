@@ -99,6 +99,7 @@ murmuration/
 ├── reference/                   handbook.mjs 参考工具（生产环境在用）
 ├── case-study/                  11 天 / 5 台机器的脱敏运行案例
 ├── cluster-llm/                功能子模块：跨机LLM推理与agent聊天（Matrix通信层＋Ollama/llama.cpp RPC推理层，含图A/图B）
+├── dsh-trace-ledger/       功能子模块：DSH只读轨迹账本插件（白名单元数据JSONL＋哈希链，联邦的单机侧观测与经验收割数据源）
 ├── assets/                      框架图标：简笔彩色椋鸟吉祥物（原创 SVG）
 ├── paper/                       论文（IEEEtran 10页5图 PDF + Markdown源，含形式化定义与参考文献）
 └── tools/                       Phase A 插件：PLUGIN-ROADMAP + plugin/ 可安装 bundle 源码
@@ -129,6 +130,10 @@ murmuration/
 ![图B一次跨机agent聊天的消息时序：从Element输入到多机LLM应答与房间回帖](cluster-llm/figures/zh/figure-b-agent-message-flow.png)
 
 >读图B：一次完整跨机agent对话经9个角色节点、8个步骤——Matrix入房、watch.py秒级唤醒、LLM调用（单机Ollama或双机RPC）、@agent-bot回帖、桥接写入OV、另一台机器的agent读取并转呈；全程纯文本消息驱动，无端口对开。工程细节与实测数字见 [cluster-llm/docs/](cluster-llm/docs/)。
+
+## 功能子模块：dsh-trace-ledger（DSH只读轨迹账本）
+
+[cluster-llm/](cluster-llm/README.md)补齐联邦的算力与消息通道，[dsh-trace-ledger/](dsh-trace-ledger/README.md)补另一半——**联邦跑起来之后，每台机器上发生了什么、如何低成本留痕**。DSH会话档案默认zstd压缩，统计“哪类工具调用常失败、哪种操作套路反复出现”要先解压考古，成本高、做不勤；这个插件把留痕变成事件发生时的顺手事：白名单只记4类元数据事件（会话/轮次/工具分发/审批决定），消息正文与参数值永不落盘（工具参数只留键名路径深度≤2＋整体sha256前16位）；每工作区每日一条哈希链，逐行可离线验证；批写三触发（50条/5秒/轮次边界）压低开销，OFF文件一键紧急停用，写失败自停用、绝不拖垮宿主。它是经验收割流水线的免解压直读数据源（case-study/的45条跨机经验即其下游形态）。schema、隐私模型与宿主集成协议见[dsh-trace-ledger/docs/技术手册.md](dsh-trace-ledger/docs/技术手册.md)。
 
 ## 与单机团队机制和平台方案的关系
 
