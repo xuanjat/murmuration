@@ -18,7 +18,7 @@
 
 ## 📄 论文 / Paper
 
-**Murmuration: Federating LLM Agents Across Machines with Nothing but Text**（IEEEtran journal 排版，8页3图，31条参考文献）
+**Murmuration: Federating LLM Agents Across Machines with Nothing but Text**（IEEEtran journal 排版，10页5图，31条参考文献）
 → [paper/arxiv/main.pdf](paper/arxiv/main.pdf)（PDF全文）· [paper/main.md](paper/main.md)（Markdown源）
 
 受控消融（同窗拉丁方，A0单会话 vs A1房间联邦，n=3）：联邦臂makespan −34%（215.0s→141.7s，方差低3倍），代价 +1.3 turns / +57% 上下文字节/任务，校验质量持平（18/18首过），36 run零人工干预零回退：
@@ -100,7 +100,7 @@ murmuration/
 ├── case-study/                  11 天 / 5 台机器的脱敏运行案例
 ├── cluster-llm/                功能子模块：跨机LLM推理与agent聊天（Matrix通信层＋Ollama/llama.cpp RPC推理层，含图A/图B）
 ├── assets/                      框架图标：简笔彩色椋鸟吉祥物（原创 SVG）
-├── paper/                       论文（IEEEtran 8页3图 PDF + Markdown源，含形式化定义与参考文献）
+├── paper/                       论文（IEEEtran 10页5图 PDF + Markdown源，含形式化定义与参考文献）
 └── tools/                       Phase A 插件：PLUGIN-ROADMAP + plugin/ 可安装 bundle 源码
 ```
 
