@@ -103,7 +103,7 @@ Quick start: [docs/05-onboarding.md](docs/05-onboarding.md) (a new machine joins
 
 ## 📄 Paper
 
-**Murmuration: Federating LLM Agents Across Machines with Nothing but Text** (IEEEtran journal layout, 8 pages, 3 figures, 31 references)
+**Murmuration: Federating LLM Agents Across Machines with Nothing but Text** (IEEEtran journal layout, 9 pages, 3 figures, 1 table, 31 references)
 → [paper/arxiv/main.pdf](paper/arxiv/main.pdf) (full PDF) · [paper/main.md](paper/main.md) (Markdown source)
 
 Controlled ablation (same-window Latin square, A0 single-session vs A1 room-federated, n=3): the federation arm cut makespan by 34% (215.0 s → 141.7 s, 3× lower variance) at the cost of +1.3 turns / +57% context bytes per task, with verification parity (18/18 first pass) and zero interventions or fallbacks across all 36 runs:
