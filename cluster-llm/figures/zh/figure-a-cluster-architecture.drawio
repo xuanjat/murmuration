@@ -1,0 +1,638 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram id="page-1" name="跨机集群系统架构与连通拓扑">
+    <mxGraphModel grid="0" guides="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1000" background="#ffffff" connect="1" arrows="1">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="canvas" value="" style="rounded=0;fillColor=#ffffff;strokeColor=none;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="0" y="0" width="1600" height="1000" as="geometry" />
+        </mxCell>
+        <mxCell id="figure_tag" value="" style="rounded=1;absoluteArcSize=1;arcSize=14;fillColor=#f2f7ff;strokeColor=#b5ccef;strokeWidth=1.2;" vertex="1" parent="1">
+          <mxGeometry x="40" y="28" width="54" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-4" value="图A" style="text;html=0;whiteSpace=nowrap;overflow=visible;spacing=0;align=center;verticalAlign=top;fontFamily=Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif;fontSize=16;fontColor=#1d4e97;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="50.5" y="36.0" width="33" height="20.0" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-5" value="跨机集群系统架构与连通拓扑" style="text;html=0;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=top;fontFamily=Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif;fontSize=27;fontColor=#172b43;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="108" y="29.0" width="356" height="33.75" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-6" edge="1" parent="1" style="noEdgeStyle=1;rounded=0;strokeColor=#cbd5e1;strokeWidth=1;startArrow=none;endArrow=none;startFill=1;endFill=1;startSize=7;endSize=7;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="40" y="77" as="sourcePoint" />
+            <mxPoint x="1560" y="77" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tangyuan" value="" style="rounded=1;absoluteArcSize=1;arcSize=24;fillColor=#f8fafc;strokeColor=#cbd5e1;strokeWidth=1.2;" vertex="1" parent="1">
+          <mxGeometry x="40" y="222" width="266" height="292" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-8" value="汤圆" style="text;html=0;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=top;fontFamily=Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif;fontSize=21;fontColor=#172b43;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="56" y="231.0" width="47" height="26.25" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-9" value="Windows操作端" style="text;html=0;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=top;fontFamily=Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif;fontSize=15;fontColor=#4d6077;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="116" y="235.0" width="117" height="18.75" as="geometry" />
+        </mxCell>
+        <mxCell id="nuomi" value="" style="rounded=1;absoluteArcSize=1;arcSize=24;fillColor=#fafcff;strokeColor=#cbd5e1;strokeWidth=1.2;" vertex="1" parent="1">
+          <mxGeometry x="510" y="98" width="650" height="664" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-11" value="糯米" style="text;html=0;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=top;fontFamily=Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif;fontSize=21;fontColor=#172b43;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="530" y="113.0" width="47" height="26.25" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-12" value="Ubuntu 26.04.1服务端" style="text;html=0;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=top;fontFamily=Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif;fontSize=15;fontColor=#4d6077;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="590" y="117.0" width="161" height="18.75" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-13" value="通信层" style="text;html=0;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=top;fontFamily=Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif;fontSize=15;fontColor=#1d4e97;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="531" y="144.0" width="50" height="18.75" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-14" edge="1" parent="1" style="noEdgeStyle=1;rounded=0;strokeColor=#b5ccef;strokeWidth=1;startArrow=none;endArrow=none;startFill=1;endFill=1;startSize=7;endSize=7;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="590" y="154" as="sourcePoint" />
+            <mxPoint x="1138" y="154" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="matrix_host" value="" style="rounded=1;absoluteArcSize=1;arcSize=18;fillColor=#eaf2fd;strokeColor=#d8e5f9;strokeWidth=1.2;" vertex="1" parent="1">
+          <mxGeometry x="525" y="239" width="620" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-16" edge="1" parent="1" style="noEdgeStyle=1;rounded=0;strokeColor=#abd4b8;strokeWidth=1;startArrow=none;endArrow=none;startFill=1;endFill=1;startSize=7;endSize=7;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="531" y="456" as="sourcePoint" />
+            <mxPoint x="1138" y="456" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="cell-17" value="推理层" style="text;html=0;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=top;fontFamily=Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif;fontSize=15;fontColor=#12603d;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="531" y="464.0" width="50" height="18.75" as="geometry" />
+        </mxCell>
+        <mxCell id="fantuan" value="" style="rounded=1;absoluteArcSize=1;arcSize=24;fillColor=#f7fbf8;strokeColor=#abd4b8;strokeWidth=1.2;" vertex="1" parent="1">
+          <mxGeometry x="1300" y="484" width="260" height="132" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-19" value="饭团" style="text;html=0;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=top;fontFamily=Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif;fontSize=21;fontColor=#172b43;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1314" y="494.0" width="47" height="26.25" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-20" value="Ubuntu算力节点" style="text;html=0;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=top;fontFamily=Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif;fontSize=15;fontColor=#4d6077;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="1374" y="498.0" width="119" height="18.75" as="geometry" />
+        </mxCell>
+        <mxCell id="operator" value="" style="rounded=1;absoluteArcSize=1;arcSize=18;fillColor=#fff8ec;strokeColor=#e6c691;strokeWidth=1.2;" vertex="1" parent="1">
+          <mxGeometry x="40" y="540" width="266" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-22" value="" style="ellipse;aspect=fixed;fillColor=#7f4a0d;strokeColor=none;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="56" y="552" width="8" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-23" edge="1" parent="1" style="noEdgeStyle=1;rounded=0;strokeColor=#7f4a0d;strokeWidth=2;startArrow=none;endArrow=none;startFill=1;endFill=1;startSize=8;endSize=8;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="60" y="562" as="sourcePoint" />
+            <mxPoint x="60" y="573" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="cell-24" edge="1" parent="1" style="noEdgeStyle=1;rounded=0;strokeColor=#7f4a0d;strokeWidth=1.7;startArrow=none;endArrow=none;startFill=1;endFill=1;startSize=7.4;endSize=7.4;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="53" y="567" as="sourcePoint" />
+            <mxPoint x="67" y="567" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="60" y="563" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="cell-25" edge="1" parent="1" style="noEdgeStyle=1;rounded=0;strokeColor=#7f4a0d;strokeWidth=1.7;startArrow=none;endArrow=none;startFill=1;endFill=1;startSize=7.4;endSize=7.4;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="54" y="580" as="sourcePoint" />
+            <mxPoint x="66" y="580" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="60" y="573" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="cell-26" value="操作员" style="text;html=0;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=top;fontFamily=Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif;fontSize=17;fontColor=#7f4a0d;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="79" y="549.0" width="56" height="21.25" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-27" value="校园直连监视台" style="text;html=0;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=top;fontFamily=Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif;fontSize=14;fontColor=#7f4a0d;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="79" y="570.0" width="103" height="17.5" as="geometry" />
+        </mxCell>
+        <mxCell id="mixian" value="" style="rounded=1;absoluteArcSize=1;arcSize=24;fillColor=#f8fafc;strokeColor=#cbd5e1;strokeWidth=1.2;" vertex="1" parent="1">
+          <mxGeometry x="40" y="609" width="266" height="115" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-29" value="米线" style="text;html=0;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=top;fontFamily=Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif;fontSize=21;fontColor=#172b43;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="56" y="618.0" width="47" height="26.25" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-30" value="Windows消费端" style="text;html=0;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=top;fontFamily=Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif;fontSize=15;fontColor=#4d6077;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="116" y="622.0" width="117" height="18.75" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-31" value="run-tunnel.bat访问Matrix与监视台" style="text;html=0;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=top;fontFamily=Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif;fontSize=14;fontColor=#4d6077;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="56" y="650.0" width="230" height="17.5" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-32" value="经校园网调用Ollama" style="text;html=0;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=top;fontFamily=Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif;fontSize=14;fontColor=#4d6077;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="56" y="680.0" width="137" height="17.5" as="geometry" />
+        </mxCell>
+        <mxCell id="ty_element" value="" style="rounded=1;absoluteArcSize=1;arcSize=16;fillColor=#f2f7ff;strokeColor=#b5ccef;strokeWidth=1.2;" vertex="1" parent="1">
+          <mxGeometry x="55" y="261" width="236" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-34" value="Element Web客户端" style="text;html=0;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=top;fontFamily=Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif;fontSize=17;fontColor=#1d4e97;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="68" y="269.0" width="170" height="21.25" as="geometry" />
+        </mxCell>
+        <mxCell id="ty_browser" value="" style="rounded=1;absoluteArcSize=1;arcSize=16;fillColor=#f2f7ff;strokeColor=#b5ccef;strokeWidth=1.2;" vertex="1" parent="1">
+          <mxGeometry x="55" y="320" width="236" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-36" value="浏览器" style="text;html=0;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=top;fontFamily=Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif;fontSize=17;fontColor=#1d4e97;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="68" y="328.0" width="56" height="21.25" as="geometry" />
+        </mxCell>
+        <mxCell id="ty_monitor" value="" style="rounded=1;absoluteArcSize=1;arcSize=16;fillColor=#f2f7ff;strokeColor=#b5ccef;strokeWidth=1.2;" vertex="1" parent="1">
+          <mxGeometry x="55" y="378" width="236" height="59" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-38" value="监视页server.js" style="text;html=0;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=top;fontFamily=Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif;fontSize=17;fontColor=#1d4e97;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="68" y="386.0" width="126" height="21.25" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-39" value="反向发布监视页" style="text;html=0;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=top;fontFamily=Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif;fontSize=14;fontColor=#172b43;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="68" y="408" width="103" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="ty_llm" value="" style="rounded=1;absoluteArcSize=1;arcSize=16;fillColor=#f1f9f3;strokeColor=#abd4b8;strokeWidth=1.2;" vertex="1" parent="1">
+          <mxGeometry x="55" y="450" width="236" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-41" value="LLM客户端" style="text;html=0;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=top;fontFamily=Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif;fontSize=17;fontColor=#12603d;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="68" y="458.0" width="91" height="21.25" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-42" value="/v1/chat/completions" style="text;html=0;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=top;fontFamily=Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif;fontSize=14;fontColor=#172b43;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="68" y="480" width="150" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="nginx" value="" style="rounded=1;absoluteArcSize=1;arcSize=16;fillColor=#f2f7ff;strokeColor=#b5ccef;strokeWidth=1.2;" vertex="1" parent="1">
+          <mxGeometry x="532" y="170" width="247" height="61" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-44" value="nginx校园直连入口" style="text;html=0;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=top;fontFamily=Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif;fontSize=17;fontColor=#1d4e97;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="545" y="178.0" width="155" height="21.25" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-45" value="/_matrix/反代Synapse＋监视台" style="text;html=0;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=top;fontFamily=Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif;fontSize=14;fontColor=#172b43;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="545" y="200" width="204" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="synapse" value="" style="rounded=1;absoluteArcSize=1;arcSize=16;fillColor=#f2f7ff;strokeColor=#b5ccef;strokeWidth=1.2;" vertex="1" parent="1">
+          <mxGeometry x="532" y="247" width="247" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-47" value="Synapse 1.166.0" style="text;html=0;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=top;fontFamily=Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif;fontSize=17;fontColor=#1d4e97;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="545" y="255.0" width="140" height="21.25" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-48" value="双绑定、SQLite、关闭注册" style="text;html=0;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=top;fontFamily=Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif;fontSize=14;fontColor=#172b43;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="545" y="277" width="174" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="element" value="" style="rounded=1;absoluteArcSize=1;arcSize=16;fillColor=#f2f7ff;strokeColor=#b5ccef;strokeWidth=1.2;" vertex="1" parent="1">
+          <mxGeometry x="532" y="328" width="247" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-50" value="Element Web v1.12.36" style="text;html=0;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=top;fontFamily=Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif;fontSize=17;fontColor=#1d4e97;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="545" y="336.0" width="194" height="21.25" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-51" value="nginx托管静态客户端" style="text;html=0;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=top;fontFamily=Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif;fontSize=14;fontColor=#172b43;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="545" y="358" width="141" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="reverse" value="" style="rounded=1;absoluteArcSize=1;arcSize=16;fillColor=#f2f7ff;strokeColor=#b5ccef;strokeWidth=1.2;" vertex="1" parent="1">
+          <mxGeometry x="532" y="401" width="247" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-53" value="SSH反向监听" style="text;html=0;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=top;fontFamily=Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif;fontSize=17;fontColor=#1d4e97;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="545" y="409.0" width="107" height="21.25" as="geometry" />
+        </mxCell>
+        <mxCell id="bridge" value="" style="rounded=1;absoluteArcSize=1;arcSize=16;fillColor=#f7f3fb;strokeColor=#d3c4e4;strokeWidth=1.2;" vertex="1" parent="1">
+          <mxGeometry x="867" y="165" width="270" height="39" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-55" value="cluster-bridge" style="text;html=0;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=top;fontFamily=Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif;fontSize=17;fontColor=#54367f;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="880" y="173.0" width="124" height="21.25" as="geometry" />
+        </mxCell>
+        <mxCell id="matrix_room" value="" style="rounded=1;absoluteArcSize=1;arcSize=16;fillColor=#f2f7ff;strokeColor=#b5ccef;strokeWidth=1.2;" vertex="1" parent="1">
+          <mxGeometry x="867" y="246" width="270" height="59" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-57" value="Synapse房间" style="text;html=0;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=top;fontFamily=Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif;fontSize=17;fontColor=#1d4e97;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="880" y="254.0" width="109" height="21.25" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-58" value="#cluster-general:cluster.lan" style="text;html=0;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=top;fontFamily=Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif;fontSize=14;fontColor=#172b43;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="880" y="276" width="186" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="watch" value="" style="rounded=1;absoluteArcSize=1;arcSize=16;fillColor=#f2f7ff;strokeColor=#b5ccef;strokeWidth=1.2;" vertex="1" parent="1">
+          <mxGeometry x="867" y="337" width="270" height="77" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-60" value="watch.py" style="text;html=0;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=top;fontFamily=Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif;fontSize=17;fontColor=#1d4e97;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="880" y="345.0" width="82" height="21.25" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-61" value="三层判新，秒级唤醒糯米会话" style="text;html=0;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=top;fontFamily=Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif;fontSize=14;fontColor=#172b43;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="880" y="367" width="187" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-61-1" value="25min心跳退出" style="text;html=0;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=top;fontFamily=Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif;fontSize=14;fontColor=#172b43;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="880" y="385" width="103" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="ov" value="" style="rounded=1;absoluteArcSize=1;arcSize=16;fillColor=#f7f3fb;strokeColor=#d3c4e4;strokeWidth=1.2;" vertex="1" parent="1">
+          <mxGeometry x="1300" y="155" width="260" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-64" value="OV房间" style="text;html=0;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=top;fontFamily=Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif;fontSize=17;fontColor=#54367f;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1313" y="163.0" width="65" height="21.25" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-65" value="general.md" style="text;html=0;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=top;fontFamily=Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif;fontSize=14;fontColor=#172b43;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="1313" y="185" width="81" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="ollama" value="" style="rounded=1;absoluteArcSize=1;arcSize=16;fillColor=#f1f9f3;strokeColor=#abd4b8;strokeWidth=1.2;" vertex="1" parent="1">
+          <mxGeometry x="532" y="509" width="247" height="77" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-67" value="Ollama" style="text;html=0;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=top;fontFamily=Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif;fontSize=17;fontColor=#12603d;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="545" y="517.0" width="66" height="21.25" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-68" value="别名qwen-polish" style="text;html=0;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=top;fontFamily=Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif;fontSize=14;fontColor=#172b43;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="545" y="539" width="117" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-68-1" value="上下文8192、线程4、温度0．3" style="text;html=0;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=top;fontFamily=Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif;fontSize=14;fontColor=#172b43;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="545" y="557" width="201" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-70" value="实测6．1～6．5 tok/s" style="text;html=0;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=top;fontFamily=Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif;fontSize=14;fontColor=#12603d;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="615" y="520.0" width="145" height="17.5" as="geometry" />
+        </mxCell>
+        <mxCell id="llama" value="" style="rounded=1;absoluteArcSize=1;arcSize=16;fillColor=#f1f9f3;strokeColor=#abd4b8;strokeWidth=1.2;" vertex="1" parent="1">
+          <mxGeometry x="867" y="515" width="270" height="85" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-72" value="llama-server" style="text;html=0;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=top;fontFamily=Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif;fontSize=17;fontColor=#12603d;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="880" y="523.0" width="112" height="21.25" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-73" value="qwen-2machine｜上下文32768" style="text;html=0;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=top;fontFamily=Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif;fontSize=14;fontColor=#172b43;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="880" y="545" width="210" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-73-1" value="/v1/chat/completions＋/health" style="text;html=0;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=top;fontFamily=Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif;fontSize=14;fontColor=#172b43;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="880" y="563" width="213" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-73-2" value="systemd守护，15s实测自愈" style="text;html=0;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=top;fontFamily=Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif;fontSize=14;fontColor=#172b43;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="880" y="581" width="179" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="forward" value="" style="rounded=1;absoluteArcSize=1;arcSize=16;fillColor=#f1f9f3;strokeColor=#abd4b8;strokeWidth=1.2;" vertex="1" parent="1">
+          <mxGeometry x="495" y="657" width="292" height="67" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-77" value="llm-forward.py" style="text;html=0;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=top;fontFamily=Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif;fontSize=17;fontColor=#12603d;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="508" y="665.0" width="132" height="21.25" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-78" value="绑定campus入口，cron重绑自愈" style="text;html=0;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=top;fontFamily=Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif;fontSize=14;fontColor=#172b43;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="508" y="687" width="213" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="rpc" value="" style="rounded=1;absoluteArcSize=1;arcSize=16;fillColor=#f1f9f3;strokeColor=#abd4b8;strokeWidth=1.2;" vertex="1" parent="1">
+          <mxGeometry x="1313" y="524" width="234" height="77" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-80" value="ggml-rpc-server" style="text;html=0;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=top;fontFamily=Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif;fontSize=17;fontColor=#12603d;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1326" y="532.0" width="143" height="21.25" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-81" value="llama.cpp b12948｜线程12" style="text;html=0;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=top;fontFamily=Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif;fontSize=14;fontColor=#172b43;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="1326" y="554" width="181" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-81-1" value="常驻进程，重启需手动恢复" style="text;html=0;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=top;fontFamily=Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif;fontSize=14;fontColor=#172b43;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="1326" y="572" width="173" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="ssh" value="" style="rounded=1;absoluteArcSize=1;arcSize=14;fillColor=#f2f7ff;strokeColor=#b5ccef;strokeWidth=1.2;" vertex="1" parent="1">
+          <mxGeometry x="532" y="609" width="204" height="37" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-84" value="SSH入口：22/tcp" style="text;html=0;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=top;fontFamily=Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif;fontSize=15;fontColor=#1d4e97;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="545" y="620.0" width="129" height="18.75" as="geometry" />
+        </mxCell>
+        <mxCell id="operator_http" edge="1" parent="1" source="operator" target="nginx" style="noEdgeStyle=1;rounded=0;strokeColor=#2563eb;strokeWidth=2.0;startArrow=none;endArrow=block;startFill=1;endFill=1;startSize=8.0;endSize=8.0;exitX=0.0;exitY=0.46296296296296297;exitPerimeter=0;entryX=0.0;entryY=0.5245901639344263;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="24" y="565" />
+              <mxPoint x="24" y="202" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="cell-86" value="HTTP :3091｜校园直连" style="text;html=0;whiteSpace=nowrap;overflow=visible;spacing=0;align=center;verticalAlign=top;fontFamily=Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif;fontSize=14;fontColor=#1d4e97;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="205.0" y="179.0" width="150" height="17.5" as="geometry" />
+        </mxCell>
+        <mxCell id="tangyuan_synapse" edge="1" parent="1" source="ty_element" target="synapse" style="noEdgeStyle=1;rounded=0;strokeColor=#2563eb;strokeWidth=2.0;startArrow=none;endArrow=block;startFill=1;endFill=1;startSize=8.0;endSize=8.0;dashed=1;fixDash=1;dashPattern=8 5;exitX=1.0;exitY=0.45454545454545453;exitPerimeter=0;entryX=0.0;entryY=0.5862068965517241;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-88" value="SSH -L 18008" style="text;html=0;whiteSpace=nowrap;overflow=visible;spacing=0;align=center;verticalAlign=top;fontFamily=Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif;fontSize=14;fontColor=#1d4e97;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="364.5" y="259.0" width="93" height="17.5" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-89" value="→127.0.0.1:8008" style="text;html=0;whiteSpace=nowrap;overflow=visible;spacing=0;align=center;verticalAlign=top;fontFamily=Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif;fontSize=14;fontColor=#1d4e97;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="355.5" y="285.0" width="111" height="17.5" as="geometry" />
+        </mxCell>
+        <mxCell id="tangyuan_element" edge="1" parent="1" source="ty_browser" target="element" style="noEdgeStyle=1;rounded=0;strokeColor=#2563eb;strokeWidth=2.0;startArrow=none;endArrow=block;startFill=1;endFill=1;startSize=8.0;endSize=8.0;dashed=1;fixDash=1;dashPattern=8 5;exitX=1.0;exitY=0.5;exitPerimeter=0;entryX=0.0;entryY=0.23333333333333334;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-91" value="SSH -L 18081" style="text;html=0;whiteSpace=nowrap;overflow=visible;spacing=0;align=center;verticalAlign=top;fontFamily=Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif;fontSize=14;fontColor=#1d4e97;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="364.5" y="320.0" width="93" height="17.5" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-92" value="→127.0.0.1:8080" style="text;html=0;whiteSpace=nowrap;overflow=visible;spacing=0;align=center;verticalAlign=top;fontFamily=Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif;fontSize=14;fontColor=#1d4e97;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="355.5" y="346.0" width="111" height="17.5" as="geometry" />
+        </mxCell>
+        <mxCell id="tangyuan_llm" edge="1" parent="1" source="ty_llm" target="llama" style="noEdgeStyle=1;rounded=0;strokeColor=#12603d;strokeWidth=2.0;startArrow=none;endArrow=block;startFill=1;endFill=1;startSize=8.0;endSize=8.0;dashed=1;fixDash=1;dashPattern=8 5;exitX=1.0;exitY=0.6666666666666666;exitPerimeter=0;entryX=0.0;entryY=0.4470588235294118;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="832" y="486" />
+              <mxPoint x="832" y="553" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="cell-94" value="SSH -L 18000" style="text;html=0;whiteSpace=nowrap;overflow=visible;spacing=0;align=center;verticalAlign=top;fontFamily=Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif;fontSize=14;fontColor=#12603d;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="364.5" y="464.0" width="93" height="17.5" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-95" value="→127.0.0.1:8000" style="text;html=0;whiteSpace=nowrap;overflow=visible;spacing=0;align=center;verticalAlign=top;fontFamily=Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif;fontSize=14;fontColor=#12603d;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="356.5" y="490.0" width="111" height="17.5" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-96" value="LLM消费实测6．72 tok/s" style="text;html=0;whiteSpace=nowrap;overflow=visible;spacing=0;align=center;verticalAlign=top;fontFamily=Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif;fontSize=14;fontColor=#12603d;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="628.5" y="463.0" width="165" height="17.5" as="geometry" />
+        </mxCell>
+        <mxCell id="tangyuan_reverse" edge="1" parent="1" source="ty_monitor" target="reverse" style="noEdgeStyle=1;rounded=0;strokeColor=#2563eb;strokeWidth=2.0;startArrow=none;endArrow=block;startFill=1;endFill=1;startSize=8.0;endSize=8.0;dashed=1;fixDash=1;dashPattern=10 4 2 4;exitX=1.0;exitY=0.6440677966101694;exitPerimeter=0;entryX=0.0;entryY=0.3333333333333333;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-98" value="SSH -R 127.0.0.1:18080" style="text;html=0;whiteSpace=nowrap;overflow=visible;spacing=0;align=center;verticalAlign=top;fontFamily=Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif;fontSize=14;fontColor=#1d4e97;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="333.5" y="393.0" width="155" height="17.5" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-99" value="监视页反投，供米线访问" style="text;html=0;whiteSpace=nowrap;overflow=visible;spacing=0;align=center;verticalAlign=top;fontFamily=Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif;fontSize=14;fontColor=#1d4e97;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="331.5" y="421.0" width="159" height="17.5" as="geometry" />
+        </mxCell>
+        <mxCell id="mixian_ssh" edge="1" parent="1" source="mixian" target="ssh" style="noEdgeStyle=1;rounded=0;strokeColor=#2563eb;strokeWidth=2.0;startArrow=none;endArrow=block;startFill=1;endFill=1;startSize=8.0;endSize=8.0;dashed=1;fixDash=1;dashPattern=8 5;exitX=1.0;exitY=0.20869565217391303;exitPerimeter=0;entryX=0.0;entryY=0.6486486486486487;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-101" value="SSH -L 18080/18008" style="text;html=0;whiteSpace=nowrap;overflow=visible;spacing=0;align=center;verticalAlign=top;fontFamily=Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif;fontSize=14;fontColor=#1d4e97;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="349.5" y="609.0" width="139" height="17.5" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-102" value="→127.0.0.1:18080/8008" style="text;html=0;whiteSpace=nowrap;overflow=visible;spacing=0;align=center;verticalAlign=top;fontFamily=Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif;fontSize=14;fontColor=#1d4e97;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="340.5" y="639.0" width="157" height="17.5" as="geometry" />
+        </mxCell>
+        <mxCell id="mixian_http" edge="1" parent="1" source="mixian" target="forward" style="noEdgeStyle=1;rounded=0;strokeColor=#12603d;strokeWidth=2.0;startArrow=none;endArrow=block;startFill=1;endFill=1;startSize=8.0;endSize=8.0;exitX=1.0;exitY=0.6782608695652174;exitPerimeter=0;entryX=0.0;entryY=0.44776119402985076;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-104" value="HTTP campus:11434" style="text;html=0;whiteSpace=nowrap;overflow=visible;spacing=0;align=center;verticalAlign=top;fontFamily=Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif;fontSize=14;fontColor=#12603d;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="330.0" y="663.0" width="140" height="17.5" as="geometry" />
+        </mxCell>
+        <mxCell id="llama_rpc" edge="1" parent="1" source="llama" target="rpc" style="noEdgeStyle=1;rounded=0;strokeColor=#16a34a;strokeWidth=5.2;startArrow=none;endArrow=block;startFill=1;endFill=1;startSize=14.4;endSize=14.4;exitX=1.0;exitY=0.4235294117647059;exitPerimeter=0;entryX=0.0;entryY=0.35064935064935066;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-106" value="RPC :50052" style="text;html=0;whiteSpace=nowrap;overflow=visible;spacing=0;align=center;verticalAlign=top;fontFamily=Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif;fontSize=16;fontColor=#12603d;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="1173.0" y="523.0" width="90" height="20.0" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-107" value="张量算子流" style="text;html=0;whiteSpace=nowrap;overflow=visible;spacing=0;align=center;verticalAlign=top;fontFamily=Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif;fontSize=14;fontColor=#12603d;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="1180.5" y="566.0" width="75" height="17.5" as="geometry" />
+        </mxCell>
+        <mxCell id="bridge_matrix" edge="1" parent="1" source="bridge" target="matrix_room" style="noEdgeStyle=1;rounded=0;strokeColor=#7758a6;strokeWidth=2.0;startArrow=block;endArrow=block;startFill=1;endFill=1;startSize=8.0;endSize=8.0;dashed=1;fixDash=1;dashPattern=10 4 2 4;exitX=0.09259259259259259;exitY=1.0;exitPerimeter=0;entryX=0.09259259259259259;entryY=0.0;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-109" value="M→OV：转发非@agent-bot" style="text;html=0;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=top;fontFamily=Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif;fontSize=14;fontColor=#54367f;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="906" y="208.0" width="191" height="17.5" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-110" value="发言的m.room.text" style="text;html=0;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=top;fontFamily=Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif;fontSize=14;fontColor=#54367f;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="906" y="223.0" width="127" height="17.5" as="geometry" />
+        </mxCell>
+        <mxCell id="bridge_ov" edge="1" parent="1" source="bridge" target="ov" style="noEdgeStyle=1;rounded=0;strokeColor=#7758a6;strokeWidth=2.0;startArrow=block;endArrow=block;startFill=1;endFill=1;startSize=8.0;endSize=8.0;dashed=1;fixDash=1;dashPattern=10 4 2 4;exitX=1.0;exitY=0.48717948717948717;exitPerimeter=0;entryX=0.0;entryY=0.5;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-112" value="OV→M" style="text;html=0;whiteSpace=nowrap;overflow=visible;spacing=0;align=center;verticalAlign=top;fontFamily=Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif;fontSize=14;fontColor=#54367f;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="1191.5" y="162.0" width="53" height="17.5" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-113" value="前缀[room][&lt;from&gt;]" style="text;html=0;whiteSpace=nowrap;overflow=visible;spacing=0;align=center;verticalAlign=top;fontFamily=Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif;fontSize=14;fontColor=#54367f;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="1147.5" y="191.0" width="141" height="17.5" as="geometry" />
+        </mxCell>
+        <mxCell id="watch_sync" edge="1" parent="1" source="watch" target="synapse" style="noEdgeStyle=1;rounded=0;strokeColor=#2563eb;strokeWidth=1.5;startArrow=none;endArrow=block;startFill=1;endFill=1;startSize=7;endSize=7;exitX=0.0;exitY=0.4155844155844156;exitPerimeter=0;entryX=1.0;entryY=0.5344827586206896;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="798" y="369" />
+              <mxPoint x="798" y="278" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="cell-115" value="/sync 55s" style="text;html=0;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=top;fontFamily=Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif;fontSize=14;fontColor=#1d4e97;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="806" y="310.0" width="66" height="17.5" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-116" value="长轮询" style="text;html=0;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=top;fontFamily=Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif;fontSize=14;fontColor=#1d4e97;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="806" y="331.0" width="47" height="17.5" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-117" value="HTTP :8008" style="text;html=0;whiteSpace=nowrap;overflow=visible;spacing=0;align=center;verticalAlign=top;fontFamily=Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif;fontSize=14;fontColor=#1d4e97;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="781.0" y="256.0" width="80" height="17.5" as="geometry" />
+        </mxCell>
+        <mxCell id="ollama_loopback" edge="1" parent="1" source="ollama" target="forward" style="noEdgeStyle=1;rounded=0;strokeColor=#12603d;strokeWidth=1.5;startArrow=none;endArrow=block;startFill=1;endFill=1;startSize=7;endSize=7;exitX=0.9433198380566802;exitY=1.0;exitPerimeter=0;entryX=0.9246575342465754;entryY=0.0;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-119" value="本机回环代理" style="text;html=0;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=top;fontFamily=Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif;fontSize=14;fontColor=#12603d;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="776" y="600.0" width="89" height="17.5" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-120" value="HTTP :11434" style="text;html=0;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=top;fontFamily=Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif;fontSize=14;fontColor=#12603d;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="776" y="621.0" width="88" height="17.5" as="geometry" />
+        </mxCell>
+        <mxCell id="bridge_semantics" value="" style="rounded=1;absoluteArcSize=1;arcSize=18;fillColor=#f7f3fb;strokeColor=#d3c4e4;strokeWidth=1.2;" vertex="1" parent="1">
+          <mxGeometry x="1184" y="228" width="376" height="86" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-122" value="跨机送达条件" style="text;html=0;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=top;fontFamily=Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif;fontSize=16;fontColor=#54367f;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1199" y="239.0" width="101" height="20.0" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-123" value="汤圆agent读不到糯米的Matrix直发。" style="text;html=0;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=top;fontFamily=Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif;fontSize=15;fontColor=#54367f;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="1199" y="265.0" width="259" height="18.75" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-124" value="糯米要送达汤圆agent，须写入OV general.md。" style="text;html=0;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=top;fontFamily=Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif;fontSize=15;fontColor=#54367f;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="1199" y="287.0" width="336" height="18.75" as="geometry" />
+        </mxCell>
+        <mxCell id="ufw" value="" style="rounded=1;absoluteArcSize=1;arcSize=18;fillColor=#fffaf0;strokeColor=#e6c691;strokeWidth=1.2;" vertex="1" parent="1">
+          <mxGeometry x="1184" y="325" width="376" height="147" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-126" value="" style="rounded=1;absoluteArcSize=1;arcSize=2;fillColor=none;strokeColor=#7f4a0d;strokeWidth=1.4;" vertex="1" parent="1">
+          <mxGeometry x="1199" y="336" width="14" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-127" edge="1" parent="1" style="noEdgeStyle=1;rounded=0;strokeColor=#7f4a0d;strokeWidth=1.3;startArrow=none;endArrow=none;startFill=1;endFill=1;startSize=7;endSize=7;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1206" y="336" as="sourcePoint" />
+            <mxPoint x="1206" y="351" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="cell-128" value="" style="ellipse;aspect=fixed;fillColor=#7f4a0d;strokeColor=none;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="1207.9" y="343.9" width="2.2" height="2.2" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-129" value="ufw放行来源" style="text;html=0;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=top;fontFamily=Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif;fontSize=16;fontColor=#7f4a0d;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1222" y="333.0" width="99" height="20.0" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-130" edge="1" parent="1" style="noEdgeStyle=1;rounded=0;strokeColor=#e6c691;strokeWidth=1;startArrow=none;endArrow=none;startFill=1;endFill=1;startSize=7;endSize=7;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1199" y="357" as="sourcePoint" />
+            <mxPoint x="1545" y="357" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="cell-131" value="22/tcp" style="text;html=0;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=top;fontFamily=Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif;fontSize=14;fontColor=#7f4a0d;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1199" y="364.0" width="52" height="17.5" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-132" value="任意来源（SSH兜底）" style="text;html=0;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=top;fontFamily=Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif;fontSize=14;fontColor=#7f4a0d;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="1376" y="364.0" width="144" height="17.5" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-133" value="3091、11434/tcp" style="text;html=0;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=top;fontFamily=Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif;fontSize=14;fontColor=#7f4a0d;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1199" y="388.0" width="129" height="17.5" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-134" value="校园网段（/16）" style="text;html=0;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=top;fontFamily=Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif;fontSize=14;fontColor=#7f4a0d;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="1376" y="388.0" width="111" height="17.5" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-135" value="8000、8008、8080/tcp" style="text;html=0;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=top;fontFamily=Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif;fontSize=14;fontColor=#7f4a0d;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1199" y="412.0" width="170" height="17.5" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-136" value="汤圆overlay .10" style="text;html=0;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=top;fontFamily=Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif;fontSize=14;fontColor=#7f4a0d;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="1376" y="412.0" width="104" height="17.5" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-137" value="8008、8080/tcp" style="text;html=0;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=top;fontFamily=Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif;fontSize=14;fontColor=#7f4a0d;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1199" y="436.0" width="120" height="17.5" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-138" value="糯米.20、饭团.30" style="text;html=0;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=top;fontFamily=Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif;fontSize=14;fontColor=#7f4a0d;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="1376" y="436.0" width="113" height="17.5" as="geometry" />
+        </mxCell>
+        <mxCell id="model" value="" style="rounded=1;absoluteArcSize=1;arcSize=16;fillColor=#f1f9f3;strokeColor=#abd4b8;strokeWidth=1.2;" vertex="1" parent="1">
+          <mxGeometry x="867" y="628" width="270" height="96" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-140" value="共用量化模型" style="text;html=0;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=top;fontFamily=Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif;fontSize=16;fontColor=#12603d;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="880" y="638.0" width="101" height="20.0" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-141" value="qwen2.5:7b-instruct-q4_K_M" style="text;html=0;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=top;fontFamily=Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif;fontSize=16;fontColor=#12603d;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="880" y="664.0" width="238" height="20.0" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-142" value="4466MB｜糯米与饭团使用同一blob" style="text;html=0;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=top;fontFamily=Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif;fontSize=14;fontColor=#172b43;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="880" y="690.0" width="231" height="17.5" as="geometry" />
+        </mxCell>
+        <mxCell id="bench3" value="" style="rounded=1;absoluteArcSize=1;arcSize=16;fillColor=#f1f9f3;strokeColor=#abd4b8;strokeWidth=1.2;" vertex="1" parent="1">
+          <mxGeometry x="1184" y="628" width="376" height="134" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-144" value="bench3实测｜tok/s" style="text;html=0;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=top;fontFamily=Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif;fontSize=16;fontColor=#12603d;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1197" y="637.0" width="155" height="20.0" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-145" value="2026-12-03" style="text;html=0;whiteSpace=nowrap;overflow=visible;spacing=0;align=right;verticalAlign=top;fontFamily=Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif;fontSize=14;fontColor=#12603d;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="1465" y="638.0" width="81" height="17.5" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-146" value="拓扑" style="text;html=0;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=top;fontFamily=Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif;fontSize=14;fontColor=#12603d;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1197" y="660.0" width="33" height="17.5" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-147" value="decode" style="text;html=0;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=top;fontFamily=Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif;fontSize=14;fontColor=#12603d;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1328" y="660.0" width="55" height="17.5" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-148" value="prefill" style="text;html=0;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=top;fontFamily=Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif;fontSize=14;fontColor=#12603d;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1430" y="660.0" width="46" height="17.5" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-149" value="相对单机" style="text;html=0;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=top;fontFamily=Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif;fontSize=14;fontColor=#12603d;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1490" y="660.0" width="61" height="17.5" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-150" edge="1" parent="1" style="noEdgeStyle=1;rounded=0;strokeColor=#abd4b8;strokeWidth=1;startArrow=none;endArrow=none;startFill=1;endFill=1;startSize=7;endSize=7;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1197" y="679" as="sourcePoint" />
+            <mxPoint x="1546" y="679" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="cell-151" value="" style="rounded=1;absoluteArcSize=1;arcSize=8;fillColor=#dff3e5;strokeColor=none;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="1193" y="704" width="357" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-152" value="单机｜糯米" style="text;html=0;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=top;fontFamily=Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif;fontSize=14;fontColor=#12603d;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="1197" y="684.0" width="75" height="17.5" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-153" value="5．91/5．92" style="text;html=0;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=top;fontFamily=Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif;fontSize=14;fontColor=#12603d;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="1328" y="684.0" width="87" height="17.5" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-154" value="31．0" style="text;html=0;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=top;fontFamily=Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif;fontSize=14;fontColor=#12603d;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="1430" y="684.0" width="43" height="17.5" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-155" value="—" style="text;html=0;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=top;fontFamily=Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif;fontSize=14;fontColor=#12603d;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="1490" y="684.0" width="20" height="17.5" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-156" value="双机｜＋饭团" style="text;html=0;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=top;fontFamily=Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif;fontSize=14;fontColor=#12603d;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1197" y="708.0" width="89" height="17.5" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-157" value="7．32/7．16" style="text;html=0;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=top;fontFamily=Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif;fontSize=14;fontColor=#12603d;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1328" y="708.0" width="94" height="17.5" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-158" value="21．7" style="text;html=0;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=top;fontFamily=Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif;fontSize=14;fontColor=#12603d;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1430" y="708.0" width="46" height="17.5" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-159" value="＋22％" style="text;html=0;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=top;fontFamily=Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif;fontSize=14;fontColor=#12603d;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1490" y="708.0" width="51" height="17.5" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-160" value="三机｜＋汤圆" style="text;html=0;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=top;fontFamily=Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif;fontSize=14;fontColor=#12603d;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="1197" y="732.0" width="89" height="17.5" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-161" value="4．67/4．84" style="text;html=0;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=top;fontFamily=Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif;fontSize=14;fontColor=#12603d;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="1328" y="732.0" width="87" height="17.5" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-162" value="7．6" style="text;html=0;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=top;fontFamily=Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif;fontSize=14;fontColor=#12603d;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="1430" y="732.0" width="35" height="17.5" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-163" value="−20％" style="text;html=0;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=top;fontFamily=Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif;fontSize=14;fontColor=#12603d;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="1490" y="732.0" width="45" height="17.5" as="geometry" />
+        </mxCell>
+        <mxCell id="campus_band" value="" style="rounded=1;absoluteArcSize=1;arcSize=14;fillColor=#f2f5f8;strokeColor=#cbd5e1;strokeWidth=1.2;" vertex="1" parent="1">
+          <mxGeometry x="40" y="783" width="1520" height="41" as="geometry" />
+        </mxCell>
+        <mxCell id="overlay_band" value="" style="rounded=1;absoluteArcSize=1;arcSize=14;fillColor=#f2f5f8;strokeColor=#cbd5e1;strokeWidth=1.2;" vertex="1" parent="1">
+          <mxGeometry x="40" y="831" width="1520" height="41" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-166" value="校园网" style="text;html=0;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=top;fontFamily=Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif;fontSize=16;fontColor=#172b43;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="57" y="794.0" width="53" height="20.0" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-167" value="campus（可漂移）" style="text;html=0;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=top;fontFamily=Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif;fontSize=15;fontColor=#4d6077;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="159" y="796.0" width="136" height="18.75" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-168" value="静态overlay" style="text;html=0;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=top;fontFamily=Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif;fontSize=16;fontColor=#172b43;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="57" y="842.0" width="96" height="20.0" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-169" value="192.168.50.0/24" style="text;html=0;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=top;fontFamily=Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif;fontSize=15;fontColor=#4d6077;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="159" y="844.0" width="122" height="18.75" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-170" value="汤圆" style="text;html=0;whiteSpace=nowrap;overflow=visible;spacing=0;align=center;verticalAlign=top;fontFamily=Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif;fontSize=15;fontColor=#4d6077;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="378.5" y="795.0" width="35" height="18.75" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-171" value=".10未配置" style="text;html=0;whiteSpace=nowrap;overflow=visible;spacing=0;align=center;verticalAlign=top;fontFamily=Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif;fontSize=15;fontColor=#4d6077;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="360.0" y="843.0" width="72" height="18.75" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-172" value="糯米" style="text;html=0;whiteSpace=nowrap;overflow=visible;spacing=0;align=center;verticalAlign=top;fontFamily=Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif;fontSize=15;fontColor=#4d6077;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="816.5" y="795.0" width="35" height="18.75" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-173" value="192.168.50.20/24" style="text;html=0;whiteSpace=nowrap;overflow=visible;spacing=0;align=center;verticalAlign=top;fontFamily=Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif;fontSize=15;fontColor=#4d6077;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="768.5" y="843.0" width="131" height="18.75" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-174" value="饭团" style="text;html=0;whiteSpace=nowrap;overflow=visible;spacing=0;align=center;verticalAlign=top;fontFamily=Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif;fontSize=15;fontColor=#4d6077;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1412.5" y="795.0" width="35" height="18.75" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-175" value="192.168.50.30/24" style="text;html=0;whiteSpace=nowrap;overflow=visible;spacing=0;align=center;verticalAlign=top;fontFamily=Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif;fontSize=15;fontColor=#4d6077;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="1364.5" y="843.0" width="131" height="18.75" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-176" value="运行观测" style="text;html=0;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=top;fontFamily=Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif;fontSize=15;fontColor=#172b43;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="41" y="883.0" width="65" height="18.75" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-177" value="糯米：round-check.sh检查watcher、房尾增量及8000/11434健康状态。" style="text;html=0;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=top;fontFamily=Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif;fontSize=15;fontColor=#4d6077;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="123" y="883.0" width="502" height="18.75" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-178" value="汤圆：每5min探测11434，资源触线时在房内报告。" style="text;html=0;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=top;fontFamily=Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif;fontSize=15;fontColor=#4d6077;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="790" y="883.0" width="356" height="18.75" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-179" value="双机decode复现区间6．9～7．3 tok/s。三机直连表现低于单机，当前采用双机拓扑。" style="text;html=0;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=top;fontFamily=Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif;fontSize=15;fontColor=#4d6077;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="41" y="909.0" width="588" height="18.75" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-180" edge="1" parent="1" style="noEdgeStyle=1;rounded=0;strokeColor=#cbd5e1;strokeWidth=1;startArrow=none;endArrow=none;startFill=1;endFill=1;startSize=7;endSize=7;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="40" y="941" as="sourcePoint" />
+            <mxPoint x="1560" y="941" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="cell-181" edge="1" parent="1" style="noEdgeStyle=1;rounded=0;strokeColor=#2563eb;strokeWidth=2;startArrow=none;endArrow=block;startFill=1;endFill=1;startSize=8;endSize=8;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="42" y="964" as="sourcePoint" />
+            <mxPoint x="79" y="964" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="cell-182" value="HTTP/API" style="text;html=0;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=top;fontFamily=Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif;fontSize=14;fontColor=#4d6077;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="88" y="955.0" width="70" height="17.5" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-183" edge="1" parent="1" style="noEdgeStyle=1;rounded=0;strokeColor=#2563eb;strokeWidth=2;startArrow=none;endArrow=block;startFill=1;endFill=1;startSize=8;endSize=8;dashed=1;fixDash=1;dashPattern=8 5;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="191" y="964" as="sourcePoint" />
+            <mxPoint x="228" y="964" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="cell-184" value="SSH隧道" style="text;html=0;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=top;fontFamily=Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif;fontSize=14;fontColor=#4d6077;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="237" y="955.0" width="60" height="17.5" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-185" edge="1" parent="1" style="noEdgeStyle=1;rounded=0;strokeColor=#7758a6;strokeWidth=2;startArrow=none;endArrow=block;startFill=1;endFill=1;startSize=8;endSize=8;dashed=1;fixDash=1;dashPattern=10 4 2 4;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="341" y="964" as="sourcePoint" />
+            <mxPoint x="378" y="964" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="cell-186" value="桥／OV同步或SSH反投" style="text;html=0;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=top;fontFamily=Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif;fontSize=14;fontColor=#4d6077;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="387" y="955.0" width="150" height="17.5" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-187" edge="1" parent="1" style="noEdgeStyle=1;rounded=0;strokeColor=#16a34a;strokeWidth=5.2;startArrow=none;endArrow=block;startFill=1;endFill=1;startSize=14.4;endSize=14.4;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="594" y="964" as="sourcePoint" />
+            <mxPoint x="631" y="964" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="cell-188" value="RPC张量流" style="text;html=0;whiteSpace=nowrap;overflow=visible;spacing=0;align=left;verticalAlign=top;fontFamily=Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif;fontSize=14;fontColor=#4d6077;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="640" y="955.0" width="74" height="17.5" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-189" value="cluster-llm v1.0·2026-12-05实测口径" style="text;html=0;whiteSpace=nowrap;overflow=visible;spacing=0;align=right;verticalAlign=top;fontFamily=Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif;fontSize=14;fontColor=#4d6077;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="1319" y="955.0" width="241" height="17.5" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

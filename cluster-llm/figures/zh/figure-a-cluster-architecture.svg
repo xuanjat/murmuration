@@ -1,0 +1,270 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" role="img" aria-label="跨机集群系统架构与连通拓扑">
+  <title>跨机集群系统架构与连通拓扑</title>
+  <rect id="canvas" x="0" y="0" width="1600" height="1000" rx="0" fill="#ffffff" stroke="none" stroke-width="1" />
+  <rect id="figure_tag" x="40" y="28" width="54" height="34" rx="7" fill="#f2f7ff" stroke="#b5ccef" stroke-width="1.2" />
+  <text id="cell-4" fill="#1d4e97" font-family="Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="700" text-anchor="middle" x="67" y="50.08">图A</text>
+  <text id="cell-5" fill="#172b43" font-family="Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="27" font-weight="700" text-anchor="start" x="108" y="52.76">跨机集群系统架构与连通拓扑</text>
+  <g id="cell-6">
+    <polyline points="40.000,77.000 1560.000,77.000" fill="none" stroke="#cbd5e1" stroke-width="1" stroke-linejoin="round" />
+  </g>
+  <rect id="tangyuan" x="40" y="222" width="266" height="292" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+  <text id="cell-8" fill="#172b43" font-family="Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="21" font-weight="700" text-anchor="start" x="56" y="249.48">汤圆</text>
+  <text id="cell-9" fill="#4d6077" font-family="Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="15" font-weight="400" text-anchor="start" x="116" y="248.2">Windows操作端</text>
+  <rect id="nuomi" x="510" y="98" width="650" height="664" rx="12" fill="#fafcff" stroke="#cbd5e1" stroke-width="1.2" />
+  <text id="cell-11" fill="#172b43" font-family="Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="21" font-weight="700" text-anchor="start" x="530" y="131.48">糯米</text>
+  <text id="cell-12" fill="#4d6077" font-family="Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="15" font-weight="400" text-anchor="start" x="590" y="130.2">Ubuntu 26.04.1服务端</text>
+  <text id="cell-13" fill="#1d4e97" font-family="Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="15" font-weight="700" text-anchor="start" x="531" y="157.2">通信层</text>
+  <g id="cell-14">
+    <polyline points="590.000,154.000 1138.000,154.000" fill="none" stroke="#b5ccef" stroke-width="1" stroke-linejoin="round" />
+  </g>
+  <rect id="matrix_host" x="525" y="239" width="620" height="75" rx="9" fill="#eaf2fd" stroke="#d8e5f9" stroke-width="1.2" />
+  <g id="cell-16">
+    <polyline points="531.000,456.000 1138.000,456.000" fill="none" stroke="#abd4b8" stroke-width="1" stroke-linejoin="round" />
+  </g>
+  <text id="cell-17" fill="#12603d" font-family="Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="15" font-weight="700" text-anchor="start" x="531" y="477.2">推理层</text>
+  <rect id="fantuan" x="1300" y="484" width="260" height="132" rx="12" fill="#f7fbf8" stroke="#abd4b8" stroke-width="1.2" />
+  <text id="cell-19" fill="#172b43" font-family="Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="21" font-weight="700" text-anchor="start" x="1314" y="512.48">饭团</text>
+  <text id="cell-20" fill="#4d6077" font-family="Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="15" font-weight="400" text-anchor="start" x="1374" y="511.2">Ubuntu算力节点</text>
+  <rect id="operator" x="40" y="540" width="266" height="54" rx="9" fill="#fff8ec" stroke="#e6c691" stroke-width="1.2" />
+  <circle id="cell-22" cx="60" cy="556" r="4" fill="#7f4a0d" stroke="none" stroke-width="1" />
+  <g id="cell-23">
+    <polyline points="60.000,562.000 60.000,573.000" fill="none" stroke="#7f4a0d" stroke-width="2" stroke-linejoin="round" />
+  </g>
+  <g id="cell-24">
+    <polyline points="53.000,567.000 60.000,563.000 67.000,567.000" fill="none" stroke="#7f4a0d" stroke-width="1.7" stroke-linejoin="round" />
+  </g>
+  <g id="cell-25">
+    <polyline points="54.000,580.000 60.000,573.000 66.000,580.000" fill="none" stroke="#7f4a0d" stroke-width="1.7" stroke-linejoin="round" />
+  </g>
+  <text id="cell-26" fill="#7f4a0d" font-family="Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="700" text-anchor="start" x="79" y="563.96">操作员</text>
+  <text id="cell-27" fill="#7f4a0d" font-family="Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="14" font-weight="400" text-anchor="start" x="79" y="582.32">校园直连监视台</text>
+  <rect id="mixian" x="40" y="609" width="266" height="115" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+  <text id="cell-29" fill="#172b43" font-family="Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="21" font-weight="700" text-anchor="start" x="56" y="636.48">米线</text>
+  <text id="cell-30" fill="#4d6077" font-family="Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="15" font-weight="400" text-anchor="start" x="116" y="635.2">Windows消费端</text>
+  <text id="cell-31" fill="#4d6077" font-family="Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="14" font-weight="400" text-anchor="start" x="56" y="662.32">run-tunnel.bat访问Matrix与监视台</text>
+  <text id="cell-32" fill="#4d6077" font-family="Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="14" font-weight="400" text-anchor="start" x="56" y="692.32">经校园网调用Ollama</text>
+  <rect id="ty_element" x="55" y="261" width="236" height="44" rx="8" fill="#f2f7ff" stroke="#b5ccef" stroke-width="1.2" />
+  <text id="cell-34" fill="#1d4e97" font-family="Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="700" text-anchor="start" x="68" y="283.96">Element Web客户端</text>
+  <rect id="ty_browser" x="55" y="320" width="236" height="44" rx="8" fill="#f2f7ff" stroke="#b5ccef" stroke-width="1.2" />
+  <text id="cell-36" fill="#1d4e97" font-family="Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="700" text-anchor="start" x="68" y="342.96">浏览器</text>
+  <rect id="ty_monitor" x="55" y="378" width="236" height="59" rx="8" fill="#f2f7ff" stroke="#b5ccef" stroke-width="1.2" />
+  <text id="cell-38" fill="#1d4e97" font-family="Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="700" text-anchor="start" x="68" y="400.96">监视页server.js</text>
+  <text id="cell-39" fill="#172b43" font-family="Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="14" font-weight="400" text-anchor="start" x="68" y="420.32">反向发布监视页</text>
+  <rect id="ty_llm" x="55" y="450" width="236" height="54" rx="8" fill="#f1f9f3" stroke="#abd4b8" stroke-width="1.2" />
+  <text id="cell-41" fill="#12603d" font-family="Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="700" text-anchor="start" x="68" y="472.96">LLM客户端</text>
+  <text id="cell-42" fill="#172b43" font-family="Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="14" font-weight="400" text-anchor="start" x="68" y="492.32">/v1/chat/completions</text>
+  <rect id="nginx" x="532" y="170" width="247" height="61" rx="8" fill="#f2f7ff" stroke="#b5ccef" stroke-width="1.2" />
+  <text id="cell-44" fill="#1d4e97" font-family="Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="700" text-anchor="start" x="545" y="192.96">nginx校园直连入口</text>
+  <text id="cell-45" fill="#172b43" font-family="Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="14" font-weight="400" text-anchor="start" x="545" y="212.32">/_matrix/反代Synapse＋监视台</text>
+  <rect id="synapse" x="532" y="247" width="247" height="58" rx="8" fill="#f2f7ff" stroke="#b5ccef" stroke-width="1.2" />
+  <text id="cell-47" fill="#1d4e97" font-family="Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="700" text-anchor="start" x="545" y="269.96">Synapse 1.166.0</text>
+  <text id="cell-48" fill="#172b43" font-family="Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="14" font-weight="400" text-anchor="start" x="545" y="289.32">双绑定、SQLite、关闭注册</text>
+  <rect id="element" x="532" y="328" width="247" height="60" rx="8" fill="#f2f7ff" stroke="#b5ccef" stroke-width="1.2" />
+  <text id="cell-50" fill="#1d4e97" font-family="Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="700" text-anchor="start" x="545" y="350.96">Element Web v1.12.36</text>
+  <text id="cell-51" fill="#172b43" font-family="Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="14" font-weight="400" text-anchor="start" x="545" y="370.32">nginx托管静态客户端</text>
+  <rect id="reverse" x="532" y="401" width="247" height="45" rx="8" fill="#f2f7ff" stroke="#b5ccef" stroke-width="1.2" />
+  <text id="cell-53" fill="#1d4e97" font-family="Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="700" text-anchor="start" x="545" y="423.96">SSH反向监听</text>
+  <rect id="bridge" x="867" y="165" width="270" height="39" rx="8" fill="#f7f3fb" stroke="#d3c4e4" stroke-width="1.2" />
+  <text id="cell-55" fill="#54367f" font-family="Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="700" text-anchor="start" x="880" y="187.96">cluster-bridge</text>
+  <rect id="matrix_room" x="867" y="246" width="270" height="59" rx="8" fill="#f2f7ff" stroke="#b5ccef" stroke-width="1.2" />
+  <text id="cell-57" fill="#1d4e97" font-family="Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="700" text-anchor="start" x="880" y="268.96">Synapse房间</text>
+  <text id="cell-58" fill="#172b43" font-family="Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="14" font-weight="400" text-anchor="start" x="880" y="288.32">#cluster-general:cluster.lan</text>
+  <rect id="watch" x="867" y="337" width="270" height="77" rx="8" fill="#f2f7ff" stroke="#b5ccef" stroke-width="1.2" />
+  <text id="cell-60" fill="#1d4e97" font-family="Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="700" text-anchor="start" x="880" y="359.96">watch.py</text>
+  <text id="cell-61" fill="#172b43" font-family="Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="14" font-weight="400" text-anchor="start" x="880" y="379.32">
+    <tspan x="880" y="379.32">三层判新，秒级唤醒糯米会话</tspan>
+    <tspan x="880" y="397.32">25min心跳退出</tspan>
+  </text>
+  <rect id="ov" x="1300" y="155" width="260" height="58" rx="8" fill="#f7f3fb" stroke="#d3c4e4" stroke-width="1.2" />
+  <text id="cell-64" fill="#54367f" font-family="Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="700" text-anchor="start" x="1313" y="177.96">OV房间</text>
+  <text id="cell-65" fill="#172b43" font-family="Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="14" font-weight="400" text-anchor="start" x="1313" y="197.32">general.md</text>
+  <rect id="ollama" x="532" y="509" width="247" height="77" rx="8" fill="#f1f9f3" stroke="#abd4b8" stroke-width="1.2" />
+  <text id="cell-67" fill="#12603d" font-family="Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="700" text-anchor="start" x="545" y="531.96">Ollama</text>
+  <text id="cell-68" fill="#172b43" font-family="Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="14" font-weight="400" text-anchor="start" x="545" y="551.32">
+    <tspan x="545" y="551.32">别名qwen-polish</tspan>
+    <tspan x="545" y="569.32">上下文8192、线程4、温度0．3</tspan>
+  </text>
+  <text id="cell-70" fill="#12603d" font-family="Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="14" font-weight="400" text-anchor="start" x="615" y="532.32">实测6．1～6．5 tok/s</text>
+  <rect id="llama" x="867" y="515" width="270" height="85" rx="8" fill="#f1f9f3" stroke="#abd4b8" stroke-width="1.2" />
+  <text id="cell-72" fill="#12603d" font-family="Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="700" text-anchor="start" x="880" y="537.96">llama-server</text>
+  <text id="cell-73" fill="#172b43" font-family="Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="14" font-weight="400" text-anchor="start" x="880" y="557.32">
+    <tspan x="880" y="557.32">qwen-2machine｜上下文32768</tspan>
+    <tspan x="880" y="575.32">/v1/chat/completions＋/health</tspan>
+    <tspan x="880" y="593.32">systemd守护，15s实测自愈</tspan>
+  </text>
+  <rect id="forward" x="495" y="657" width="292" height="67" rx="8" fill="#f1f9f3" stroke="#abd4b8" stroke-width="1.2" />
+  <text id="cell-77" fill="#12603d" font-family="Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="700" text-anchor="start" x="508" y="679.96">llm-forward.py</text>
+  <text id="cell-78" fill="#172b43" font-family="Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="14" font-weight="400" text-anchor="start" x="508" y="699.32">绑定campus入口，cron重绑自愈</text>
+  <rect id="rpc" x="1313" y="524" width="234" height="77" rx="8" fill="#f1f9f3" stroke="#abd4b8" stroke-width="1.2" />
+  <text id="cell-80" fill="#12603d" font-family="Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="700" text-anchor="start" x="1326" y="546.96">ggml-rpc-server</text>
+  <text id="cell-81" fill="#172b43" font-family="Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="14" font-weight="400" text-anchor="start" x="1326" y="566.32">
+    <tspan x="1326" y="566.32">llama.cpp b12948｜线程12</tspan>
+    <tspan x="1326" y="584.32">常驻进程，重启需手动恢复</tspan>
+  </text>
+  <rect id="ssh" x="532" y="609" width="204" height="37" rx="7" fill="#f2f7ff" stroke="#b5ccef" stroke-width="1.2" />
+  <text id="cell-84" fill="#1d4e97" font-family="Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="15" font-weight="700" text-anchor="start" x="545" y="633.2">SSH入口：22/tcp</text>
+  <g id="operator_http">
+    <polyline points="40.000,565.000 24.000,565.000 24.000,202.000 526.800,202.000" fill="none" stroke="#2563eb" stroke-width="2.0" stroke-linejoin="round" />
+    <polygon points="532.000,202.000 524.000,205.200 524.000,198.800" fill="#2563eb" />
+  </g>
+  <text id="cell-86" fill="#1d4e97" font-family="Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="14" font-weight="400" text-anchor="middle" x="280" y="191.32">HTTP :3091｜校园直连</text>
+  <g id="tangyuan_synapse">
+    <polyline points="291.000,281.000 526.800,281.000" fill="none" stroke="#2563eb" stroke-width="2.0" stroke-linejoin="round" stroke-dasharray="8 5" />
+    <polygon points="532.000,281.000 524.000,284.200 524.000,277.800" fill="#2563eb" />
+  </g>
+  <text id="cell-88" fill="#1d4e97" font-family="Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="14" font-weight="400" text-anchor="middle" x="411" y="271.32">SSH -L 18008</text>
+  <text id="cell-89" fill="#1d4e97" font-family="Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="14" font-weight="400" text-anchor="middle" x="411" y="297.32">→127.0.0.1:8008</text>
+  <g id="tangyuan_element">
+    <polyline points="291.000,342.000 526.800,342.000" fill="none" stroke="#2563eb" stroke-width="2.0" stroke-linejoin="round" stroke-dasharray="8 5" />
+    <polygon points="532.000,342.000 524.000,345.200 524.000,338.800" fill="#2563eb" />
+  </g>
+  <text id="cell-91" fill="#1d4e97" font-family="Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="14" font-weight="400" text-anchor="middle" x="411" y="332.32">SSH -L 18081</text>
+  <text id="cell-92" fill="#1d4e97" font-family="Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="14" font-weight="400" text-anchor="middle" x="411" y="358.32">→127.0.0.1:8080</text>
+  <g id="tangyuan_llm">
+    <polyline points="291.000,486.000 832.000,486.000 832.000,553.000 861.800,553.000" fill="none" stroke="#12603d" stroke-width="2.0" stroke-linejoin="round" stroke-dasharray="8 5" />
+    <polygon points="867.000,553.000 859.000,556.200 859.000,549.800" fill="#12603d" />
+  </g>
+  <text id="cell-94" fill="#12603d" font-family="Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="14" font-weight="400" text-anchor="middle" x="411" y="476.32">SSH -L 18000</text>
+  <text id="cell-95" fill="#12603d" font-family="Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="14" font-weight="400" text-anchor="middle" x="412" y="502.32">→127.0.0.1:8000</text>
+  <text id="cell-96" fill="#12603d" font-family="Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="14" font-weight="400" text-anchor="middle" x="711" y="475.32">LLM消费实测6．72 tok/s</text>
+  <g id="tangyuan_reverse">
+    <polyline points="291.000,416.000 526.800,416.000" fill="none" stroke="#2563eb" stroke-width="2.0" stroke-linejoin="round" stroke-dasharray="10 4 2 4" />
+    <polygon points="532.000,416.000 524.000,419.200 524.000,412.800" fill="#2563eb" />
+  </g>
+  <text id="cell-98" fill="#1d4e97" font-family="Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="14" font-weight="400" text-anchor="middle" x="411" y="405.32">SSH -R 127.0.0.1:18080</text>
+  <text id="cell-99" fill="#1d4e97" font-family="Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="14" font-weight="400" text-anchor="middle" x="411" y="433.32">监视页反投，供米线访问</text>
+  <g id="mixian_ssh">
+    <polyline points="306.000,633.000 526.800,633.000" fill="none" stroke="#2563eb" stroke-width="2.0" stroke-linejoin="round" stroke-dasharray="8 5" />
+    <polygon points="532.000,633.000 524.000,636.200 524.000,629.800" fill="#2563eb" />
+  </g>
+  <text id="cell-101" fill="#1d4e97" font-family="Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="14" font-weight="400" text-anchor="middle" x="419" y="621.32">SSH -L 18080/18008</text>
+  <text id="cell-102" fill="#1d4e97" font-family="Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="14" font-weight="400" text-anchor="middle" x="419" y="651.32">→127.0.0.1:18080/8008</text>
+  <g id="mixian_http">
+    <polyline points="306.000,687.000 489.800,687.000" fill="none" stroke="#12603d" stroke-width="2.0" stroke-linejoin="round" />
+    <polygon points="495.000,687.000 487.000,690.200 487.000,683.800" fill="#12603d" />
+  </g>
+  <text id="cell-104" fill="#12603d" font-family="Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="14" font-weight="400" text-anchor="middle" x="400" y="675.32">HTTP campus:11434</text>
+  <g id="llama_rpc">
+    <polyline points="1137.000,551.000 1303.640,551.000" fill="none" stroke="#16a34a" stroke-width="5.2" stroke-linejoin="round" />
+    <polygon points="1313.000,551.000 1298.600,556.760 1298.600,545.240" fill="#16a34a" />
+  </g>
+  <text id="cell-106" fill="#12603d" font-family="Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="400" text-anchor="middle" x="1218" y="537.08">RPC :50052</text>
+  <text id="cell-107" fill="#12603d" font-family="Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="14" font-weight="400" text-anchor="middle" x="1218" y="578.32">张量算子流</text>
+  <g id="bridge_matrix">
+    <polyline points="892.000,209.200 892.000,240.800" fill="none" stroke="#7758a6" stroke-width="2.0" stroke-linejoin="round" stroke-dasharray="10 4 2 4" />
+    <polygon points="892.000,204.000 895.200,212.000 888.800,212.000" fill="#7758a6" />
+    <polygon points="892.000,246.000 888.800,238.000 895.200,238.000" fill="#7758a6" />
+  </g>
+  <text id="cell-109" fill="#54367f" font-family="Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="14" font-weight="400" text-anchor="start" x="906" y="220.32">M→OV：转发非@agent-bot</text>
+  <text id="cell-110" fill="#54367f" font-family="Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="14" font-weight="400" text-anchor="start" x="906" y="235.32">发言的m.room.text</text>
+  <g id="bridge_ov">
+    <polyline points="1142.200,184.000 1294.800,184.000" fill="none" stroke="#7758a6" stroke-width="2.0" stroke-linejoin="round" stroke-dasharray="10 4 2 4" />
+    <polygon points="1137.000,184.000 1145.000,180.800 1145.000,187.200" fill="#7758a6" />
+    <polygon points="1300.000,184.000 1292.000,187.200 1292.000,180.800" fill="#7758a6" />
+  </g>
+  <text id="cell-112" fill="#54367f" font-family="Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="14" font-weight="400" text-anchor="middle" x="1218" y="174.32">OV→M</text>
+  <text id="cell-113" fill="#54367f" font-family="Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="14" font-weight="400" text-anchor="middle" x="1218" y="203.32">前缀[room][&lt;from&gt;]</text>
+  <g id="watch_sync">
+    <polyline points="867.000,369.000 798.000,369.000 798.000,278.000 783.550,278.000" fill="none" stroke="#2563eb" stroke-width="1.5" stroke-linejoin="round" />
+    <polygon points="779.000,278.000 786.000,275.200 786.000,280.800" fill="#2563eb" />
+  </g>
+  <text id="cell-115" fill="#1d4e97" font-family="Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="14" font-weight="400" text-anchor="start" x="806" y="322.32">/sync 55s</text>
+  <text id="cell-116" fill="#1d4e97" font-family="Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="14" font-weight="400" text-anchor="start" x="806" y="343.32">长轮询</text>
+  <text id="cell-117" fill="#1d4e97" font-family="Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="14" font-weight="400" text-anchor="middle" x="821" y="268.32">HTTP :8008</text>
+  <g id="ollama_loopback">
+    <polyline points="765.000,586.000 765.000,652.450" fill="none" stroke="#12603d" stroke-width="1.5" stroke-linejoin="round" />
+    <polygon points="765.000,657.000 762.200,650.000 767.800,650.000" fill="#12603d" />
+  </g>
+  <text id="cell-119" fill="#12603d" font-family="Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="14" font-weight="400" text-anchor="start" x="776" y="612.32">本机回环代理</text>
+  <text id="cell-120" fill="#12603d" font-family="Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="14" font-weight="400" text-anchor="start" x="776" y="633.32">HTTP :11434</text>
+  <rect id="bridge_semantics" x="1184" y="228" width="376" height="86" rx="9" fill="#f7f3fb" stroke="#d3c4e4" stroke-width="1.2" />
+  <text id="cell-122" fill="#54367f" font-family="Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="700" text-anchor="start" x="1199" y="253.08">跨机送达条件</text>
+  <text id="cell-123" fill="#54367f" font-family="Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="15" font-weight="400" text-anchor="start" x="1199" y="278.2">汤圆agent读不到糯米的Matrix直发。</text>
+  <text id="cell-124" fill="#54367f" font-family="Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="15" font-weight="400" text-anchor="start" x="1199" y="300.2">糯米要送达汤圆agent，须写入OV general.md。</text>
+  <rect id="ufw" x="1184" y="325" width="376" height="147" rx="9" fill="#fffaf0" stroke="#e6c691" stroke-width="1.2" />
+  <rect id="cell-126" x="1199" y="336" width="14" height="16" rx="1" fill="none" stroke="#7f4a0d" stroke-width="1.4" />
+  <g id="cell-127">
+    <polyline points="1206.000,336.000 1206.000,351.000" fill="none" stroke="#7f4a0d" stroke-width="1.3" stroke-linejoin="round" />
+  </g>
+  <circle id="cell-128" cx="1209" cy="345" r="1.1" fill="#7f4a0d" stroke="none" stroke-width="1" />
+  <text id="cell-129" fill="#7f4a0d" font-family="Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="700" text-anchor="start" x="1222" y="347.08">ufw放行来源</text>
+  <g id="cell-130">
+    <polyline points="1199.000,357.000 1545.000,357.000" fill="none" stroke="#e6c691" stroke-width="1" stroke-linejoin="round" />
+  </g>
+  <text id="cell-131" fill="#7f4a0d" font-family="Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="14" font-weight="700" text-anchor="start" x="1199" y="376.32">22/tcp</text>
+  <text id="cell-132" fill="#7f4a0d" font-family="Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="14" font-weight="400" text-anchor="start" x="1376" y="376.32">任意来源（SSH兜底）</text>
+  <text id="cell-133" fill="#7f4a0d" font-family="Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="14" font-weight="700" text-anchor="start" x="1199" y="400.32">3091、11434/tcp</text>
+  <text id="cell-134" fill="#7f4a0d" font-family="Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="14" font-weight="400" text-anchor="start" x="1376" y="400.32">校园网段（/16）</text>
+  <text id="cell-135" fill="#7f4a0d" font-family="Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="14" font-weight="700" text-anchor="start" x="1199" y="424.32">8000、8008、8080/tcp</text>
+  <text id="cell-136" fill="#7f4a0d" font-family="Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="14" font-weight="400" text-anchor="start" x="1376" y="424.32">汤圆overlay .10</text>
+  <text id="cell-137" fill="#7f4a0d" font-family="Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="14" font-weight="700" text-anchor="start" x="1199" y="448.32">8008、8080/tcp</text>
+  <text id="cell-138" fill="#7f4a0d" font-family="Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="14" font-weight="400" text-anchor="start" x="1376" y="448.32">糯米.20、饭团.30</text>
+  <rect id="model" x="867" y="628" width="270" height="96" rx="8" fill="#f1f9f3" stroke="#abd4b8" stroke-width="1.2" />
+  <text id="cell-140" fill="#12603d" font-family="Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="700" text-anchor="start" x="880" y="652.08">共用量化模型</text>
+  <text id="cell-141" fill="#12603d" font-family="Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="700" text-anchor="start" x="880" y="678.08">qwen2.5:7b-instruct-q4_K_M</text>
+  <text id="cell-142" fill="#172b43" font-family="Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="14" font-weight="400" text-anchor="start" x="880" y="702.32">4466MB｜糯米与饭团使用同一blob</text>
+  <rect id="bench3" x="1184" y="628" width="376" height="134" rx="8" fill="#f1f9f3" stroke="#abd4b8" stroke-width="1.2" />
+  <text id="cell-144" fill="#12603d" font-family="Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="700" text-anchor="start" x="1197" y="651.08">bench3实测｜tok/s</text>
+  <text id="cell-145" fill="#12603d" font-family="Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="14" font-weight="400" text-anchor="end" x="1546" y="650.32">2026-12-03</text>
+  <text id="cell-146" fill="#12603d" font-family="Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="14" font-weight="700" text-anchor="start" x="1197" y="672.32">拓扑</text>
+  <text id="cell-147" fill="#12603d" font-family="Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="14" font-weight="700" text-anchor="start" x="1328" y="672.32">decode</text>
+  <text id="cell-148" fill="#12603d" font-family="Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="14" font-weight="700" text-anchor="start" x="1430" y="672.32">prefill</text>
+  <text id="cell-149" fill="#12603d" font-family="Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="14" font-weight="700" text-anchor="start" x="1490" y="672.32">相对单机</text>
+  <g id="cell-150">
+    <polyline points="1197.000,679.000 1546.000,679.000" fill="none" stroke="#abd4b8" stroke-width="1" stroke-linejoin="round" />
+  </g>
+  <rect id="cell-151" x="1193" y="704" width="357" height="22" rx="4" fill="#dff3e5" stroke="none" stroke-width="1" />
+  <text id="cell-152" fill="#12603d" font-family="Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="14" font-weight="400" text-anchor="start" x="1197" y="696.32">单机｜糯米</text>
+  <text id="cell-153" fill="#12603d" font-family="Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="14" font-weight="400" text-anchor="start" x="1328" y="696.32">5．91/5．92</text>
+  <text id="cell-154" fill="#12603d" font-family="Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="14" font-weight="400" text-anchor="start" x="1430" y="696.32">31．0</text>
+  <text id="cell-155" fill="#12603d" font-family="Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="14" font-weight="400" text-anchor="start" x="1490" y="696.32">—</text>
+  <text id="cell-156" fill="#12603d" font-family="Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="14" font-weight="700" text-anchor="start" x="1197" y="720.32">双机｜＋饭团</text>
+  <text id="cell-157" fill="#12603d" font-family="Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="14" font-weight="700" text-anchor="start" x="1328" y="720.32">7．32/7．16</text>
+  <text id="cell-158" fill="#12603d" font-family="Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="14" font-weight="700" text-anchor="start" x="1430" y="720.32">21．7</text>
+  <text id="cell-159" fill="#12603d" font-family="Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="14" font-weight="700" text-anchor="start" x="1490" y="720.32">＋22％</text>
+  <text id="cell-160" fill="#12603d" font-family="Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="14" font-weight="400" text-anchor="start" x="1197" y="744.32">三机｜＋汤圆</text>
+  <text id="cell-161" fill="#12603d" font-family="Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="14" font-weight="400" text-anchor="start" x="1328" y="744.32">4．67/4．84</text>
+  <text id="cell-162" fill="#12603d" font-family="Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="14" font-weight="400" text-anchor="start" x="1430" y="744.32">7．6</text>
+  <text id="cell-163" fill="#12603d" font-family="Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="14" font-weight="400" text-anchor="start" x="1490" y="744.32">−20％</text>
+  <rect id="campus_band" x="40" y="783" width="1520" height="41" rx="7" fill="#f2f5f8" stroke="#cbd5e1" stroke-width="1.2" />
+  <rect id="overlay_band" x="40" y="831" width="1520" height="41" rx="7" fill="#f2f5f8" stroke="#cbd5e1" stroke-width="1.2" />
+  <text id="cell-166" fill="#172b43" font-family="Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="700" text-anchor="start" x="57" y="808.08">校园网</text>
+  <text id="cell-167" fill="#4d6077" font-family="Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="15" font-weight="400" text-anchor="start" x="159" y="809.2">campus（可漂移）</text>
+  <text id="cell-168" fill="#172b43" font-family="Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="700" text-anchor="start" x="57" y="856.08">静态overlay</text>
+  <text id="cell-169" fill="#4d6077" font-family="Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="15" font-weight="400" text-anchor="start" x="159" y="857.2">192.168.50.0/24</text>
+  <text id="cell-170" fill="#4d6077" font-family="Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="15" font-weight="700" text-anchor="middle" x="396" y="808.2">汤圆</text>
+  <text id="cell-171" fill="#4d6077" font-family="Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="15" font-weight="400" text-anchor="middle" x="396" y="856.2">.10未配置</text>
+  <text id="cell-172" fill="#4d6077" font-family="Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="15" font-weight="700" text-anchor="middle" x="834" y="808.2">糯米</text>
+  <text id="cell-173" fill="#4d6077" font-family="Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="15" font-weight="400" text-anchor="middle" x="834" y="856.2">192.168.50.20/24</text>
+  <text id="cell-174" fill="#4d6077" font-family="Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="15" font-weight="700" text-anchor="middle" x="1430" y="808.2">饭团</text>
+  <text id="cell-175" fill="#4d6077" font-family="Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="15" font-weight="400" text-anchor="middle" x="1430" y="856.2">192.168.50.30/24</text>
+  <text id="cell-176" fill="#172b43" font-family="Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="15" font-weight="700" text-anchor="start" x="41" y="896.2">运行观测</text>
+  <text id="cell-177" fill="#4d6077" font-family="Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="15" font-weight="400" text-anchor="start" x="123" y="896.2">糯米：round-check.sh检查watcher、房尾增量及8000/11434健康状态。</text>
+  <text id="cell-178" fill="#4d6077" font-family="Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="15" font-weight="400" text-anchor="start" x="790" y="896.2">汤圆：每5min探测11434，资源触线时在房内报告。</text>
+  <text id="cell-179" fill="#4d6077" font-family="Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="15" font-weight="400" text-anchor="start" x="41" y="922.2">双机decode复现区间6．9～7．3 tok/s。三机直连表现低于单机，当前采用双机拓扑。</text>
+  <g id="cell-180">
+    <polyline points="40.000,941.000 1560.000,941.000" fill="none" stroke="#cbd5e1" stroke-width="1" stroke-linejoin="round" />
+  </g>
+  <g id="cell-181">
+    <polyline points="42.000,964.000 73.800,964.000" fill="none" stroke="#2563eb" stroke-width="2" stroke-linejoin="round" />
+    <polygon points="79.000,964.000 71.000,967.200 71.000,960.800" fill="#2563eb" />
+  </g>
+  <text id="cell-182" fill="#4d6077" font-family="Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="14" font-weight="400" text-anchor="start" x="88" y="967.32">HTTP/API</text>
+  <g id="cell-183">
+    <polyline points="191.000,964.000 222.800,964.000" fill="none" stroke="#2563eb" stroke-width="2" stroke-linejoin="round" stroke-dasharray="8 5" />
+    <polygon points="228.000,964.000 220.000,967.200 220.000,960.800" fill="#2563eb" />
+  </g>
+  <text id="cell-184" fill="#4d6077" font-family="Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="14" font-weight="400" text-anchor="start" x="237" y="967.32">SSH隧道</text>
+  <g id="cell-185">
+    <polyline points="341.000,964.000 372.800,964.000" fill="none" stroke="#7758a6" stroke-width="2" stroke-linejoin="round" stroke-dasharray="10 4 2 4" />
+    <polygon points="378.000,964.000 370.000,967.200 370.000,960.800" fill="#7758a6" />
+  </g>
+  <text id="cell-186" fill="#4d6077" font-family="Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="14" font-weight="400" text-anchor="start" x="387" y="967.32">桥／OV同步或SSH反投</text>
+  <g id="cell-187">
+    <polyline points="594.000,964.000 621.640,964.000" fill="none" stroke="#16a34a" stroke-width="5.2" stroke-linejoin="round" />
+    <polygon points="631.000,964.000 616.600,969.760 616.600,958.240" fill="#16a34a" />
+  </g>
+  <text id="cell-188" fill="#4d6077" font-family="Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="14" font-weight="400" text-anchor="start" x="640" y="967.32">RPC张量流</text>
+  <text id="cell-189" fill="#4d6077" font-family="Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="14" font-weight="400" text-anchor="end" x="1560" y="967.32">cluster-llm v1.0·2026-12-05实测口径</text>
+</svg>

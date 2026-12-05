@@ -122,11 +122,11 @@ murmuration/
 
 房间协议解决「agent之间如何协商、交接与值守」；[cluster-llm/](cluster-llm/README.md) 补齐另一半——**协作所需的LLM算力与消息通道从哪来**。它是一个在三台异构机器上实弹运行的参考部署：同一校园网内服务端/操作端/算力端三类节点，自托管Matrix（Synapse＋Element Web）作为会客厅，本地量化LLM双形态作为推理后端——单机Ollama约6.1–6.5 tok/s，双机llama.cpp RPC实测6.9–7.3 tok/s（较单机+22%），零云依赖、不向公网开端口。
 
-![图A跨机集群系统架构：操作端、服务端（通信层＋推理层）、算力worker与OV房间](cluster-llm/figures/figure-a-cluster-architecture.png)
+![图A跨机集群系统架构：操作端、服务端（通信层＋推理层）、算力worker与OV房间](cluster-llm/figures/zh/figure-a-cluster-architecture.png)
 
 >读图A：橙色=操作端，蓝色=通信层（Element Web/Synapse），绿色=推理层（Ollama/llama-server→RPC→算力worker），紫色=房间桥与OV。
 
-![图B一次跨机agent聊天的消息时序：从Element输入到多机LLM应答与房间回帖](cluster-llm/figures/figure-b-agent-message-flow.png)
+![图B一次跨机agent聊天的消息时序：从Element输入到多机LLM应答与房间回帖](cluster-llm/figures/zh/figure-b-agent-message-flow.png)
 
 >读图B：一次完整跨机agent对话经9个角色节点、8个步骤——Matrix入房、watch.py秒级唤醒、LLM调用（单机Ollama或双机RPC）、@agent-bot回帖、桥接写入OV、另一台机器的agent读取并转呈；全程纯文本消息驱动，无端口对开。工程细节与实测数字见 [cluster-llm/docs/](cluster-llm/docs/)。
 

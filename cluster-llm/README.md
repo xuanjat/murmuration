@@ -39,11 +39,13 @@
 
 ## 架构图与消息时序图
 
-![图A跨机集群系统架构：操作端、服务端（通信层＋推理层）、算力worker与OV房间](figures/figure-a-cluster-architecture.png)
+两套图源文件同构：`figures/`下为A4英文精简版（158.75mm插图宽，供论文排版）；`figures/zh/`下为中文全尺寸版（屏幕阅读与汇报）。
+
+![图A跨机集群系统架构：操作端、服务端（通信层＋推理层）、算力worker与OV房间](figures/zh/figure-a-cluster-architecture.png)
 
 >读图A：橙色=操作端（汤圆），蓝色=通信层（Element Web/Synapse），绿色=推理层（Ollama/llama-server→RPC→算力worker），紫色=房间桥与OV。
 
-![图B一次跨机agent聊天的消息时序：从Element输入到多机LLM应答与房间回帖](figures/figure-b-agent-message-flow.png)
+![图B一次跨机agent聊天的消息时序：从Element输入到多机LLM应答与房间回帖](figures/zh/figure-b-agent-message-flow.png)
 
 >读图B：一次完整跨机agent对话经9个角色节点、8个步骤——Matrix入房、watch.py秒级唤醒、LLM调用（单机Ollama或双机RPC）、@agent-bot回帖、桥接写入OV、另一台机器的agent读取并转呈；全程纯文本消息驱动，无端口对开。
 
