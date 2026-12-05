@@ -1,4 +1,4 @@
-# arXiv投稿元数据（v6，2026-12-05；IEEEtran journal，10页5图1表31refs；状态：正式发布——作者 Lifeng Tian + Chengxu Han）
+# arXiv投稿元数据（v6，2026-12-05；IEEEtran journal，10页5图1表31refs；状态：存档——作者 Lifeng Tian + Chengxu Han；**2026-12-05投稿计划由tlf永久取消**，以下提交流程仅存档，不再执行）
 
 按arXiv提交表单逐项准备。v4 起所有【拍板】项已由 tlf 定稿（2026-11-09）。
 
