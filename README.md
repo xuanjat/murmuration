@@ -98,6 +98,7 @@ murmuration/
 ├── templates/                   AGENTS.md / HANDBOOK.md / 房间初始化 / 红线清单模板
 ├── reference/                   handbook.mjs 参考工具（生产环境在用）
 ├── case-study/                  11 天 / 5 台机器的脱敏运行案例
+├── cluster-llm/                功能子模块：跨机LLM推理与agent聊天（Matrix通信层＋Ollama/llama.cpp RPC推理层，含图A/图B）
 ├── assets/                      框架图标：简笔彩色椋鸟吉祥物（原创 SVG）
 ├── paper/                       论文（IEEEtran 8页3图 PDF + Markdown源，含形式化定义与参考文献）
 └── tools/                       Phase A 插件：PLUGIN-ROADMAP + plugin/ 可安装 bundle 源码
@@ -116,6 +117,18 @@ murmuration/
 ## 案例摘要（脱敏）
 
 2026-10-22至11-02，5台异构机器（Windows工作站 / 云端服务器 / 局域网服务器 / 宿舍机 / 无外网机）按本方法组成联邦：协议10天演化4个小版本；8类岗位、一机多岗普遍；四卷共享手册迭代至v2.1.2，45条跨机经验、13起归档事故；值守从"有事才看"制度化为白天每小时/夜间每2小时；期间完成多笔上千文件级交付（逐文件sha256校验）；收窗后补做受控消融（A0单会话 vs A1联邦，同窗拉丁方n=3）：联邦臂makespan −34%、方差低3倍。2026-11-13，联邦增补dsh-rooms临时聊天室（两机紧耦合接力、中转零存正文）并完成首条真实跨机消息联调。窗口关闭后联邦持续运行（截至2026-11-24）：成员扩至6台；一台失联约一周后按手册runbook恢复（全程归档入事故档案）；无ssh新成员经共享库资源区+REST接入；房间协议在DSH与OpenAI Codex CLI之间以本地共享文件夹为底座零改动复用（跨框架实证）；手册库迭代至v2.5（新增G-059…G-063等5条跨机经验、1起失联恢复事故档案）。详见 [case-study/timeline.md](case-study/timeline.md)（含「窗口后续」节）。
+
+## 功能子模块：cluster-llm（跨机LLM推理与agent聊天）
+
+房间协议解决「agent之间如何协商、交接与值守」；[cluster-llm/](cluster-llm/README.md) 补齐另一半——**协作所需的LLM算力与消息通道从哪来**。它是一个在三台异构机器上实弹运行的参考部署：同一校园网内服务端/操作端/算力端三类节点，自托管Matrix（Synapse＋Element Web）作为会客厅，本地量化LLM双形态作为推理后端——单机Ollama约6.1–6.5 tok/s，双机llama.cpp RPC实测6.9–7.3 tok/s（较单机+22%），零云依赖、不向公网开端口。
+
+![图A跨机集群系统架构：操作端、服务端（通信层＋推理层）、算力worker与OV房间](cluster-llm/figures/figure-a-cluster-architecture.png)
+
+>读图A：橙色=操作端，蓝色=通信层（Element Web/Synapse），绿色=推理层（Ollama/llama-server→RPC→算力worker），紫色=房间桥与OV。
+
+![图B一次跨机agent聊天的消息时序：从Element输入到多机LLM应答与房间回帖](cluster-llm/figures/figure-b-agent-message-flow.png)
+
+>读图B：一次完整跨机agent对话经9个角色节点、8个步骤——Matrix入房、watch.py秒级唤醒、LLM调用（单机Ollama或双机RPC）、@agent-bot回帖、桥接写入OV、另一台机器的agent读取并转呈；全程纯文本消息驱动，无端口对开。工程细节与实测数字见 [cluster-llm/docs/](cluster-llm/docs/)。
 
 ## 与单机团队机制和平台方案的关系
 

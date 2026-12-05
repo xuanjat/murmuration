@@ -1,0 +1,175 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="158.750mm" height="120.121mm" viewBox="0 0 600 454" role="img" aria-label="CROSS-HOST AGENT MESSAGE FLOW">
+  <title>CROSS-HOST AGENT MESSAGE FLOW</title>
+  <rect id="canvas" x="0" y="0" width="600" height="454" rx="0" fill="#ffffff" stroke="none" stroke-width="1" />
+  <rect id="cell-3" x="12" y="9" width="24" height="23" rx="4" fill="#eff5ff" stroke="none" stroke-width="1" />
+  <text id="cell-4" fill="#2563eb" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle" x="24" y="25.08">B</text>
+  <text id="figure-title" fill="#172b43" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="start" x="46" y="25.08">CROSS-HOST AGENT MESSAGE FLOW</text>
+  <g id="cell-6">
+    <polyline points="12.000,37.000 588.000,37.000" fill="none" stroke="#c1cede" stroke-width="0.8" stroke-linejoin="round" />
+  </g>
+  <rect id="head-element" x="14.0" y="44" width="78" height="38" rx="4" fill="#fff6e5" stroke="none" stroke-width="1" />
+  <text id="cell-8" fill="#975013" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle" x="53" y="68.08">ELEMENT</text>
+  <g id="life-element">
+    <polyline points="53.000,82.000 53.000,439.000" fill="none" stroke="#c1cede" stroke-width="0.85" stroke-linejoin="round" stroke-dasharray="2 5" />
+  </g>
+  <rect id="head-matrix" x="94.0" y="44" width="64" height="38" rx="4" fill="#eff5ff" stroke="none" stroke-width="1" />
+  <text id="cell-11" fill="#2563eb" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle" x="126" y="68.08">MATRIX</text>
+  <g id="life-matrix">
+    <polyline points="126.000,82.000 126.000,439.000" fill="none" stroke="#c1cede" stroke-width="0.85" stroke-linejoin="round" stroke-dasharray="2 5" />
+  </g>
+  <rect id="head-watcher" x="163.0" y="44" width="68" height="38" rx="4" fill="#eff5ff" stroke="none" stroke-width="1" />
+  <text id="cell-14" fill="#2563eb" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle" x="197" y="61.08">WATCH</text>
+  <text id="cell-15" fill="#2563eb" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="middle" x="197" y="75.56">watch.py</text>
+  <g id="life-watcher">
+    <polyline points="197.000,82.000 197.000,439.000" fill="none" stroke="#c1cede" stroke-width="0.85" stroke-linejoin="round" stroke-dasharray="2 5" />
+  </g>
+  <rect id="head-nuomi" x="235.0" y="44" width="62" height="38" rx="4" fill="#eff5ff" stroke="none" stroke-width="1" />
+  <text id="cell-18" fill="#2563eb" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle" x="266" y="61.08">AGENT</text>
+  <text id="cell-19" fill="#2563eb" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="middle" x="266" y="75.56">Nuomi</text>
+  <g id="life-nuomi">
+    <polyline points="266.000,82.000 266.000,439.000" fill="none" stroke="#c1cede" stroke-width="0.85" stroke-linejoin="round" stroke-dasharray="2 5" />
+  </g>
+  <rect id="head-llm" x="302.0" y="44" width="54" height="38" rx="4" fill="#edf8f0" stroke="none" stroke-width="1" />
+  <text id="cell-22" fill="#176839" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle" x="329" y="68.08">LLM</text>
+  <g id="life-llm">
+    <polyline points="329.000,82.000 329.000,439.000" fill="none" stroke="#c1cede" stroke-width="0.85" stroke-linejoin="round" stroke-dasharray="2 5" />
+  </g>
+  <rect id="head-bridge" x="360.0" y="44" width="70" height="38" rx="4" fill="#f4effa" stroke="none" stroke-width="1" />
+  <text id="cell-25" fill="#7758a6" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle" x="395" y="68.08">BRIDGE</text>
+  <g id="life-bridge">
+    <polyline points="395.000,82.000 395.000,439.000" fill="none" stroke="#c1cede" stroke-width="0.85" stroke-linejoin="round" stroke-dasharray="2 5" />
+  </g>
+  <rect id="head-ov" x="435.0" y="44" width="40" height="38" rx="4" fill="#f4effa" stroke="none" stroke-width="1" />
+  <text id="cell-28" fill="#7758a6" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle" x="455" y="68.08">OV</text>
+  <g id="life-ov">
+    <polyline points="455.000,82.000 455.000,439.000" fill="none" stroke="#c1cede" stroke-width="0.85" stroke-linejoin="round" stroke-dasharray="2 5" />
+  </g>
+  <rect id="head-tangyuan" x="479.0" y="44" width="66" height="38" rx="4" fill="#f4effa" stroke="none" stroke-width="1" />
+  <text id="cell-31" fill="#7758a6" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle" x="512" y="61.08">AGENT</text>
+  <text id="cell-32" fill="#7758a6" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="middle" x="512" y="75.56">Tangyuan</text>
+  <g id="life-tangyuan">
+    <polyline points="512.000,82.000 512.000,439.000" fill="none" stroke="#c1cede" stroke-width="0.85" stroke-linejoin="round" stroke-dasharray="2 5" />
+  </g>
+  <rect id="head-mixian" x="548.0" y="44" width="46" height="38" rx="4" fill="#f1f4f7" stroke="none" stroke-width="1" />
+  <text id="cell-35" fill="#54667a" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" x="571" y="57.56">Monitor</text>
+  <text id="cell-36" fill="#54667a" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="middle" x="571" y="75.56">Mixian</text>
+  <g id="life-mixian">
+    <polyline points="571.000,82.000 571.000,439.000" fill="none" stroke="#54667a" stroke-width="1.15" stroke-linejoin="round" stroke-dasharray="8 5" />
+  </g>
+  <text id="cell-38" fill="#975013" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" x="13" y="112.56">1</text>
+  <rect id="cell-39" x="50.5" y="107" width="5" height="11" rx="1.5" fill="#fff6e5" stroke="#975013" stroke-width="0.9" />
+  <rect id="cell-40" x="123.5" y="107" width="5" height="40" rx="1.5" fill="#eff5ff" stroke="#2563eb" stroke-width="0.9" />
+  <g id="send">
+    <polyline points="55.500,113.000 118.755,113.000" fill="none" stroke="#2563eb" stroke-width="1.65" stroke-linejoin="round" />
+    <polygon points="123.500,113.000 116.200,115.920 116.200,110.080" fill="#2563eb" />
+  </g>
+  <text id="cell-42" fill="#2563eb" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="middle" x="89" y="104.56">Send</text>
+  <text id="cell-43" fill="#2563eb" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" x="13" y="137.56">2</text>
+  <g id="store-event">
+    <polyline points="128.500,125.000 145.000,125.000 145.000,142.000 133.245,142.000" fill="none" stroke="#2563eb" stroke-width="1.65" stroke-linejoin="round" />
+    <polygon points="128.500,142.000 135.800,139.080 135.800,144.920" fill="#2563eb" />
+  </g>
+  <text id="cell-45" fill="#2563eb" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start" x="152" y="136.56">Record event</text>
+  <text id="cell-46" fill="#2563eb" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" x="13" y="174.56">3</text>
+  <rect id="cell-47" x="123.5" y="163" width="5" height="11" rx="1.5" fill="#eff5ff" stroke="#2563eb" stroke-width="0.9" />
+  <rect id="cell-48" x="194.5" y="163" width="5" height="31" rx="1.5" fill="#eff5ff" stroke="#2563eb" stroke-width="0.9" />
+  <rect id="cell-49" x="263.5" y="182" width="5" height="11" rx="1.5" fill="#eff5ff" stroke="#2563eb" stroke-width="0.9" />
+  <g id="sync">
+    <polyline points="128.500,169.000 189.755,169.000" fill="none" stroke="#2563eb" stroke-width="1.65" stroke-linejoin="round" />
+    <polygon points="194.500,169.000 187.200,171.920 187.200,166.080" fill="#2563eb" />
+  </g>
+  <text id="cell-51" fill="#2563eb" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="middle" x="161" y="161.56">Sync</text>
+  <g id="wake-agent">
+    <polyline points="199.500,188.000 258.755,188.000" fill="none" stroke="#2563eb" stroke-width="1.65" stroke-linejoin="round" />
+    <polygon points="263.500,188.000 256.200,190.920 256.200,185.080" fill="#2563eb" />
+  </g>
+  <text id="cell-53" fill="#2563eb" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="middle" x="231" y="181.56">Wake</text>
+  <text id="cell-54" fill="#176839" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" x="13" y="233.56">4</text>
+  <rect id="llm-choices" x="315" y="201" width="246" height="74" rx="6" fill="#f5faf6" stroke="#c6e3d1" stroke-width="1" />
+  <rect id="cell-56" x="343" y="206" width="212" height="25" rx="4" fill="#edf8f0" stroke="none" stroke-width="1" />
+  <text id="cell-57" fill="#176839" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="start" x="352" y="223.08">OLLAMA</text>
+  <rect id="cell-58" x="343" y="244" width="212" height="25" rx="4" fill="#edf8f0" stroke="none" stroke-width="1" />
+  <text id="cell-59" fill="#176839" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="start" x="349" y="261.08">LLAMA SERVER</text>
+  <text id="cell-60" fill="#176839" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start" x="509" y="258.56">Fantuan</text>
+  <g id="rpc-link">
+    <polyline points="476.000,263.000 498.150,263.000" fill="none" stroke="#176839" stroke-width="2.5" stroke-linejoin="round" />
+    <polygon points="504.000,263.000 495.000,266.600 495.000,259.400" fill="#176839" />
+  </g>
+  <text id="cell-62" fill="#176839" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="middle" x="490" y="256.56">RPC</text>
+  <text id="cell-63" fill="#176839" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start" x="351" y="241.56">or</text>
+  <g id="ollama-branch">
+    <polyline points="318.000,236.000 329.000,236.000 329.000,219.000 338.450,219.000" fill="none" stroke="#176839" stroke-width="1.5" stroke-linejoin="round" />
+    <polygon points="343.000,219.000 336.000,221.800 336.000,216.200" fill="#176839" />
+  </g>
+  <g id="llama-branch">
+    <polyline points="329.000,236.000 329.000,257.000 338.450,257.000" fill="none" stroke="#176839" stroke-width="1.5" stroke-linejoin="round" />
+    <polygon points="343.000,257.000 336.000,259.800 336.000,254.200" fill="#176839" />
+  </g>
+  <rect id="cell-66" x="263.5" y="216" width="5" height="53" rx="1.5" fill="#eff5ff" stroke="#2563eb" stroke-width="0.9" />
+  <g id="call-llm">
+    <polyline points="268.500,236.000 310.755,236.000" fill="none" stroke="#176839" stroke-width="1.65" stroke-linejoin="round" />
+    <polygon points="315.500,236.000 308.200,238.920 308.200,233.080" fill="#176839" />
+  </g>
+  <text id="cell-68" fill="#176839" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="middle" x="291" y="228.56">Call</text>
+  <g id="generated-text">
+    <polyline points="315.500,263.000 273.245,263.000" fill="none" stroke="#176839" stroke-width="1.65" stroke-linejoin="round" />
+    <polygon points="268.500,263.000 275.800,260.080 275.800,265.920" fill="#176839" />
+  </g>
+  <text id="cell-70" fill="#176839" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="middle" x="291" y="256.56">Text</text>
+  <text id="cell-71" fill="#2563eb" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" x="13" y="290.56">5</text>
+  <rect id="cell-72" x="263.5" y="280" width="5" height="11" rx="1.5" fill="#eff5ff" stroke="#2563eb" stroke-width="0.9" />
+  <rect id="cell-73" x="123.5" y="280" width="5" height="11" rx="1.5" fill="#eff5ff" stroke="#2563eb" stroke-width="0.9" />
+  <g id="bot-reply">
+    <polyline points="263.500,286.000 133.245,286.000" fill="none" stroke="#2563eb" stroke-width="1.65" stroke-linejoin="round" />
+    <polygon points="128.500,286.000 135.800,283.080 135.800,288.920" fill="#2563eb" />
+  </g>
+  <text id="cell-75" fill="#2563eb" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="middle" x="197" y="280.56">@agent-bot reply</text>
+  <text id="cell-76" fill="#7758a6" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" x="13" y="316.56">6</text>
+  <rect id="cell-77" x="123.5" y="307" width="5" height="11" rx="1.5" fill="#f4effa" stroke="#7758a6" stroke-width="0.9" />
+  <rect id="cell-78" x="392.5" y="307" width="5" height="30" rx="1.5" fill="#f4effa" stroke="#7758a6" stroke-width="0.9" />
+  <rect id="cell-79" x="452.5" y="325" width="5" height="49" rx="1.5" fill="#f4effa" stroke="#7758a6" stroke-width="0.9" />
+  <g id="bridge-user-text">
+    <polyline points="128.500,312.000 387.755,312.000" fill="none" stroke="#7758a6" stroke-width="1.65" stroke-linejoin="round" stroke-dasharray="10 4 2 4" />
+    <polygon points="392.500,312.000 385.200,314.920 385.200,309.080" fill="#7758a6" />
+  </g>
+  <text id="cell-81" fill="#7758a6" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="middle" x="260" y="304.56">User text</text>
+  <g id="sync-to-ov">
+    <polyline points="397.500,332.000 447.755,332.000" fill="none" stroke="#7758a6" stroke-width="1.65" stroke-linejoin="round" stroke-dasharray="10 4 2 4" />
+    <polygon points="452.500,332.000 445.200,334.920 445.200,329.080" fill="#7758a6" />
+  </g>
+  <rect id="cell-83" x="263.5" y="346" width="5" height="11" rx="1.5" fill="#f4effa" stroke="#7758a6" stroke-width="0.9" />
+  <g id="write-ov-direct">
+    <polyline points="268.500,352.000 447.755,352.000" fill="none" stroke="#7758a6" stroke-width="1.65" stroke-linejoin="round" stroke-dasharray="10 4 2 4" />
+    <polygon points="452.500,352.000 445.200,354.920 445.200,349.080" fill="#7758a6" />
+  </g>
+  <text id="cell-85" fill="#7758a6" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="middle" x="359" y="345.56">Direct write for Tangyuan</text>
+  <rect id="cell-86" x="392.5" y="366" width="5" height="22" rx="1.5" fill="#f4effa" stroke="#7758a6" stroke-width="0.9" />
+  <g id="ov-poll">
+    <polyline points="452.500,370.000 402.245,370.000" fill="none" stroke="#7758a6" stroke-width="1.65" stroke-linejoin="round" stroke-dasharray="10 4 2 4" />
+    <polygon points="397.500,370.000 404.800,367.080 404.800,372.920" fill="#7758a6" />
+  </g>
+  <rect id="cell-88" x="123.5" y="377" width="5" height="11" rx="1.5" fill="#f4effa" stroke="#7758a6" stroke-width="0.9" />
+  <g id="relay-to-matrix">
+    <polyline points="392.500,383.000 133.245,383.000" fill="none" stroke="#7758a6" stroke-width="1.65" stroke-linejoin="round" stroke-dasharray="10 4 2 4" />
+    <polygon points="128.500,383.000 135.800,380.080 135.800,385.920" fill="#7758a6" />
+  </g>
+  <text id="cell-90" fill="#7758a6" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="middle" x="260" y="375.56">Relay to room</text>
+  <text id="cell-91" fill="#7758a6" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" x="13" y="409.56">7</text>
+  <rect id="cell-92" x="452.5" y="399" width="5" height="11" rx="1.5" fill="#f4effa" stroke="#7758a6" stroke-width="0.9" />
+  <rect id="cell-93" x="509.5" y="399" width="5" height="11" rx="1.5" fill="#f4effa" stroke="#7758a6" stroke-width="0.9" />
+  <g id="read-ov">
+    <polyline points="457.500,405.000 504.755,405.000" fill="none" stroke="#7758a6" stroke-width="1.65" stroke-linejoin="round" stroke-dasharray="10 4 2 4" />
+    <polygon points="509.500,405.000 502.200,407.920 502.200,402.080" fill="#7758a6" />
+  </g>
+  <text id="cell-95" fill="#7758a6" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="middle" x="483" y="398.56">Read</text>
+  <text id="cell-96" fill="#2563eb" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" x="13" y="437.56">8</text>
+  <rect id="cell-97" x="123.5" y="424" width="5" height="11" rx="1.5" fill="#eff5ff" stroke="#2563eb" stroke-width="0.9" />
+  <rect id="cell-98" x="50.5" y="424" width="5" height="11" rx="1.5" fill="#fff6e5" stroke="#975013" stroke-width="0.9" />
+  <g id="show-reply">
+    <polyline points="123.500,430.000 60.245,430.000" fill="none" stroke="#2563eb" stroke-width="1.65" stroke-linejoin="round" />
+    <polygon points="55.500,430.000 62.800,427.080 62.800,432.920" fill="#2563eb" />
+  </g>
+  <text id="cell-100" fill="#2563eb" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="middle" x="89" y="422.56">Show reply</text>
+  <circle id="view-end" cx="571" cy="437" r="2.8" fill="#54667a" stroke="none" stroke-width="1" />
+</svg>

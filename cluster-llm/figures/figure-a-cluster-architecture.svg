@@ -1,0 +1,67 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="158.750mm" height="62.442mm" viewBox="0 0 600 236" role="img" aria-label="CLUSTER ARCHITECTURE">
+  <title>CLUSTER ARCHITECTURE</title>
+  <rect id="paper" x="0" y="0" width="600" height="236" rx="0" fill="#ffffff" stroke="none" stroke-width="1" />
+  <rect id="figure_letter" x="12" y="9" width="23" height="22" rx="4" fill="#f1f5fa" stroke="#c6d5e7" stroke-width="1" />
+  <text id="cell-4" fill="#255ba3" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle" x="23.5" y="26.08">A</text>
+  <text id="cell-5" fill="#172b43" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="start" x="45" y="26.08">CLUSTER ARCHITECTURE</text>
+  <g id="cell-6">
+    <polyline points="12.000,36.000 588.000,36.000" fill="none" stroke="#bcc9d7" stroke-width="1" stroke-linejoin="round" />
+  </g>
+  <rect id="nuomi" x="161" y="46" width="276" height="180" rx="8" fill="#f9fbfd" stroke="#bcc9d7" stroke-width="1.2" />
+  <text id="cell-8" fill="#172b43" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="start" x="174" y="67.08">SERVICE HOST</text>
+  <text id="cell-9" fill="#46586d" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="end" x="429" y="66.56">Nuomi</text>
+  <g id="cell-10">
+    <polyline points="174.000,76.000 429.000,76.000" fill="none" stroke="#bcc9d7" stroke-width="1" stroke-linejoin="round" />
+  </g>
+  <text id="cell-11" fill="#255ba3" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="start" x="174" y="92.56">COMMUNICATION</text>
+  <text id="cell-12" fill="#14643e" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="start" x="174" y="155.56">INFERENCE</text>
+  <rect id="tangyuan" x="12" y="99" width="121" height="56" rx="6" fill="#fdf7ec" stroke="#d4b77f" stroke-width="1.1" />
+  <text id="cell-14" fill="#684409" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle" x="72.5" y="124.08">OPERATOR</text>
+  <text id="cell-15" fill="#684409" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="middle" x="72.5" y="141.56">Tangyuan</text>
+  <rect id="element" x="174" y="98" width="134" height="43" rx="6" fill="#edf4fc" stroke="#9bb8db" stroke-width="1.1" />
+  <text id="cell-17" fill="#255ba3" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle" x="241.0" y="125.58">ELEMENT WEB</text>
+  <rect id="matrix" x="337" y="98" width="92" height="43" rx="6" fill="#edf4fc" stroke="#9bb8db" stroke-width="1.1" />
+  <text id="cell-19" fill="#255ba3" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle" x="383.0" y="116.58">MATRIX</text>
+  <text id="cell-20" fill="#255ba3" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="middle" x="383.0" y="134.06">Synapse</text>
+  <rect id="ov" x="491" y="96" width="97" height="46" rx="6" fill="#f5f1f9" stroke="#c3acd9" stroke-width="1.1" />
+  <text id="cell-22" fill="#67478b" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle" x="539.5" y="116.08">OV ROOM</text>
+  <text id="cell-23" fill="#67478b" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="middle" x="539.5" y="133.56">OpenViking</text>
+  <rect id="ollama" x="174" y="176" width="99" height="43" rx="6" fill="#eff7f1" stroke="#a5cbb0" stroke-width="1.1" />
+  <text id="cell-25" fill="#14643e" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle" x="223.5" y="194.58">OLLAMA</text>
+  <text id="cell-26" fill="#14643e" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="middle" x="223.5" y="212.06">Local LLM</text>
+  <rect id="llama" x="289" y="176" width="140" height="43" rx="6" fill="#eff7f1" stroke="#a5cbb0" stroke-width="1.1" />
+  <text id="cell-28" fill="#14643e" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle" x="359.0" y="194.58">LLAMA SERVER</text>
+  <text id="cell-29" fill="#14643e" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="middle" x="359.0" y="212.06">Distributed LLM</text>
+  <rect id="fantuan" x="491" y="174" width="97" height="45" rx="6" fill="#eff7f1" stroke="#a5cbb0" stroke-width="1.1" />
+  <text id="cell-31" fill="#14643e" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle" x="539.5" y="193.58">WORKER</text>
+  <text id="cell-32" fill="#14643e" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="middle" x="539.5" y="211.06">Fantuan</text>
+  <g id="operator_element">
+    <polyline points="133.000,119.000 169.320,119.000" fill="none" stroke="#255ba3" stroke-width="1.6" stroke-linejoin="round" />
+    <polygon points="174.000,119.000 166.800,121.880 166.800,116.120" fill="#255ba3" />
+  </g>
+  <g id="element_matrix">
+    <polyline points="308.000,119.000 332.320,119.000" fill="none" stroke="#255ba3" stroke-width="1.6" stroke-linejoin="round" />
+    <polygon points="337.000,119.000 329.800,121.880 329.800,116.120" fill="#255ba3" />
+  </g>
+  <g id="matrix_ov">
+    <polyline points="433.680,119.000 486.320,119.000" fill="none" stroke="#67478b" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="10 4 2 4" />
+    <polygon points="429.000,119.000 436.200,116.120 436.200,121.880" fill="#67478b" />
+    <polygon points="491.000,119.000 483.800,121.880 483.800,116.120" fill="#67478b" />
+  </g>
+  <text id="cell-36" fill="#67478b" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" x="464" y="109.56">BRIDGE</text>
+  <g id="operator_llama">
+    <polyline points="133.000,145.000 148.000,145.000 148.000,163.000 359.000,163.000 359.000,171.320" fill="none" stroke="#14643e" stroke-width="1.6" stroke-linejoin="round" />
+    <polygon points="359.000,176.000 356.120,168.800 361.880,168.800" fill="#14643e" />
+  </g>
+  <g id="local_inference_branch">
+    <polyline points="223.000,163.000 223.000,171.320" fill="none" stroke="#14643e" stroke-width="1.6" stroke-linejoin="round" />
+    <polygon points="223.000,176.000 220.120,168.800 225.880,168.800" fill="#14643e" />
+  </g>
+  <circle id="inference_fork" cx="223" cy="163" r="2.3" fill="#14643e" stroke="none" stroke-width="1" />
+  <g id="llama_fantuan">
+    <polyline points="429.000,197.000 484.240,197.000" fill="none" stroke="#14643e" stroke-width="3.2" stroke-linejoin="round" />
+    <polygon points="491.000,197.000 480.600,201.160 480.600,192.840" fill="#14643e" />
+  </g>
+  <text id="cell-41" fill="#14643e" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" x="464" y="187.56">RPC</text>
+</svg>

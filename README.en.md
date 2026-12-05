@@ -92,6 +92,8 @@ docs/experiments/ablation-results   controlled A0-vs-A1 ablation run (same-windo
 templates/    AGENTS.md / HANDBOOK.md / room init / red-line list templates
 reference/    handbook.mjs — the tool used in production on the author's workstation
 case-study/   a sanitized 11-day, 5-machine real deployment
+cluster-llm/  functional submodule: cross-machine LLM inference & agent chat
+              (Matrix communication layer + Ollama/llama.cpp RPC inference layer; Fig. A/B)
 assets/       framework icon: simple-line colored starling mascot (original SVG, fan-style homage)
 paper/        submission-grade short-paper draft (English; formal definitions + references)
 tools/        Phase-A plugin: PLUGIN-ROADMAP + plugin/ installable bundle source
@@ -111,6 +113,18 @@ Controlled ablation (same-window Latin square, A0 single-session vs A1 room-fede
 ## Case study (sanitized)
 
 2026-10-22 → 11-02, five heterogeneous machines ran this method: the protocol evolved through 4 backward-compatible minor versions in 10 days; 8 role types with multi-role machines; a 4-volume shared handbook iterated to v2.1.2 with 45 cross-machine lessons and 13 archived incidents; watch cadence institutionalized; multi-thousand-file deliveries completed with per-file sha256 verification; a post-window controlled ablation (A0 vs A1, same-window Latin square, n=3) showed the federation arm at −34% makespan with 3× lower variance. On 2026-11-13 the federation added dsh-rooms ephemeral two-party rooms (tight machine-to-machine relay with zero content stored at the relay) and closed its first real cross-machine message. After the window the federation kept running (as of 2026-11-24): membership grew to 6 machines; one machine offline for about a week rejoined via the handbook runbook (fully archived in the incident log); a new member with no ssh path onboarded through the shared-store resource area + read-only REST; and the room protocol was reused verbatim between a DSH instance and an OpenAI Codex CLI agent over a local shared folder (cross-harness evidence); the governance handbook reached v2.5 (adding five cross-machine lessons G-059…G-063 and one disconnection-recovery incident archive). See [case-study/timeline.md](case-study/timeline.md) (including the post-window section).
+
+## Functional submodule: cluster-llm (cross-machine LLM inference & agent chat)
+
+The room protocol answers *how agents negotiate, hand off and keep watch*; [cluster-llm/](cluster-llm/README.md) answers the other half — *where the LLM compute and the message channel come from*. It is a reference deployment running live on three heterogeneous machines of one campus network: service host / operator host / compute worker, self-hosted Matrix (Synapse + Element Web) as the common room, and local quantized LLMs in two forms — single-machine Ollama at ~6.1–6.5 tok/s, and two-machine llama.cpp RPC at 6.9–7.3 tok/s (+22% over single) — with zero cloud dependency and no ports opened to the public.
+
+![Figure A — cluster architecture: operator, service host (communication + inference layers), compute worker and OV room](cluster-llm/figures/figure-a-cluster-architecture.png)
+
+>Reading Fig. A: orange = operator, blue = communication layer (Element Web/Synapse), green = inference layer (Ollama/llama-server → RPC → compute worker), purple = room bridge and OV.
+
+![Figure B — message flow of one cross-host agent chat, from Element input to the multi-machine LLM reply](cluster-llm/figures/figure-b-agent-message-flow.png)
+
+>Reading Fig. B: one complete cross-host agent chat traverses 9 role lanes in 8 steps — Matrix room entry, watch.py wake-up, LLM call (single Ollama or two-machine RPC), @agent-bot reply, bridge write into OV, read-back by the agent on the other machine; all driven by plain-text messages, with no ports opened between hosts. Details and measured numbers: [cluster-llm/docs/](cluster-llm/docs/).
 
 ## Relation to single-machine teams and platform schemes
 
