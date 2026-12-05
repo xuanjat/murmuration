@@ -9,7 +9,7 @@
 | Cross lists | cs.DC (Distributed, Parallel, and Cluster Computing); cs.AI |
 | Title | Murmuration: Federating LLM Agents Across Machines with Nothing but Text |
 | Authors | Lifeng Tian (corresponding; xuanjat77@gmail.com); Chengxu Han (chengxuhan0313@163.com) |
-| Abstract | 见 abstract.txt（纯文本，无TeX命令；1919字符，压到arXiv 1920上限内；PDF内为完整版） |
+| Abstract | 见 abstract.txt（纯文本，无TeX命令；1868字符，留出arXiv 1920上限余量；PDF内为完整版） |
 | Comments | 9 pages, 3 figures, 1 table, 31 references (IEEEtran journal template, 2026-12-05); sanitized field deployment plus a second three-machine deployment that federates the inference layer; source and artifacts: https://github.com/xuanjat/murmuration |
 | ACM class | I.2.11（可选） |
 | Journal ref / DOI / Report number | 无 |
