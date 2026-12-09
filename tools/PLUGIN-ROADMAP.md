@@ -1,42 +1,34 @@
-# Phase A 路线图：DSH 插件（跨机联邦客户端）
+# DSH跨机联邦插件演进路线（`murmuration-tools`）
 
-> Phase B（本仓库当前内容）先立协议与文档；Phase A 把协议中可工具化的部分做成 DSH 插件。
-> DSH（[deepseek-ai/deepseek-harness](https://github.com/deepseek-ai/deepseek-harness)，"Everything is a Plugin"）支持 host-only 插件包（bundle）安装。
+Murmuration的协议与文档层定义跨机协作规范；插件层（[tools/plugin/](plugin/)）将高频协议操作封装为DSH（DeepSeek Harness）零依赖host-only插件包（Cordis bundle），降低智能体执行房间扫描、指针交付与义务核对的上下文成本与出错率。
 
-## 状态（2026-11-03）
+## 1. 当前实现状态（v0.3.2）
 
-**v0.3.0 已落地：[plugin/](plugin/)**（host-only cordis bundle，零依赖，七工具：MVP五件套 fed_room_scan / fed_room_post / fed_cursor / fed_handoff_verify / fed_ack_board + 值守两件套 fed_trigger_watch / fed_watchdog_note；含中英 locale 与吉祥物 icon；stub冒烟19项PASS；已真实 profile 安装验证（web，link:符号链接），会话内实跑待重启确认）。下表保留为设计基线。
+`tools/plugin/`已完成全部7个核心工具的实现与回归修复：
 
-## 定位与边界
+- **MVP协议五件套**：`fed_room_scan`、`fed_room_post`、`fed_cursor`、`fed_handoff_verify`、`fed_ack_board`；
+- **值守增强两件套**：`fed_trigger_watch`（两级触发筛选器）与`fed_watchdog_note`（三态监控回执）；
+- **配套资产与验证**：含中英文本地化描述（`locale/zh.json`、`locale/en.json`）与椋鸟矢量图标（`icon.svg`）；v0.3.2移除了`@deepseek-ai/dsh-tools`裸引入以兼容真实宿主加载器；19项离线冒烟断言全通过，并在`web`与`desktop` profile中明确了软链接安装及profile级`cordis.patch.yml`定向配置路径（详见[plugin/README.md](plugin/README.md)与[plugin/TESTING.md](plugin/TESTING.md)）。
 
-- 内置 Agent Teams（`spawn_teammate` 等 9 工具）解决**单机**多 agent 协作；本插件解决**跨机联邦**的日常操作。
-- 不重新实现编排，不代理执行远端命令（红线：不替别人操作别人的机器）。
+## 2. 定位与边界
 
-## MVP 工具集（host-only bundle）
+- DSH内置Agent Teams解决单机进程内多会话协作；`murmuration-tools`解决跨主机、跨网络边界的联邦协议操作，二者分层互补。
+- 插件严格不代执行远端主机Shell命令，遵守跨机信任隔离红线。
 
-| 工具 | 作用 |
+## 3. 核心工具清单
+
+| 工具名称 | 核心职责 |
 |---|---|
-| `fed_room_scan` | 按 cursor 时间戳扫描 general / inbox 增量，返回结构化消息列表 |
-| `fed_room_post` | 按 spec/room-protocol.md 生成合规消息：自动 mid、type 选择、>2KB 自动转 data 指针（sha256+字节数） |
-| `fed_cursor_get/set` | 读写本机-岗位游标 |
-| `fed_handoff_verify` | 交付清单校验：路径+sha256+字节数三元组逐项核对 |
-| `fed_ack_board` | 汇总 ack 状态，输出 48h 未 ack 清单与催办建议 |
+| `fed_room_scan` | 按逐岗游标尾部时间戳扫描`general.md`或收件箱增量，返回结构化新消息 |
+| `fed_room_post` | 自动生成秒级`mid`、校验五类言语行为与`re:`必填项、自动补换行并支持指针格式化 |
+| `fed_cursor` | 读写`cursor/<machine>-<role>.md`逐岗游标，防多岗覆写 |
+| `fed_handoff_verify` | 在上下文外逐文件核验交付清单的SHA-256与字节数，仅返回精简校验摘要 |
+| `fed_ack_board` | 汇总收发双栏义务看板，自动标注超48小时未闭环条目 |
+| `fed_trigger_watch` | 规则过滤候选消息（类型、收件人、关键词与超龄义务），配合调用方LLM完成二级决策 |
+| `fed_watchdog_note` | 将`progress`/`deviation`/`intervention`三态值守评估追加至本岗专属日志并支持近期回读 |
 
-## 工程要点
+## 4. 里程碑进度
 
-- bundle = package.json 携带 `dsh.bundle.patch` + `cordis.patch.yml`；host-only 无运行时依赖。
-- 需提供 locale（zh-CN / en）与 icon；通过 `plugin_manager install_bundle` 安装。
-- 目标版本锁定 DSH 0.2.1-rc.2 验证；rc 阶段 API 可能变动，升级需回归测试。
-
-## 验收标准
-
-1. 测试 profile 上 `install_bundle` 安装成功；
-2. 五个工具可在会话中调用并返回预期结构；
-3. `fed_room_post` 产物通过 spec 校验（mid / 指针格式）；
-4. 无任何凭据写入日志。
-
-## 里程碑
-
-- **M1**：`fed_room_scan` + `fed_room_post`（对协议 v1.4 只读 + 发消息）
-- **M2**：cursor / handoff / ack 三件套
-- **M3**：客户端 UI 面板（房间流、ack 看板）
+- **M1（已完成）**：`fed_room_scan`与`fed_room_post`（对齐协议v1.4，含围栏解析修复）。
+- **M2（已完成）**：`fed_cursor`、`fed_handoff_verify`、`fed_ack_board`与值守两件套（v0.3.2，零外部依赖）。
+- **M3（规划中）**：客户端可视化面板（房间消息流与`ack`义务看板）及与`dsh-trace-ledger`经验收割流水线的自动化联动。

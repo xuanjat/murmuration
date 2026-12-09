@@ -1,34 +1,33 @@
-# 多agent审稿修订工作流 v1（review workflow）
+# 多智能体隔离审稿与修订工作流（v1）
 
-> 来源：本文档记录2026-11-09对paper/main.md执行的第二轮审稿修订循环的设计与运行口径。方法论双源：DeepSeek《Super-agent设计探索》五架构件（Router/Worker双层、Trigger两级流水线、Watchdog回路、Inline&Spill、Chain of Recall）×开源skill PaperJury（github.com/Spark-To-Paper-Skills/paperjury，1217★，投稿前审稿压力测试；三原语Skill/Workflow/Memory、v3法庭引擎、评审员隔离与反跳读规则）。skill正文已存本机`skills/paperjury/`（SKILL.md+references/reviewer-personas.md）。
+本文档记录2026-11-09对[paper/main.md](../../paper/main.md)执行第二轮审稿修订循环（R2）的流程设计与执行结果。该工作流结合Super-agent的五类架构原语与多角色评审隔离规范（PaperJury），用于保证学术稿件在数值、引文、形式化推导与边界表述上的内部一致性。
 
-## 架构映射（super-agent构件 → 本循环实现）
+## 1. 架构机制映射
 
-| Super-agent构件 | 本循环实现 |
+| 架构原语 | 本轮审稿修订实现 |
 |---|---|
-| Router/Worker双层 | 主会话lead=Router（任务分解/分派/合并/预算）；每席评审员=独立subagent（隔离上下文，互不可见） |
-| Trigger两级流水线 | 一级程序规则过滤（node脚本：禁词\bprove\b/\bshows\b、引用完整性、CJK残留、数字口径扫描）→二级LLM判断（三席评审员逐字引文输出） |
-| Watchdog三态回路 | Router对每席返回核验：progress（schema合格+coverage全覆盖）/deviation（未按schema或越权读禁文件）/intervention（重派或Router代行） |
-| Inline & Spill | 评审员只读论文全文+指定证据文件，不带全库；Router侧持ledger |
-| Chain of Recall | review-r2.md的条目带verbatim quote+section锚点，修订后可回链核验 |
+| Router/Worker双层分工 | 主控会话担任Router（负责任务拆解、派发、去重归并与修订把关）；三席评审员作为独立隔离Subagent运行，彼此不可见上下文 |
+| 两级触发筛选 | 第一级由确定性Node脚本扫描禁用过强动词（如`prove`）、引文编号完整性、残留非英文字符及数值口径；第二级由三席评审员输出逐字引文评审意见 |
+| Watchdog三态核验 | Router按三态验收每席输出：`progress`（结构合规且覆盖全文）、`deviation`（未按Schema或越权读取禁读文件）与`intervention`（重派或人工介入） |
+| Inline & Spill上下文隔离 | 评审员仅载入论文正文与指定证据文件，不载入全仓历史草稿；总台账由Router侧集中维护 |
+| Chain of Recall溯源链 | `paper/review-r2.md`每条评审意见均绑定原文逐字引文与章节锚点，修订完成后逐项回链核验 |
 
-## PaperJury引擎步骤 → 本循环裁剪（N=3席、单轮）
+## 2. 七步执行流程（三席隔离、单轮闭环）
 
-1. **指派**：R1=MAS/协同（新颖性、claim ladder、贡献定位）；R2=分布式系统/安全（§4消息演算与成本模型、并发、integrity≠authenticity、§8完备性）；R3=写作与一致性（数字对台账、术语、摘要-正文对齐、参考文献）+natural-ablation并入评估。
-2. **通读+反跳读**：每席必读全文；每条weakness必须含≥8词逐字引文（cannot quote = did not read）；输出per-section coverage。
-3. **合并分诊**：Router去重，significance取MAX；mechanical/minor→直接润色轨；substantive/major→庭审轨。
-4. **庭审**：对每条major指控——整篇辩护（defense）+去相关陪审团表决；判定≥80%存活且一边>60%方可关闭，否则author-required。
-5. **召回审计+起草**：修订前复核强共识项；每条存活issue带close_criterion（一句可检验的编辑标准）。
-6. **编辑安全链**：确定性守卫（禁词=0、引用[1]-[31]全被文内引用、CJK=0、中英间距规范）→pandoc+pdflatex×2零错→LEDGER记closed。
-7. **书记员**：review-r2.md=台账（raised/trial/valid-fixable/closed/author-required）+收敛计数。
+1. **分席指派**：R1负责多智能体系统与新颖性定位；R2负责分布式系统、消息演算、成本模型与安全边界；R3负责数值台账一致性、术语规范、摘要与正文对齐、参考文献核查及自然对照并入评估。
+2. **通读与反跳读约束**：要求每席完整阅读全文，每条实质性意见必须附带不少于8词的原文逐字引文，并输出分节覆盖清单。
+3. **归并分诊**：Router对三席意见去重合并并按最高严重度定级，区分机械性语言问题与实质性论证修订。
+4. **争议裁决**：对高严重度实质性指控执行全文辩护与共识复核，明确每条保留问题的可检验关闭标准（`close_criterion`）。
+5. **定点修订**：在作者预先授权的文本修订边界内逐项修改；凡涉及新增实验或外部数据的事项单独登记，不在编辑阶段擅自扩写。
+6. **确定性安全链校验**：执行自动化脚本检查（禁用词清零、引文`[1]`至`[31]`全量正文引用、零乱码字符）并完成双遍`pdflatex`编译零报错验证。
+7. **台账关闭**：在`paper/review-r2.md`记录全部条目的状态转换与最终收敛计数。
 
-## 硬规则（沿用PaperJury，venue无关）
+## 3. 隔离纪律
 
-- 作者事先授权（tlf拍板"执行"即预授权；越出授权边界=语言级修订者方可自动落，需新数据/新实验的一律author-required）。
-- 评审员隔离：新鲜眼睛、无前轮泄漏（不读review-r1.md）、互不可见台账。
-- 无泄漏：审稿过程记录不进正文。
-- 分歧先讨论后覆盖，覆盖必留痕。
+- **权限边界**：语言与论证结构修订在预授权范围内自动落地，涉及新增实验数据或改变核心事实口径的建议必须留交作者拍板。
+- **信息隔离**：评审员不读取上一轮审稿记录（`review-r1.md`）且彼此隔离，避免锚定偏差。
+- **无过程泄漏**：审稿工作流台账独立存档，不向论文正文泄漏内部流程痕迹。
 
-## 运行记录
+## 4. R2轮运行结果摘要（2026-11-09）
 
-- 2026-11-09 R2轮：三席隔离评审返回（R1=MAS 5M8m、R2=DISTSYS 4M+minor、R3=CONSISTENCY 3M+minor+消融fold-in-with-changes判定）；Router合并去重37条；11条major全判substantive-editorial，未触发庭审；batch3a=32编辑、batch3b=§8/§9/refs/重编号/natural-ablation共20+处；台账=paper/review-r2.md（37行全closed）。
+三席隔离评审分别提出R1（5项Major、8项Minor）、R2（4项Major及若干Minor）与R3（3项Major及若干Minor，并确认自然对照段落并入方案）。Router合并去重后形成37条台账项，全部11条Major均归类为可闭环的编辑与论证修订，分两批落地（正文32处编辑及第8节、第9节、参考文献重编号与自然对照并入20余处），最终`paper/review-r2.md`中37项全部关闭。

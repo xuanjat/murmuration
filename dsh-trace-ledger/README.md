@@ -1,135 +1,114 @@
-# dsh-trace-ledger
+# dsh-trace-ledger：DSH只读轨迹账本插件（v0.1.0）
 
-**DSH（DeepSeek Harness）只读轨迹账本插件**：把宿主里发生的会话事件元数据持续记录成带哈希链的JSONL流水，为“挖掘agent操作经验”的下游流水线提供免解压的直读数据源。
+`dsh-trace-ledger`是Murmuration联邦的单机侧只读观测子模块，亦可作为独立DSH（DeepSeek Harness）插件单独安装。插件在会话运行期间以零依赖方式将白名单元数据事件持续写入带哈希链的JSONL流水，为下游经验收割与故障统计流水线提供免解压直读数据源。
 
-Read-only metadata-only event journal for DSH, with hash chain, batched writes, kill switch and 90-day retention. It never records message content or argument values.
+> Read-only metadata-only event journal for DSH with per-day hash chaining, batched writes, an instant kill switch, and 90-day retention. Message content and raw argument values never touch disk.
 
-> 本目录是[murmuration](../README.md)主仓的功能子树（联邦的单机侧观测层），也可作为独立DSH插件单独安装。
+## 1. 设计动因
 
-## 为什么需要它
+DSH默认采用zstd压缩归档历史会话快照。当需要定期统计高频失败工具、异常错误码分布或反复出现的操作路径时，事后批量解压检索的开销过高。`dsh-trace-ledger`在事件触发时直接按工作区、按日沉淀结构化元数据流水，并将隐私隔离落实为代码级硬约束。
 
-DSH的会话档案默认压缩存储（zstd快照），想统计“哪类工具调用常失败、哪种操作套路反复出现”就得先解压考古，成本高、做不勤。经验固化真正缺的是**活水数据**：事件发生时顺手留痕，按天分文件、按工作区分目录，收割脚本直接读表。
+## 2. 核心特性
 
-本插件就是那个留痕器——并且把隐私边界做成了代码级硬约束，而不是口头承诺。
+- **代码级白名单采集**：仅记录`session`、`turn/start`、`tool/ptc-dispatch`与`approval/decided`四类元数据事件，`user/message`等一切正文与响应事件直接丢弃。
+- **参数脱敏与键路径蒸馏**：工具调用仅保留参数键名路径（嵌套深度不超过2、单层键数不超过20、总数不超过24）及参数对象整体的SHA-256前16位十六进制摘要，原始参数值永不落盘。
+- **每日哈希链防篡改**：每个工作区每日维护一条独立哈希链，每条记录的`h`字段为前序记录JSON字符串的SHA-256前16位，支持离线逐行校验完整性。
+- **低开销三条件批写**：满足缓冲达50条、5秒定时或`turn/start`轮次边界任一条件时批量落盘，避免逐事件阻塞磁盘I/O。
+- **90天自动保留期**：启动时按文件`mtime`清理超过90天的历史账本，每日最多扫描一次。
+- **宿主故障完全隔离**：全链路包裹异常捕获，写失败后立即自停用（`enabled = false`）并记录单行错误日志；定时器调用`unref()`，不阻止宿主正常退出。
+- **一键急停开关**：在账本根目录放置空文件`OFF`即可全量旁路，删除后恢复。
 
-## 核心特性
+## 3. 安装步骤
 
-- **白名单采集**：只记`session`、`turn/start`、`tool/ptc-dispatch`、`approval/decided`四类元数据事件；`user/message`等一切正文事件直接丢弃
-- **参数值不落盘**：工具调用只记参数键名路径（深度≤2、≤24个）＋参数整体的sha256前16位
-- **哈希链防篡改**：每条记录`h`字段=前条记录的sha256前16位，可逐行验证账本完整性
-- **90天自动保留期**：按文件mtime过期清理，每日最多扫一次
-- **批写低开销**：50条/5秒/轮次边界三条件触发落盘，不逐条写盘
-- **绝不弄崩宿主**：全部逻辑try-catch包裹，写失败即自停用，定时器unref不阻止宿主退出
-- **一键急停**：账本根目录放一个空`OFF`文件即全旁路
+前置环境：DSH桌面版（实测`0.2.2-rc.5`，Windows 11）、Node.js `^22.19.0`或`>=24`，以及`pnpm`。
 
-## 安装
-
-**前置要求**：DSH桌面版（实测0.2.2-rc.5）＋Node.js ^22.19.0或≥24＋pnpm。
-
-> 注意：`dsh plugin --profile desktop add <本地路径>`会被CLI拒绝（desktop profile归Electron应用独占管理），所以走手动流程：
+由于`desktop` profile由Electron应用独占管理，CLI命令`dsh plugin --profile desktop add <路径>`会被拒绝，须按以下两步手动安装：
 
 ```powershell
-# 1. 在desktop profile目录安装（建立symlink并写入dependencies）
+# 1. 在desktop profile目录创建本地依赖软链接
 cd $HOME\.dsh\profiles\desktop
-pnpm add <本仓库的绝对路径>
+pnpm add <本插件目录的绝对路径>
 
-# 2. 手动把插件名加进package.json的 dsh.profile.bundles 数组
-#    （与dependencies两处必须一致）
+# 2. 手动在package.json的 dsh.profile.bundles 数组中加入 "dsh-trace-ledger"
+#    （须与 dependencies 中的键名完全一致）
 ```
 
-`pnpm add`完成后`node_modules/dsh-trace-ledger`应是指向本仓库的SymbolicLink。
+安装完成后，`node_modules\dsh-trace-ledger`应为指向本插件目录的符号链接（SymbolicLink）。
 
-## 验证安装
+## 4. 安装验证与自检
 
 ```powershell
-# 离线自测（不依赖DSH运行）
-node <仓库路径>\selftest.mjs        # 期望输出 9/9 ALL PASS
+# 1. 运行9项离线断言自检（不依赖DSH运行）
+node <本插件目录>\selftest.mjs
+# 期望输出：9/9 ALL PASS
 
-# 加载自检
+# 2. 核验模块导出结构
 node --input-type=module -e "import('file:///' + process.env.USERPROFILE.replace(/\\\\/g,'/') + '/.dsh/profiles/desktop/node_modules/dsh-trace-ledger/index.mjs').then(m => console.log('OK', m.name, m.inject))"
 ```
 
-然后**重启DSH**→开新会话→随便跑几个工具→查账本：
+随后重启DSH并开启新会话执行任意工具调用，核查账本落盘：
 
 ```powershell
 Get-ChildItem $HOME\.dsh\trace-ledger -Recurse -File
-# 期望：<工作区名>/ledger-<当天日期>.jsonl，内有 "e":"session" 的 boot 探针记录
+# 期望输出：<workspace>/ledger-YYYY-MM-DD.jsonl，首条含 "e":"session" 的boot探针记录
 ```
 
-## 使用
+## 5. 日常使用与数据格式
 
-### 读账本
+### 读取与检索
 
 ```powershell
-# 看今天的工具调用流水
-Get-Content $HOME\.dsh\trace-ledger\<工作区名>\ledger-$(Get-Date -Format yyyy-MM-dd).jsonl
+# 查看指定工作区当日轨迹流水
+Get-Content $HOME\.dsh\trace-ledger\<workspace>\ledger-$(Get-Date -Format yyyy-MM-dd).jsonl
 
-# 只提取失败的工具调用（jq示例）
+# 筛选失败的工具调用（jq示例）
 jq -c 'select(.e=="tool/ptc-dispatch" and .d.ok==false)' ledger-*.jsonl
 ```
 
-### 紧急停用（kill switch）
+### 紧急旁路与恢复
 
 ```powershell
-New-Item $HOME\.dsh\trace-ledger\OFF -ItemType File   # 空文件即全旁路
-Remove-Item $HOME\.dsh\trace-ledger\OFF              # 删除即恢复
+New-Item $HOME\.dsh\trace-ledger\OFF -ItemType File   # 创建空文件即全旁路
+Remove-Item $HOME\.dsh\trace-ledger\OFF               # 删除即恢复采集
 ```
 
-### 数据格式速览
-
-每行一个JSON对象：
+### 单行JSONL数据结构
 
 ```json
-{"v":1,"h":"a3f9c2…","t":"2026-12-05T13:42:50.101Z","ws":"my-project","sid":"sess-1","seq":3,"e":"tool/ptc-dispatch","d":{"c":"c1","n":"read","ok":true,"ec":null,"k":["file_path"],"a":"9d8f21e0b1a2c3d4"}}
+{"v":1,"h":"a3f9c2...","t":"2026-12-05T13:42:50.101Z","ws":"my-project","sid":"sess-1","seq":3,"e":"tool/ptc-dispatch","d":{"c":"c1","n":"read","ok":true,"ec":null,"k":["file_path"],"a":"9d8f21e0b1a2c3d4"}}
 ```
 
 | 字段 | 含义 |
 |---|---|
-| `v` | 记录格式版本（当前1） |
-| `h` | 前条记录的sha256前16位（文件内链，链头为null） |
-| `t` | 事件时间（ISO 8601） |
-| `ws` | 工作区名（取会话cwd末段，特殊字符替换为_） |
-| `sid` | 会话ID |
-| `seq` | 该工作区当日事件序号 |
-| `e` | 事件类型（见白名单） |
-| `d` | 事件载荷（`d.a`永远是哈希，不是参数值） |
+| `v` | Schema版本号（当前为`1`） |
+| `h` | 前一条记录的SHA-256前16位（当日首条链头为`null`） |
+| `t` | 事件时间戳（ISO-8601） |
+| `ws` | 工作区标识（取会话`cwd`末段，非字母数字下划线连字符替换为`_`） |
+| `sid` | 会话标识 |
+| `seq` | 该工作区当日事件递增序号 |
+| `e` | 白名单事件类型 |
+| `d` | 蒸馏后的元数据载荷（`d.a`恒为摘要哈希而非参数原文） |
 
-完整字段与事件载荷说明见[docs/技术手册.md](docs/技术手册.md)。
+完整Schema定义、哈希链离线校验脚本与宿主集成规范见[docs/技术手册.md](docs/技术手册.md)。
 
-## 常见问题
+## 6. 常见问题排查
 
-**装好了但没有数据？**
-①确认DSH重启过（旧会话看不到新插件）；②检查`~/.dsh/trace-ledger/OFF`不存在；③账本目录可写；④写失败会自停用——看DSH日志里有无`[trace-ledger] disabled after write failure`，修复权限后重启即恢复。
+- **安装后未生成账本文件**：依次确认（1）已完成DSH重启（旧会话不会热加载新插件）；（2）`~/.dsh/trace-ledger/OFF`不存在；（3）目录具备写权限；（4）DSH日志中无`[trace-ledger] disabled after write failure`提示（修复权限后重启恢复）。
+- **性能开销评估**：事件采集仅在内存中完成键名遍历与SHA-256计算，磁盘写入采用三条件批写，单轮耗时远低于一次常规工具调用。
+- **隐私边界核验**：`d.k`仅含键名路径，`d.a`为参数整体不可逆摘要，账本文件不包含任何路径值、命令文本或对话正文。
+- **自定义存储目录**：默认根目录为`~/.dsh/trace-ledger`，构造`TraceLedger`时传入`{root: "<路径>"}`即可覆盖。
 
-**它会让DSH变慢吗？**
-采集路径纯内存操作（字符串拼接+sha256），落盘批写（50条/5秒/轮界）。单轮次开销远低于一次工具调用本身。
-
-**参数会被记录吗？**
-不会。`d.k`只是键名（如`file_path`），`d.a`是参数整体的sha256前16位。从账本里反推不出任何路径、命令或正文。
-
-**想自定义数据目录？**
-账本根目录默认`~/.dsh/trace-ledger`；构造`TraceLedger`时传`{root: <路径>}`可覆盖（见技术手册§配置）。
-
-## 卸载
+## 7. 卸载流程
 
 ```powershell
-# 1. 还原profile的package.json（装之前备份的），或在其中删掉两处条目：
-#    dependencies里的 "dsh-trace-ledger": "link:…" 与 dsh.profile.bundles 数组里的 "dsh-trace-ledger"
-# 2. 在profile目录跑 pnpm install，删 node_modules\dsh-trace-ledger
+# 1. 恢复安装前备份的package.json，或手动移除dependencies与dsh.profile.bundles中的"dsh-trace-ledger"
+# 2. 在desktop profile目录重新执行 pnpm install，并移除 node_modules\dsh-trace-ledger
 # 3. 重启DSH
-# 4. 数据清理（可选）：Remove-Item $HOME\.dsh\trace-ledger -Recurse
+# 4. 按需清理本地历史账本：Remove-Item $HOME\.dsh\trace-ledger -Recurse
 ```
 
-## 文档
+## 8. 兼容性与许可
 
-- [docs/技术手册.md](docs/技术手册.md)——架构设计、数据schema、隐私安全模型、宿主集成协议、故障处理、开发指南
-
-## 兼容性
-
-- 实测环境：DSH桌面版0.2.2-rc.5（Windows 11，desktop profile）
-- Node.js ^22.19.0 || >=24；无任何运行时依赖（零依赖，只用Node内置模块）
-- 不import任何宿主内部模块（`@deepseek-ai`scope），规避插件加载红线
-
-## License
-
-[MIT](LICENSE)
+- 实测环境：DSH桌面版`0.2.2-rc.5`（Windows 11，`desktop` profile）。
+- 运行时要求：Node.js `^22.19.0 || >=24`，零第三方运行时依赖，不引用宿主内部`@deepseek-ai`模块。
+- 开源许可：[MIT](LICENSE)。

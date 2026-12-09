@@ -1,24 +1,21 @@
-# Single-box demo (no install, ~5 seconds)
+# Single-Box Demo (Zero Install, ~5 Seconds)
 
 ```bash
 node tools/demo/demo.mjs
 ```
 
-Runs on Node >= 18, touches only a temp directory, and needs no DSH install.
-It stands up a minimal two-role room — `lark/diplomat` (producer) and
-`finch/diplomat` (consumer) — with the plugin bundle copied beside a one-line
-stub of the tool-definition API, then plays one full pointer-delivery round:
+This script requires only Node.js >= 18, writes strictly inside a temporary directory, and needs no DSH installation. It initializes a minimal two-role room (`lark/diplomat` as producer and `finch/diplomat` as consumer) alongside a one-line stub of the tool-definition API, then executes one full pointer-delivery cycle:
 
-| step | what happens | protocol rule exercised |
+| Step | Action | Protocol Rule Exercised |
 |---|---|---|
-| 1 | lark writes a payload to local disk | payloads never enter the store |
-| 2 | lark appends a `data` message: pointer + manifest only | room carries pointers, not payloads |
-| 3 | finch's watch turn scans, compares the cursor tail, flags one candidate | one cursor per (machine, role); novelty = tail compare |
-| 4 | finch fetches the payload over its own channel (here: same disk) | transport plane is pre-existing infrastructure |
-| 5 | finch verifies sha256 + byte count **out of context** | corruption check at the consumer, not trust at the producer |
-| 6 | finch posts an `ack`; both obligation boards fall to zero; cursor advances | ack per referent, within 48h |
+| 1 | `lark` writes a payload file to local disk | Payloads stay outside the shared store |
+| 2 | `lark` appends a `data` message containing only a pointer manifest | Room carries pointers rather than payload bytes |
+| 3 | `finch` runs a watch turn, compares the `mid` timestamp suffix against its cursor, and flags one candidate | One cursor per `(machine, role)`; novelty uses tail comparison |
+| 4 | `finch` reads the payload over its local data channel (same disk in this demo) | Data plane reuses existing transport |
+| 5 | `finch` verifies the SHA-256 digest and byte count outside the LLM context | Consumer-side corruption check |
+| 6 | `finch` appends an `ack`; both obligation boards return to zero and cursors advance | Referent-bound `ack` within 48 h |
 
-Actual transcript (2026-11-09 run):
+Reference transcript (2026-11-09 run):
 
 ```text
 [2] lark posts data message lark-diplomat-20261109T100941 (pointer only)
@@ -28,7 +25,4 @@ Actual transcript (2026-11-09 run):
 DEMO OK - obligation discharged, trail append-only
 ```
 
-The script inserts a one-beat pause before posting, because two ids minted in
-the *same second* compare equal by design — the tail order is total only
-across seconds (§8(iv) of the paper). The demo therefore demonstrates the
-honest clock behavior, not a workaround.
+The script pauses for one second before posting because `mid` timestamps carry one-second resolution, making tail ordering strictly total across distinct seconds (see Section 8 of the archived paper). The pause preserves exact protocol ordering semantics under single-process execution.

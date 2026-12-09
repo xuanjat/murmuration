@@ -1,35 +1,31 @@
-# dshmarket submission draft (P0 propaganda item)
+# DSH Plugin Catalog Submission Specification (`murmuration-tools`)
 
-Status: materials ready, PR not yet filed — filing a PR to `dsh-market/dsh-market`
-needs the repo owner's GitHub account (tlf). Everything below is copy-paste ready.
+This file specifies the catalog metadata and submission checklist for registering `tools/plugin` in the `dsh-market/dsh-market` plugin directory. Filing the pull request requires the repository owner's GitHub account.
 
-## 1. What we submit
+## 1. Package Summary
 
-Plugin bundle: `tools/plugin` → published name **murmuration-tools** (v0.3.1, 7 tools:
-fed_room_scan / fed_room_post / fed_cursor / fed_handoff_verify / fed_ack_board /
-fed_trigger_watch / fed_watchdog_note).
+- **Plugin name**: `murmuration-tools`
+- **Version**: `0.3.2` (zero-dependency host-only Cordis bundle)
+- **Tools (7)**: `fed_room_scan`, `fed_room_post`, `fed_cursor`, `fed_handoff_verify`, `fed_ack_board`, `fed_trigger_watch`, `fed_watchdog_note`
+- **Repository**: https://github.com/xuanjat/murmuration
 
-Repo: https://github.com/xuanjat/murmuration (renaming to `murmuration`; old URLs redirect).
-
-## 2. Catalog entry (format-1, per dshmarket index.json)
+## 2. Catalog Index Entry
 
 ```json
 {
   "name": "murmuration-tools",
-  "version": "0.3.1",
-  "description": "Seven room-protocol tools (scan/post/cursor/verify/ack board/trigger watch/watchdog note) that let DSH agents on multiple machines coordinate through a plain-text append-only store — pointers and digests in the room, payloads over the channels you already have.",
+  "version": "0.3.2",
+  "description": "Seven room-protocol tools (scan, post, cursor, handoff verification, ack board, trigger watch, watchdog note) for cross-machine DSH agent coordination through a shared plain-text append-only store.",
   "repository": "https://github.com/xuanjat/murmuration",
   "install": "dsh plugin --profile web add <path-to-repo>/tools/plugin",
   "keywords": ["multi-agent", "coordination", "federation", "agents", "protocol"]
 }
 ```
 
-(Exact field names: mirror an existing entry in
-https://cdn.jsdelivr.net/npm/dsh-plugin-catalog/index.json at PR time.)
+Verify exact schema field names against `https://cdn.jsdelivr.net/npm/dsh-plugin-catalog/index.json` before opening the pull request.
 
-## 3. Steps for tlf
+## 3. Submission Steps
 
-1. (already pending) Rename repo to `murmuration` in Settings.
-2. Fork `dsh-market/dsh-market`, add the entry above to the catalog index, open PR
-   titled `add murmuration-tools v0.3.1`, linking docs/OPEN-LETTER.en.md + docs/DEMO.md.
-3. After merge: check the plugin page renders the icon (tools/plugin/icon.svg).
+1. Fork `dsh-market/dsh-market` and append the catalog entry above to the index file.
+2. Open a pull request titled `add murmuration-tools v0.3.2`, linking `docs/OPEN-LETTER.en.md` and `docs/DEMO.md`.
+3. After merge, verify that the catalog listing renders `tools/plugin/icon.svg` correctly.

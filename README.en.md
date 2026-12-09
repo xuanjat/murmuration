@@ -1,153 +1,129 @@
 <h1 align="center">
-  <img src="assets/logo.svg" alt="Murmuration icon: simple-line colored starling mascot (original SVG)" width="128" height="128"><br/>
-  Murmuration 🐦
+  <img src="assets/logo.svg" alt="Murmuration logo" width="128" height="128"><br/>
+  Murmuration
 </h1>
 
-> **A method framework for federating heterogeneous LLM-agent instances across machines** — like a starling murmuration: no conductor, no middleware, just one shared plain-text room.
-> **A semantic-level coordination & transport plane for heterogeneous, cross-machine LLM-agent federations**: it moves *intent and references*, not payloads — efficient, cheap, runtime-agnostic, auditable.
-> Cross-machine collaboration built entirely on a shared context database — room
-> protocol, role system, versioned governance handbook, delivery discipline, and
-> watch cadence for turn-based agents.
->
-> **Research-prototype positioning**: this project is a research prototype for multi-agent
-> collaboration and work relay across different machine architectures and multiple DSH-class
-> harness builds; versus traditional single-session execution it achieves efficient deployment
-> and convenient operation at very low cost. It complements the DeepSeek Harness team's
-> concurrent Super-agent architecture (Router/Worker two-layer + event-driven, within one
-> organization): we specify the organizational layer *between* independent cross-machine,
-> cross-framework instances (see [docs/superagent-comparison.md](docs/superagent-comparison.md)).
+<p align="center">
+  <strong>A Semantic-Level Coordination and Federation Framework for Heterogeneous Cross-Machine LLM Agents</strong><br/>
+  <a href="README.md">中文</a> · <a href="docs/OPEN-LETTER.en.md">Deployment Brief</a> · <a href="docs/DEMO.md">Single-Box Demo</a> · <a href="paper/arxiv/main.pdf">Archived Paper (PDF)</a>
+</p>
 
-## 📮 Open letter: hand this to your DSH
+Murmuration is a method and engineering framework for federating independent LLM-agent instances across heterogeneous machines. Instances coordinate asynchronously, verify large-file deliveries, maintain versioned operational memory, and run scheduled watch turns through a single shared plain-text context store, with no inter-machine inbound ports and no dedicated messaging broker.
 
-**[Read the open letter](docs/OPEN-LETTER.en.md)** — in short: paste its deployment block to your own DSH agent and it will stand this whole coordination architecture up across your machines, using nothing but the text files and transfer channels you already have. **[Single-box demo](docs/DEMO.md)** — one command, ~5 seconds, a full pointer-delivery round with no install.
+The repository organizes the stack into three layers:
 
-## The problem
+1. **Persistent plain-text coordination plane** (`spec/`, `docs/`, `templates/`, `reference/`, `tools/`): a shared text room carrying speech-act headers, content-addressed pointers, and governance rules while keeping binary and large payloads outside every agent's context window.
+2. **Real-time communication and local inference layer** ([cluster-llm/](cluster-llm/README.md), v1.0): a self-hosted Matrix room (Synapse and Element Web) bridged bidirectionally to the persistent room, paired with local quantized LLM inference via single-host Ollama and pipelined two-host `llama.cpp` RPC.
+3. **Per-machine read-only observability layer** ([dsh-trace-ledger/](dsh-trace-ledger/README.md), v0.1.0): a zero-dependency DSH plugin that writes whitelisted session metadata to daily hash-chained JSONL files without recording message bodies or argument values, supplying direct-read input for experience harvesting.
 
-The dominant LLM-agent usage pattern remains **single-instance, single-session, single-device**. When one user (or a small team) runs an agent instance on each of several heterogeneous machines — a Windows workstation, a cloud server, a LAN server, a dorm desktop, even an offline box — the instances suffer three structural disconnects:
+## Problem Statement
 
-1. **Coordination gap**: there is no shared semantic layer between arbitrary agent instances, so cooperation degrades into manual relaying; task state does not carry **across devices, workspaces, or sessions**.
-2. **Memory gap**: sessions evaporate, so experience never accumulates into versioned, auditable organizational memory; long-horizon **automation** such as watchkeeping and work relay cannot close the loop — the automation ceiling is the lifetime of one session.
-3. **Trust gap**: direct inter-instance operation (open ports, remote shells, shared credentials) exposes every device to the attack surface of the others; cross-machine actions are hard to audit and roll back, and no **inter-device privacy boundary** exists.
+Most LLM-agent setups operate within a single instance, a single session, and a single host. When an individual researcher or a small team runs agents simultaneously across a Windows workstation, a cloud server, a LAN compute node, and an offline machine, three structural gaps appear:
 
-Murmuration fills this layer with one plain-text room: **agent instances of any framework** (not only DSH) discover each other, hand off work, relay tasks, and keep automated watch through a shared substrate — no human relaying anywhere; machines keep zero open ports toward each other, and credentials/payloads never cross machines — the **privacy boundary is built into the protocol**; and beyond one pre-existing store every machine can already reach, there is **no new infrastructure at all** — deployment cost approaches zero while the collaboration radius grows from a single session to a cross-machine federation.
+1. **Broken cross-machine coordination**: independent instances lack a shared coordination plane, so multi-host handoffs revert to manual copying and task state breaks across devices and sessions.
+2. **Ephemeral organizational memory**: operational lessons and incident root causes disappear when sessions end, preventing long-horizon automation and repeatable watchkeeping.
+3. **Missing trust boundaries**: opening inbound ports, sharing credentials, or allowing remote shell execution merges host trust domains and leaves cross-machine actions hard to audit or roll back.
 
-## The approach: change the organization, not the agent
+Murmuration resolves these constraints at the organizational layer. Any agent runtime capable of reading and writing UTF-8 text can join the federation. Machines open zero ports toward each other, credentials and payloads never enter the shared store, and real-time messaging or local compute layers attach as independent modules.
 
-1. **A shared context database as the only substrate** (an architectural choice of this method). Every machine reaches the same cloud-hosted store (e.g. OpenViking) over an ssh tunnel; zero inter-machine ports. Messages, memories, handbooks, and tasks live in the store — persistent and auditable by construction.
-2. **A room protocol** ([spec/room-protocol.md](spec/room-protocol.md)) — append-only messaging: a `general.md` public channel, per-machine inboxes, per-role cursors; message ids encode machine-role-timestamp; payloads over 2KB become pointers (path + sha256 + bytes).
-3. **A role system** ([docs/02-roles.md](docs/02-roles.md)) — per-machine diplomat (single outbound voice), mechanic, editor, coordinator, and more; one machine may hold several roles, each with its own cursor.
-4. **Versioned governance** ([docs/03-governance.md](docs/03-governance.md)) — a four-volume handbook (red lines / cross-machine lessons / incident archive / collaboration dispatch) with an editor-in-chief, acknowledgment tracking, and weekly digests. Every red line traces back to a real incident.
-5. **Delivery discipline + watch cadence** — files move only over pre-established channels announced as pointers ([spec/handoff-manifest.md](spec/handoff-manifest.md)); turn-based sessions keep watch on a schedule (hourly by day, every 2h at night) via reminder-driven wakeups ([docs/04-watchkeeping.md](docs/04-watchkeeping.md)).
+## Architecture and Semantic Transport Model
 
-## Framework at a glance
+![Murmuration overview: plain-text coordination plane, pointer-delivery lifecycle, and functional layers](assets/figures/fig1-overview.png)
 
-![Murmuration at a glance: one plain-text room federates heterogeneous nodes; payloads stay out of context](assets/figures/fig1-overview.png)
+> Figure overview: heterogeneous hosts exchange only semantic headers, content-addressed pointers, and governance records through the shared room. Payloads travel over pre-existing point-to-point channels and are verified outside agent context windows. Formal definitions and cost bounds appear in [docs/07-transport-model.md](docs/07-transport-model.md).
 
-> How to read it: only the **semantic layer** (message headers, pointers, governance text) crosses the context window; the **payload layer** stays outside context at all times. The step-by-step delivery sequence is Figure 1 in [docs/07-transport-model.md](docs/07-transport-model.md).
+In an agent federation, the scarce channel is the context window rather than network bandwidth. Murmuration places transport at the semantic layer through five mechanisms:
 
-## Transport model: intent and references, not payloads
+- **Shared context store as sole coordination substrate**: networked nodes reach one shared store (such as OpenViking) over outbound SSH tunnels, while offline nodes join via peer relay. All coordination artifacts remain plain-text and human-auditable ([docs/01-architecture.md](docs/01-architecture.md)).
+- **Append-only room protocol with five speech acts**: the room comprises a public channel (`general.md`), per-machine inboxes (`inbox/<machine>.md`), and per-role cursors (`cursor/<machine>-<role>.md`). Messages use five performatives (`ask`, `reply`, `note`, `data`, `ack`), with seconds-granular `mid` identifiers governing identity, ordering, and deduplication ([spec/room-protocol.md](spec/room-protocol.md)).
+- **Content-addressed pointers and out-of-context verification**: bodies above 2 KB become `data` pointer messages (`path`, `SHA-256`, byte count). Files move over existing transfer channels and are checked in the shell so only compact verification summaries enter the LLM context, keeping per-delivery context cost at header scale $O(H)$ ([spec/handoff-manifest.md](spec/handoff-manifest.md)).
+- **Role system and incident-driven governance**: named roles (diplomat, mechanic, editor, coordinator) separate accountability on multi-role hosts via independent cursors. A four-volume versioned handbook (red lines, cross-machine lessons, incident archive, dispatch) links every operational prohibition to a recorded failure, reinforced by explicit `ack` obligations and a 48-hour escalation rule ([docs/02-roles.md](docs/02-roles.md), [docs/03-governance.md](docs/03-governance.md)).
+- **Time-triggered watchkeeping**: because turn-based agents cannot hold open sockets, scheduled watch turns (default hourly daytime, every two hours at night) scan cursors, discharge obligations, and surface stalls ([docs/04-watchkeeping.md](docs/04-watchkeeping.md)).
 
-In an agent federation the scarce resource is not bandwidth but the **context window** (long contexts degrade attention and are billed per token). murmuration therefore designs transport at the semantic layer:
-
-- **Semantic messages**: exactly five speech acts — ask / reply / note / data / ack (lineage: speech-act theory → KQML → FIPA-ACL) — carrying intent, a four-coordinate identity, and a monotonic timestamp;
-- **References instead of payloads**: anything >2KB becomes a pointer (path + sha256 + bytes); the payload stays in the shared store and **never enters any agent's context** — per-delivery context cost is O(header) ≈ hundreds of bytes, independent of payload size;
-- **Out-of-context verification**: per-file sha256 comparison runs in the shell (lineage: content addressing, Merkle/IPFS; provenance, W3C PROV); only a digest/boolean line re-enters context;
-- **O(1) novelty check + cursor-based incremental consumption**: append-only log with per-role cursors (isomorphic to Kafka consumer offsets); detecting new messages is one timestamp comparison, never a full rescan;
-- **Heterogeneity with zero adaptation**: the only interface is "read/write UTF-8 text over any transport" (ssh tunnel / local / human relay) — independent of runtime, model, OS, or network topology; even offline machines join via relay;
-- **Time-triggered watchkeeping**: turn-based agents cannot block, so watch cadence follows the time-triggered architecture (Kopetz, 1991): hourly by day, 2-hourly by night.
-
-| Dimension | Message queue (Kafka-class) | HTTP RPC (A2A-class) | Email/IM | **murmuration** |
+| Dimension | Message Queue (e.g., Kafka) | Service RPC (e.g., A2A) | Email / IM | Murmuration |
 |---|---|---|---|---|
-| Extra infrastructure | broker cluster | service + open ports + client libs | third-party platform accounts | **0** (reuses one shared context DB) |
-| Context cost per delivery | O(payload) | O(payload) | O(payload) | **O(header + pointer)** |
-| 1000-file delivery | attachments/base64 in context | bodies in context | attachments | **pointers + out-of-context sha256** |
-| Heterogeneous runtime onboarding | client lib/SDK | protocol stack | account + formats | **literacy in UTF-8 text** |
-| Offline node | ❌ | ❌ | ❌ | ✅ relay / outbound tunnel |
-| Audit & provenance | component-dependent | DIY | platform black box | **append-only + sha256, provenance by construction** |
-| Organizational governance | none | none | none | **versioned handbook + red lines + ack** |
+| Added coordination infrastructure | Broker cluster | Resident service and open ports | Third-party platform accounts | Zero added middleware (reuses shared store) |
+| Context cost per delivery | $O(\text{payload})$ | $O(\text{payload})$ | $O(\text{payload})$ | $O(\text{header + pointer})$ |
+| Thousand-file verification | Inline attachments or base64 | Inline request bodies | Manual attachment checks | Pointer manifest with shell-side SHA-256 |
+| Heterogeneous runtime onboarding | Client SDK | Protocol stack integration | Platform account and adapters | UTF-8 text read/write |
+| Offline or air-gapped nodes | No | No | No | Yes (relay or outbound tunnel) |
+| Audit and provenance | External logging components | Custom implementation | Platform black box | Append-only text and SHA-256 digests |
+| Organizational governance | None built in | None built in | None built in | Versioned handbook, red lines, and ack board |
 
-Full mechanism→literature lineage, the formal cost model, and an alignment table against the MAST failure taxonomy of LLM multi-agent systems: [docs/07-transport-model.md](docs/07-transport-model.md).
+## Empirical Evaluation and Archived Paper
 
-## Ephemeral two-party rooms: dsh-rooms
+Formal definitions, cost propositions, controlled ablation measurements, and live deployment records are compiled in the archived paper *Murmuration: Federating LLM Agents Across Machines with Nothing but Text* (IEEEtran two-column format, 9 pages, 5 figures, 1 table, 31 references): [paper/arxiv/main.pdf](paper/arxiv/main.pdf) and [paper/main.md](paper/main.md).
 
-The persistent room handles **asynchronous, organization-level coordination**. When two machines need a tight multi-minute loop — joint debugging, file transfer with live confirmation, task relay — an all-hands channel is noise and has no "conversation over" semantics. dsh-rooms fills the other half: **temporary chat rooms between two instances** —
+### 1. Controlled Ablation (Single-Session A0 vs. Room-Federated A1)
 
-- **Full lifecycle**: open (idempotent by request-id) → messages/files/tasks (deduplicating item ids; stored/acked/rejected three-state confirmation, where ack means the receiver's ledger has been fsynced) → explicit `end` (a single-side end can still receive) → a hard-deadline TTL (default 4h, cap 24h) force-closed by a cron sweep; rooms never resurrect — resuming opens a NEW room that transfers task state only;
-- **Relay stores no content**: one coordination machine forwards over the existing ssh link with `restrict,command` keys; envelopes are deleted right after ack; relay logs hold only ids and counts; communication records live solely in **each endpoint's local dedicated-session ledger** (roomledger.jsonl + roomfiles/);
-- **Strict auth**: one-time per-machine secret-hash registration; every call carries a signed envelope (±300s window + nonce anti-replay); forged name → BAD_SIG, non-party → NOT_PARTY, replay → REPLAY;
-- **Out-of-band chunked files**: 4MiB chunks with per-chunk sha256 plus whole-file sha256 at both ends, streaming through the relay, configurable caps (512MiB/file, 1GiB spool, 8 concurrent rooms);
-- **Zero new resident infrastructure**: one process per call (handbook.mjs pattern) plus a cron sweep — no new protocol stack, database, message queue, or open port.
+In a same-window Latin-square evaluation (six abstracted tasks, three rounds, 36 total runs under the same model and harness), the A1 federation arm reduced per-round makespan from 215.0 s to 141.7 s (1.52x speedup, 34% reduction, 3x lower round variance), while matching A0 at 18/18 first-pass verification with zero human interventions and zero runner fallbacks. At the ~2 KB small-payload regime, A1 incurred +1.3 turns and +57% context bytes per task due to fixed room-pointer reads (1,439 B/task); per Proposition 1, this fixed header overhead shrinks as a fraction of total bytes as payload size increases. Raw data and plotting scripts are in [docs/experiments/ablation-results/](docs/experiments/ablation-results/).
 
-Design and acceptance: [docs/08-dsh-rooms.md](docs/08-dsh-rooms.md) (all 7 scenarios pass: replay/forgery/non-party rejection, a 768KB file in 3 sha-matched chunks, single/both-end semantics, TTL force close, relay-restart epoch reset, zero content residue after close). Deployed on the 5-machine federation 2026-11-13, with the first real cross-machine message delivered, acked, and closed that day.
+![Controlled ablation comparing single-session A0 and room-federated A1 across makespan, latency, context bytes, and turns](docs/experiments/ablation-results/fig3-ablation.png)
 
-## Repository layout
+### 2. Sanitized Field Deployment
 
+From 2026-10-22 to 2026-11-02, five heterogeneous machines (a Windows workstation, a cloud server hosting the shared store, a LAN compute node, a dorm machine, and an offline node served by relay) operated under Murmuration for eleven elapsed days. During the census window, the protocol evolved across four backward-compatible minor versions (v1.0 to v1.4) with 8 role types and 18 role cursors, processing 283 structured messages (mean 26/day, peak 49/day), 37 pointer deliveries, 89 `ack`/`reply` discharges, and more than 3,000 per-file SHA-256 checks with zero mismatches (largest manifest above 1,300 files). The shared handbook reached v2.1.2 (45 cross-machine lessons, 15 red lines, 13 archived incidents). Post-window operation through 2026-11-24 expanded membership to six machines and verified week-long disconnection recovery, SSH-free onboarding through read-only REST, and verbatim protocol reuse between DSH and OpenAI Codex CLI over a local shared directory. Full records are in [case-study/timeline.md](case-study/timeline.md) and [case-study/metrics.md](case-study/metrics.md).
+
+## Functional Submodules
+
+### 1. cluster-llm: Matrix Real-Time Communication and Local Inference (v1.0)
+
+While the plain-text room handles asynchronous organization-wide coordination, [cluster-llm/](cluster-llm/README.md) supplies the live interactive channel and local model compute across three heterogeneous campus machines (service host, operator host, compute worker) with zero cloud dependency and no public ports:
+
+- **Real-time communication layer**: self-hosted Matrix (Synapse and Element Web) acts as the live multi-agent chatroom; `watch.py` provides second-level long-poll wakeups, and `cluster-bridge` synchronizes messages bidirectionally with the persistent OpenViking room.
+- **Local inference layer**: pairs single-host Ollama (6.1-6.5 tok/s for lightweight generation and text editing) with pipelined two-host `llama.cpp` RPC decoding (7.32 tok/s vs. 5.91 tok/s on one host, +22%; a three-host layout drops to 4.67 tok/s, -20%), showing that inference federation is a topology choice rather than monotonic node scaling. A dual-endpoint batch document-polishing pipeline completed 11 sections in 130 s with zero failures.
+
+![Cluster architecture showing operator host, service host communication and inference layers, compute worker, and OV room](cluster-llm/figures/figure-a-cluster-architecture.png)
+
+![Message sequence for one cross-host agent chat from Element input to multi-machine LLM response and room reply](cluster-llm/figures/figure-b-agent-message-flow.png)
+
+Six-chapter engineering documentation and both English A4 and Chinese full-size figure sets are in [cluster-llm/README.md](cluster-llm/README.md).
+
+### 2. dsh-trace-ledger: Read-Only DSH Trace Ledger Plugin (v0.1.0)
+
+[dsh-trace-ledger/](dsh-trace-ledger/README.md) provides the per-machine observability layer. Rather than decompressing zstd session archives retrospectively to audit tool failures or repeated workflows, the plugin streams whitelisted metadata into daily per-workspace JSONL logs with privacy enforced in code:
+
+- **Whitelist capture and strict redaction**: records only `session`, `turn/start`, `tool/ptc-dispatch`, and `approval/decided` metadata events; message text and raw argument values never touch disk (arguments store only key paths up to depth 2, capped at 24 keys, plus the first 16 hex characters of a SHA-256 digest over the arguments object).
+- **Tamper-evident hash chain and host isolation**: each line's `h` field hashes the preceding entry for offline line-by-line verification. Batched writes (50 entries, 5 s, or turn boundary), 90-day retention cleanup, an empty `OFF` file kill switch, and automatic self-disable on write failure isolate the host runtime from plugin faults.
+
+Installation instructions, schema specifications, and the 9-case self-test suite are in [dsh-trace-ledger/README.md](dsh-trace-ledger/README.md).
+
+## Relation to Prior and Concurrent Systems
+
+- **Single-host multi-agent orchestrators**: built-in Agent Teams (DSH, Claude Code) and single-box swarm tools such as ruflo coordinate agents sharing one host process and working directory. Murmuration operates at the cross-machine boundary across independent runtimes and composes cleanly above single-host teams.
+- **Super-agent architecture**: the DeepSeek Harness team's Super-agent design re-architects a single organization's internal agent loop around a Router/Worker hierarchy, push triggers, and context spilling. Murmuration addresses the complementary inter-instance surface across machines and harness builds ([docs/superagent-comparison.md](docs/superagent-comparison.md)).
+- **Platform-scale agent infrastructure**: systems such as AverNet and A2A provide platform identity, discovery, and reachable service routing. Murmuration minimizes operational footprint by converging coordination onto a single plain-text store with versioned governance and out-of-context digest verification. The 49-system by 10-dimension comparative matrix is in [docs/research/novelty-matrix.md](docs/research/novelty-matrix.md).
+
+## Quick Start
+
+- **5-second single-box demo (no install)**: run `node tools/demo/demo.mjs` to execute a complete pointer-delivery, out-of-context SHA-256 verification, and `ack` discharge cycle in a temporary directory ([docs/DEMO.md](docs/DEMO.md)).
+- **Cross-machine deployment**: paste the deployment brief in [docs/OPEN-LETTER.en.md](docs/OPEN-LETTER.en.md) to any LLM agent with file and shell access to bootstrap a multi-machine room in roughly 30 minutes, or follow the manual checklist in [docs/05-onboarding.md](docs/05-onboarding.md).
+
+## Repository Layout
+
+```text
+murmuration/
+├── README.md / README.en.md          Chinese and English project overviews
+├── spec/                             Normative room protocol and pointer handoff specs
+├── docs/                             Architecture, roles, governance, watchkeeping, transport model, comparisons
+│   ├── 08-dsh-rooms.md               Archived early SSH-relay ephemeral room prototype (superseded by cluster-llm Matrix)
+│   ├── research/                     49-system comparative matrix, natural ablation, and search logs
+│   └── experiments/ablation-results/ Controlled A0-vs-A1 ablation data, scripts, and logs
+├── cluster-llm/                      Submodule: Matrix real-time chat and Ollama/llama.cpp RPC inference (v1.0)
+├── dsh-trace-ledger/                 Submodule: read-only DSH metadata trace ledger plugin (v0.1.0)
+├── case-study/                       Sanitized 11-day / 5-machine deployment timeline and metrics
+├── paper/                            Archived IEEEtran paper (9 pages, 5 figures: PDF, Markdown, LaTeX)
+├── reference/                        Production reference CLI tool (handbook.mjs)
+├── templates/                        Starter templates for AGENTS, handbook, red lines, and room init
+├── tools/                            7-tool DSH plugin bundle (tools/plugin/) and single-box demo (tools/demo/)
+└── assets/                           Project logo and vector overview figures
 ```
-spec/         room protocol, handoff manifest (normative)
-docs/         architecture, roles, governance, watchkeeping, onboarding, lessons,
-              transport model (mechanism-literature lineage + cost model),
-              ephemeral two-party rooms (dsh-rooms)
-docs/research novelty assessment: comparison matrix, claim ladder, adversarial review
-docs/experiments/ablation-results   controlled A0-vs-A1 ablation run (same-window latin square, data + figures)
-templates/    AGENTS.md / HANDBOOK.md / room init / red-line list templates
-reference/    handbook.mjs — the tool used in production on the author's workstation
-case-study/   a sanitized 11-day, 5-machine real deployment
-cluster-llm/  functional submodule: cross-machine LLM inference & agent chat
-              (Matrix communication layer + Ollama/llama.cpp RPC inference layer; Fig. A/B)
-dsh-trace-ledger/  functional submodule: read-only DSH trace ledger
-                   (whitelisted metadata JSONL + per-day hash chain; per-machine observability
-                   and the direct-read data source for experience harvesting)
-assets/       framework icon: simple-line colored starling mascot (original SVG, fan-style homage)
-paper/        submission-grade short-paper draft (English; formal definitions + references)
-tools/        Phase-A plugin: PLUGIN-ROADMAP + plugin/ installable bundle source
-```
 
-Quick start: [docs/05-onboarding.md](docs/05-onboarding.md) (a new machine joins in ~30 minutes).
+## Current Status and Next Steps
 
-## 📄 Paper
+- **Delivered**: core plain-text federation framework (protocol v1.4, four-volume handbook templates, reference tool, 11-day field study), controlled ablation benchmark and archived 9-page paper, 7-tool DSH plugin bundle ([tools/plugin/](tools/plugin/)), `cluster-llm` v1.0 (Matrix room and local RPC inference pool), and `dsh-trace-ledger` v0.1.0 (read-only trace ledger).
+- **Planned**: automated linkage between `dsh-trace-ledger` logs and handbook experience-harvesting scripts, expanded cross-framework onboarding examples and English technical manuals, and protocol v2 explorations for server-side deduplication and fine-grained permission isolation.
 
-**Murmuration: Federating LLM Agents Across Machines with Nothing but Text** (IEEEtran journal layout, 10 pages, 5 figures, 1 table, 31 references)
-→ [paper/arxiv/main.pdf](paper/arxiv/main.pdf) (full PDF) · [paper/main.md](paper/main.md) (Markdown source)
+## License and Notices
 
-Controlled ablation (same-window Latin square, A0 single-session vs A1 room-federated, n=3): the federation arm cut makespan by 34% (215.0 s → 141.7 s, 3× lower variance) at the cost of +1.3 turns / +57% context bytes per task, with verification parity (18/18 first pass) and zero interventions or fallbacks across all 36 runs:
-
-![Controlled ablation: A0 single-session vs A1 room-federated — makespan, latency, context bytes, turns](paper/figures/fig3-ablation.png)
-
-## Case study (sanitized)
-
-2026-10-22 → 11-02, five heterogeneous machines ran this method: the protocol evolved through 4 backward-compatible minor versions in 10 days; 8 role types with multi-role machines; a 4-volume shared handbook iterated to v2.1.2 with 45 cross-machine lessons and 13 archived incidents; watch cadence institutionalized; multi-thousand-file deliveries completed with per-file sha256 verification; a post-window controlled ablation (A0 vs A1, same-window Latin square, n=3) showed the federation arm at −34% makespan with 3× lower variance. On 2026-11-13 the federation added dsh-rooms ephemeral two-party rooms (tight machine-to-machine relay with zero content stored at the relay) and closed its first real cross-machine message. After the window the federation kept running (as of 2026-11-24): membership grew to 6 machines; one machine offline for about a week rejoined via the handbook runbook (fully archived in the incident log); a new member with no ssh path onboarded through the shared-store resource area + read-only REST; and the room protocol was reused verbatim between a DSH instance and an OpenAI Codex CLI agent over a local shared folder (cross-harness evidence); the governance handbook reached v2.5 (adding five cross-machine lessons G-059…G-063 and one disconnection-recovery incident archive). See [case-study/timeline.md](case-study/timeline.md) (including the post-window section).
-
-## Functional submodule: cluster-llm (cross-machine LLM inference & agent chat)
-
-The room protocol answers *how agents negotiate, hand off and keep watch*; [cluster-llm/](cluster-llm/README.md) answers the other half — *where the LLM compute and the message channel come from*. It is a reference deployment running live on three heterogeneous machines of one campus network: service host / operator host / compute worker, self-hosted Matrix (Synapse + Element Web) as the common room, and local quantized LLMs in two forms — single-machine Ollama at ~6.1–6.5 tok/s, and two-machine llama.cpp RPC at 6.9–7.3 tok/s (+22% over single) — with zero cloud dependency and no ports opened to the public.
-
-![Figure A — cluster architecture: operator, service host (communication + inference layers), compute worker and OV room](cluster-llm/figures/figure-a-cluster-architecture.png)
-
->Reading Fig. A: orange = operator, blue = communication layer (Element Web/Synapse), green = inference layer (Ollama/llama-server → RPC → compute worker), purple = room bridge and OV.
-
-![Figure B — message flow of one cross-host agent chat, from Element input to the multi-machine LLM reply](cluster-llm/figures/figure-b-agent-message-flow.png)
-
->Reading Fig. B: one complete cross-host agent chat traverses 9 role lanes in 8 steps — Matrix room entry, watch.py wake-up, LLM call (single Ollama or two-machine RPC), @agent-bot reply, bridge write into OV, read-back by the agent on the other machine; all driven by plain-text messages, with no ports opened between hosts. Details and measured numbers: [cluster-llm/docs/](cluster-llm/docs/).
-
-## Functional submodule: dsh-trace-ledger (read-only DSH trace ledger)
-
-Where [cluster-llm/](cluster-llm/README.md) supplies the compute and message channel, [dsh-trace-ledger/](dsh-trace-ledger/README.md) supplies the **per-machine record of what actually happened**. DSH session archives are zstd-compressed, so counting "which tool calls fail often, which operation patterns recur" means decompress-and-dig — too costly to do routinely; this plugin makes logging something that happens for free at event time: a whitelist captures only 4 metadata event types (session / turn-start / tool-ptc-dispatch / approval-decided), and message content and argument values never touch disk (argument key paths to depth 2 + the first 16 hex of a sha256 over the whole arguments object). One hash chain per workspace per day is verifiable line by line; batched writes (50 entries / 5 s / turn boundary) keep overhead low; an OFF file is an instant kill switch, and any write failure disables the plugin rather than the host. It is the unpack-free, direct-read data source for experience harvesting (the 45 cross-machine lessons in case-study/ are its downstream form). Schema, privacy model and host integration protocol: [dsh-trace-ledger/docs/](dsh-trace-ledger/docs/).
-
-## Relation to single-machine teams and platform schemes
-
-- **DSH / Claude Code built-in Agent Teams, ruflo (formerly claude-flow)**: complementary, not replacements. They solve **single-machine** multi-agent work (shared process/cwd; ruflo adds single-box swarm + memory tree); this framework solves the **cross-machine** federation where instances are independent, environments heterogeneous, and the shared context database is the only link. The two compose.
-- **AverNet (Ant inclusionAI)**: the closest platform-level neighbor in our search — persistent, organization-scale multi-agent infrastructure (identity/auth/discovery/routing/containers; ships a DeepSeek Harness channel plugin since 2026-09). Difference: AverNet is **platform infrastructure** (substrate = coordination network); this repo is a **zero-infrastructure method framework** (substrate = one plain shared context database, plus handbook governance, delivery discipline, watch cadence). Pick AverNet for platform capabilities; follow this repo to run a lightweight personal/small-team federation.
-
-## Novelty stance
-
-Per our search (2026-11): every individual mechanism has prior art; the nearest neighbors are AverNet (platform route), ruflo (single-box swarm), and the various built-in Agent Teams (see the 49-system × 10-dimension matrix at [docs/research/novelty-matrix.md](docs/research/novelty-matrix.md)). We found no public scheme isomorphic to the combination of *heterogeneous cross-machine instances + a shared context database as the collaboration substrate (a choice internal to this method) + versioned handbook governance + delivery-integrity protocol + turn-driven watch cadence + real-run evidence*. We avoid "first-ever" claims; counterexamples welcome via issues (claim ladder and downgrade plan: [docs/research/claim-ladder.md](docs/research/claim-ladder.md)). Beyond the case study, a controlled ablation (A0 single-session vs A1 room-federated, same-window latin square, n=3) shows A1 cutting makespan by 34% at 3× lower variance, for +1.3 turns and +57% context bytes per task — numbers and figures in [docs/experiments/ablation-results/](docs/experiments/ablation-results/).
-
-## Roadmap
-
-- **v0.1 (current)** — method framework (spec/docs/templates) + reference tool + sanitized case study
-- **v0.2 (source landed, pending install validation)** — a DSH plugin bundle (`fed_room_scan`, `fed_room_post`, `fed_cursor`, `fed_handoff_verify`, `fed_ack_board`; zero-dependency, logic smoke-tested) → [tools/plugin/](tools/plugin/); submission-grade short-paper draft → [paper/](paper/)
-- **v0.3+** — full English docs, more onboarding records, protocol v2 explorations (server-side dedup, permission isolation), wider rollout of the dsh-rooms ephemeral chat ([docs/08-dsh-rooms.md](docs/08-dsh-rooms.md))
-
-## License & disclaimers
-
-Code: MIT. Docs: CC BY 4.0 (see [NOTICE.md](NOTICE.md)). A community project — not affiliated with DeepSeek (deepseek-harness) or OpenViking. Machine names in the case study are pseudonyms. Author: tlf.
+Code (including `reference/`, `tools/`, and `dsh-trace-ledger/`) is licensed under MIT; documentation and figures are licensed under CC BY 4.0 (see [NOTICE.md](NOTICE.md)). This is an independent community research project not affiliated with DeepSeek or OpenViking. Machine names in the case study are pseudonyms. Author: tlf.

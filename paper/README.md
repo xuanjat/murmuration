@@ -1,17 +1,39 @@
-# paper/ —— 投稿级短文草稿（中文说明）
+# paper/：Murmuration存档论文与构建说明
 
-> **2026-12-05：投稿计划已由tlf永久取消**——arXiv在内的对外投稿不再执行；本目录以下内容仅作论文存档，「投稿前必做」「arXiv投稿包」「审稿修订循环」等段落均为历史记录，后续会话不要据此安排投稿。
+> **存档状态（2026-12-05起）**：外部投稿计划（含arXiv）已由项目负责人取消。本目录作为仓库内的完整学术成果档案长期保留与维护，不再执行对外投稿流程。
 
-- **main.md**：英文短文草稿《murmuration: A Semantic-Level Coordination and Transport Plane for Heterogeneous Cross-Machine LLM-Agent Federations》。结构：摘要 / 引言（三动机：孤岛、上下文稀缺、远程 shell 红线）/ 设定与约束 / 房间工件与六条设计规则 R1-R6（每条可溯源到真实事故）/ 传输模型（定义 1-5 + 命题 1-3 及证明梗概 + MAST 对位声明为设计意图）/ 组织治理（角色、事故驱动手册、ack 义务、时间触发值守）/ 脱敏田野研究（5 机 11 天）/ 新颖性评估与主张阶梯（L2 口径）/ 局限 / 结论 / 参考文献 30 条。
-- **定位**：workshop / short paper 草稿；非实证评测论文——所有"效能"表述均为设计意图或存在性证据，正文已自我标注。
-- **转 LaTeX 建议**：ACL/IEEEtran 双栏模板均可；mermaid 图（README 与 docs/07）转 TikZ 或导出 PDF；公式已用行内 $...$ 与命题环境，迁移成本低。
-- **投稿前必做**：①参考文献逐条核对卷期页码（arXiv 条目核对最终发表版）；②补作者单位与 ORCID 占位；③按目标会议页数裁剪（当前约 4.5 页双栏当量）；④伦理与脱敏声明复核（机器名为化名，无真实 IP/人名/机构）。
-- **arXiv投稿包（2026-11-08）**：`arxiv/`——main.md（净化源）、main.tex（pandoc生成、自包含）、main.pdf（8页，pdflatex编译零Missing character、零未定义引用）、abstract.txt（纯文本摘要）、metadata.md（表单逐项+提交步骤+复现命令）。待tlf拍板：作者名/单位、License（建议CC BY 4.0）。
-- **审稿修订循环R1（2026-11-08）**：paper-polish润色（5处语言级）→academic-paper-reviewer五席评审（结论Major Revision，3 CRITICAL/14 MAJOR）→修订39处编辑（Prop1重述带manifest假设与O(k·H)界、§8新增分布式系统坦诚段、全部31条文献正文化引用、AverNet/ruflo点名、claim ladder内联定义、[23]条目按arXiv元数据勘正、动词降级prove→establish/shows→suggests）。逐条处置与遗留项见 `review-r1.md`。arXiv包已按修订版重建（8页）。
-- **与仓库关系**：§3 规则=spec/room-protocol.md；§4=docs/07-transport-model.md；§5=docs/03-governance.md+04-watchkeeping.md；§6=case-study/；§7=docs/research/。
+## 1. 论文基本信息
 
-## R2 loop (2026-11-09)
+- **标题**：*Murmuration: Federating LLM Agents Across Machines with Nothing but Text*
+- **作者**：Lifeng Tian（通讯作者，`xuanjat77@gmail.com`）、Chengxu Han（`chengxuhan0313@163.com`）
+- **版式与规模**：IEEEtran期刊双栏排版，9页、5图、1表、31条参考文献
+- **许可协议**：CC BY 4.0（与仓库[NOTICE.md](../NOTICE.md)一致）
 
-- 三席隔离评审（MAS/DISTSYS/CONSISTENCY）→37条合并→全部编辑关闭；台账见review-r2.md。
-- 全文引用重编号（首现严格递增）、murmuration→Murmuration/Avernet拼写统一、文献统一无页码风格。
-- arxiv包重建：main.pdf 11页281,553B零Missing character；abstract.txt、metadata.md（11 pages, 31 references）同步。
+## 2. 目录文件清单
+
+| 文件路径 | 说明 |
+|---|---|
+| [main.md](main.md) | 论文权威Markdown源文（覆盖摘要、第1至第9节与31条参考文献） |
+| [arxiv/main.tex](arxiv/main.tex) | 同步更新的IEEEtran LaTeX源文（内联`thebibliography`，双遍`pdflatex`直接编译） |
+| [arxiv/main.md](arxiv/main.md) | 与[main.md](main.md)保持同步的归档源文副本 |
+| [arxiv/abstract.txt](arxiv/abstract.txt) | 纯文本精简摘要（1920字符以内，不含LaTeX命令） |
+| [arxiv/metadata.md](arxiv/metadata.md) | 论文归档元数据与本地`pdflatex`构建命令 |
+| `figures/`与`arxiv/figures/` | 论文引用的5幅核心图件（`fig1-overview`、`figure-b-agent-message-flow`、`fig2-field-dashboard`、`fig3-ablation`、`figure-a-cluster-architecture`） |
+| `review-r1.md`、`review-r2.md` | 2026-11-08至11-09两轮内部隔离审稿与闭环修订台账（历史记录） |
+
+## 3. 章节结构与仓库工件对应关系
+
+- **第1至第2节（引言与系统设定）**：跨机异构智能体协作的三重结构性障碍、与Super-agent及平台级方案的定位区分、零入站端口与可审计约束。
+- **第3节（纯文本协调房间）**：对应[spec/room-protocol.md](../spec/room-protocol.md)与6条设计规则（R1至R6），配图1（总览）与图2（单轮跨机消息时序）。
+- **第4节（语义级传输模型）**：对应[docs/07-transport-model.md](../docs/07-transport-model.md)，包含定义1至5、命题1至3及成本界推导、MAST失效分类对位与学术谱系。
+- **第5节（组织治理层）**：对应[docs/03-governance.md](../docs/03-governance.md)与[docs/04-watchkeeping.md](../docs/04-watchkeeping.md)，涵盖岗位分账、事故驱动版本化手册、`ack`义务与时间触发值守。
+- **第6节（实证研究与第二部署）**：整合11天5机田野运行台账（[case-study/](../case-study/)，配图3）、自然对照（[docs/research/natural-ablation.md](../docs/research/natural-ablation.md)）、同窗拉丁方受控消融（[docs/experiments/ablation-results/](../docs/experiments/ablation-results/)，配图4）及三机本地推理拓扑实测（[cluster-llm/](../cluster-llm/README.md)，配表1与图5）。
+- **第7至第9节（对比评估、设计边界与结论）**：对应[docs/research/novelty-matrix.md](../docs/research/novelty-matrix.md)的49系统×10维对标分析、系统假设边界与总结。
+
+## 4. 本地PDF重建命令
+
+```bash
+cd paper/arxiv
+pdflatex -interaction=nonstopmode main.tex
+pdflatex -interaction=nonstopmode main.tex
+```

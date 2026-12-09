@@ -1,157 +1,128 @@
 <h1 align="center">
-  <img src="assets/logo.svg" alt="Murmuration 图标：简笔彩色椋鸟吉祥物（原创SVG）" width="128" height="128"><br/>
-  Murmuration 🐦
+  <img src="assets/logo.svg" alt="Murmuration标志" width="128" height="128"><br/>
+  Murmuration
 </h1>
 
-> **跨机异构LLM-agent联邦协作方法框架** —— 如椋鸟群舞（murmuration）：无中心指挥、无中间件，一群独立agent靠一间纯文本房间协同。
-> **面向跨机异构多智能体的语义级协调/传输平面**：传*意图与引用*，不传载荷 —— 高效、低成本、异构、可审计。
-> A semantic-level coordination & transport plane for heterogeneous, cross-machine LLM-agent federations: it moves *intent and references*, not payloads.
-> Federated collaboration for multiple DeepSeek Harness (DSH) agent instances —
-> built entirely on a shared context database, with a room protocol, role system,
-> versioned governance handbook, delivery discipline, and watch cadence.
->
-> **研究原型定位**：本项目是一个研究原型，旨在不同架构和多DSH框架下多智能体之间的互相协作或工作接力；相比传统的单会话执行，我们只用了极低的成本就完成了高效的部署和便捷的运行。与DeepSeek Harness团队同期提出的Super-agent架构（单层组织内Router/Worker双层+事件驱动）互补：我们解决的是跨机、跨框架实例之间的组织层协作（详见 [docs/superagent-comparison.md](docs/superagent-comparison.md)）。
+<p align="center">
+  <strong>面向跨机异构多智能体的语义级协调与联邦协作框架</strong><br/>
+  <a href="README.en.md">English</a> · <a href="docs/OPEN-LETTER.md">部署指南（公开信）</a> · <a href="docs/DEMO.md">单机演示</a> · <a href="paper/arxiv/main.pdf">存档论文（PDF）</a>
+</p>
 
-**English abstract** — Each machine runs its own AI agent instance, and none of them can (or should) open ports to each other. murmuration organizes such instances into a persistent, long-running team using only a shared context database (e.g. [OpenViking](https://docs.openviking.ai/)) as the collaboration substrate: an append-only "room" for messaging (public channel + per-machine inbox + per-role cursors), a role system with per-machine diplomats (一机多岗), a versioned operations handbook whose red lines are evolved from real incidents, a delivery protocol with sha256 integrity pointers, and a schedule-driven watch cadence designed for turn-based agents. This repository publishes the method as reusable specs, templates, a reference tool, and a sanitized 11-day / 5-machine case study. As of our search (2026-11), every individual mechanism has prior art; we did not find a public scheme isomorphic to this particular combination (see `docs/research/`).
+Murmuration是一套面向跨机异构大语言模型智能体（LLM-agent）的联邦协作方法与工程框架。多台异构主机上的独立智能体实例无需彼此开放入站端口，也无需部署专用消息中间件，即可通过一个共享纯文本上下文库完成异步协调、大文件完整性交付、事故驱动治理与定时值守。
 
-📜 **给用户的公开信**：把 [docs/OPEN-LETTER.md](docs/OPEN-LETTER.md) 里的那段部署指令整段交给你的DSH，它就能高效地把你的多台设备部署上这一套管理架构。想做单机体验？`node tools/demo/demo.mjs` 五分钟看全程（[DEMO.md](docs/DEMO.md)）。
+框架由三个层次组成：
+1. **常驻纯文本协调面**（`spec/`、`docs/`、`templates/`、`reference/`、`tools/`）：以共享纯文本房间承载意图、指针与治理规则，载荷始终留在智能体上下文窗口之外。
+2. **实时通信与本地推理层**（[cluster-llm/](cluster-llm/README.md)，v1.0）：以自托管Matrix（Synapse与Element Web）构成三机实时会客厅并与常驻房间双向桥接，同时以单机Ollama和双机`llama.cpp` RPC提供无云依赖的本地量化推理算力。
+3. **单机只读观测层**（[dsh-trace-ledger/](dsh-trace-ledger/README.md)，v0.1.0）：以代码级白名单与哈希链JSONL日志记录单机会话元数据，正文与参数值永不落盘，为下游经验收割提供免解压直读数据源。
 
-## 📄 论文 / Paper
+## 问题定义
 
-**Murmuration: Federating LLM Agents Across Machines with Nothing but Text**（IEEEtran journal 排版，10页5图，31条参考文献）
-→ [paper/arxiv/main.pdf](paper/arxiv/main.pdf)（PDF全文）· [paper/main.md](paper/main.md)（Markdown源）
+现有智能体系统大多围绕单实例、单会话与单设备设计。当个人研究者或小团队同时在Windows工作站、云端服务器、局域网算力节点与无外网隔离机上运行多个智能体实例时，协作面临三类结构性障碍：
 
-受控消融（同窗拉丁方，A0单会话 vs A1房间联邦，n=3）：联邦臂makespan −34%（215.0s→141.7s，方差低3倍），代价 +1.3 turns / +57% 上下文字节/任务，校验质量持平（18/18首过），36 run零人工干预零回退：
+1. **跨机协调断裂**：独立实例间缺乏统一的协调语义层，跨设备任务交接依赖人工复制转达，工作状态无法跨主机、跨工作区连续流转。
+2. **组织记忆断裂**：单次会话结束后操作经验与故障教训随之消散，难以沉淀为版本化、可审计的共享规范，自动化值守与长周期接力无法闭环。
+3. **跨机信任边界缺失**：开放入站端口、远程Shell直连或共享凭据会扩大设备攻击面，使跨机操作难以审计与回滚。
 
-![Controlled ablation: A0 single-session vs A1 room-federated — makespan, latency, context bytes, turns](paper/figures/fig3-ablation.png)
+Murmuration通过纯文本协调面解决上述问题。只要运行环境支持UTF-8文本读写，任意框架的智能体均可接入联邦；设备间不互开端口，凭据与业务载荷不进入共享库；通信与推理扩展能力由独立模块按需叠加。
 
-## 解决什么问题
+## 架构总览与语义传输模型
 
-主流LLM agent使用范式仍以**单实例、单会话、单设备**为中心。当一位用户或小团队在多台异构设备上各自运行agent实例——Windows工作站、云端服务器、局域网服务器、宿舍终端、乃至无外网隔离机——实例之间存在三重结构性断裂：
+![Murmuration框架总览：纯文本协调面、指针交付流程与扩展层](assets/figures/fig1-overview.png)
 
-1. **协作断裂**：任意两个agent实例之间缺少统一的协调语义层，彼此合作依赖人工转达与口头同步；任务状态无法**跨设备、跨工作区、跨会话**自然延续。
-2. **记忆断裂**：会话即焚，经验与教训无法沉淀为版本化、可审计的组织记忆；值守与接力等**长时程自动化**因此无法闭环——自动化的上限被锁死在单次会话的寿命之内。
-3. **信任断裂**：实例间直接互操作（开放端口、远程shell、共享凭据）将每台设备暴露于对方的攻击面，跨机操作难审计、难回滚，**设备间隐私边界**无从建立。
+>图注：跨机异构节点仅将消息头、内容寻址指针与治理文本写入共享协调面，业务载荷通过既有文件通道在上下文窗口外传输并校验。详细形式化推导见[docs/07-transport-model.md](docs/07-transport-model.md)。
 
-Murmuration以一间纯文本房间补齐这一层：**任意框架的agent实例**（不限于DSH）经共享底座完成互相发现、工作交接、任务接力与自动值守，协调全程无需人工转达；设备彼此零端口开放，凭据与载荷永不跨机——**隐私边界内生于协议**；除一处所有机器均可访问的既有存储外**零新增基础设施**，部署成本趋近于零，而协作半径从单会话扩展为跨机联邦。
+在多智能体联邦中，稀缺资源不是网络带宽，而是上下文窗口的注意力质量与词元开销。Murmuration将协调协议设计在语义层，由五项机制构成：
 
-## 核心思路：不改agent，改组织方式
+- **共享上下文库底座**：所有联网节点经出站SSH隧道访问同一共享上下文库（如OpenViking），离线节点通过邻机中继接入。所有协调记录均为可审计纯文本（详见[docs/01-architecture.md](docs/01-architecture.md)）。
+- **只追加房间协议与五类言语行为**：房间包含公共频道`general.md`、逐机收件箱`inbox/<machine>.md`与逐岗游标`cursor/<machine>-<role>.md`；消息限定为`ask`、`reply`、`note`、`data`与`ack`五类言语行为，以精确到秒的`mid`作为唯一排序与去重依据（详见[spec/room-protocol.md](spec/room-protocol.md)）。
+- **指针替代载荷与上下文外校验**：超过2KB的内容转为`data`指针消息（路径、SHA-256摘要与字节数），文件本体经既有点对点通道传输并在Shell侧完成逐文件摘要校验，仅将校验摘要回传上下文，单次交付上下文开销保持在消息头量级$O(H)$（详见[spec/handoff-manifest.md](spec/handoff-manifest.md)）。
+- **岗位体系与事故驱动治理手册**：通过外交官、机械师、主编与协调员等命名岗位实现一机多岗分账；四卷版本化手册（总则红线、跨机经验、事故档案、协作分发）中的每条红线均可追溯至真实运行事故，并配合`ack`义务板与48小时升级机制维持闭环（详见[docs/02-roles.md](docs/02-roles.md)与[docs/03-governance.md](docs/03-governance.md)）。
+- **时间触发值守节律**：面向回合制智能体无法阻塞监听的特征，采用日程驱动值守（默认白天1小时、夜间2小时），每次值班按固定清单扫描游标、清偿义务并汇报状态（详见[docs/04-watchkeeping.md](docs/04-watchkeeping.md)）。
 
-用五件事把独立实例组成"联邦"：
-
-1. **共享上下文数据库作为唯一协作底座**（本方案的架构选择）—— 所有机器通过ssh隧道访问同一个云端共享库（OpenViking），彼此零端口开放。消息、记忆、手册、任务都在库里，天然持久化与可审计。
-2. **房间协议**（[spec/room-protocol.md](spec/room-protocol.md)）—— append-only消息：`general.md` 公共频道 + `inbox/<机器>.md` 收件箱 + `cursor/<机器>-<岗位>.md` 游标；消息id带机器-岗位-时间戳；大附件以"路径+sha256+字节数"指针替代。
-3. **岗位体系**（[docs/02-roles.md](docs/02-roles.md)）—— 外交官（统一对外发声）、机械师（运维）、主编（手册治理）、协调员等；一机可多岗，游标分账。
-4. **版本化治理手册**（[docs/03-governance.md](docs/03-governance.md)）—— 四卷手册（总则红线/跨机经验/事故档案/协作分发），主编制度、ack追踪、每周汇总；红线条目全部由真实事故反推而来。
-5. **交付协议与值守节律**（[spec/handoff-manifest.md](spec/handoff-manifest.md)、[docs/04-watchkeeping.md](docs/04-watchkeeping.md)）—— 文件交付只走既有通道、通知只给指针；turn-driven会话靠schedule定时提醒按节律"值班"。
-
-## 框架总览图
-
-![Murmuration框架总览：一间纯文本房间联邦异构节点；载荷恒在上下文之外](assets/figures/fig1-overview.png)
-
->读图：穿越上下文窗口的只有**语义层**（消息头部、指针、治理文本）；**载荷层**恒留在上下文之外。交付的逐步时序见 [docs/07-transport-model.md](docs/07-transport-model.md) 图1。
-
-## 传输模型：传意图与引用，不传载荷
-
-agent联邦的稀缺资源不是带宽，而是**上下文窗口**（长上下文有注意力退化与按token计费的双重代价）。因此本框架把"传输"设计在语义层：
-
-- **语义消息**：仅五种言语行为ask / reply / note / data / ack（谱系：言语行为理论 → KQML → FIPA-ACL），携带意图、身份四坐标与单调时间戳；
-- **引用代替载荷**：>2KB一律化为"路径 + sha256 + 字节数"指针；载荷留在共享库、**零入上下文** —— 单次交付的上下文成本O(头部)≈百字节，与载荷大小无关；
-- **上下文外校验**：sha256逐文件比对在shell完成（谱系：内容寻址Merkle/IPFS、溯源W3C PROV），回流上下文的仅一行digest/布尔；
-- **O(1)判新 + 游标增量消费**：append-only日志 + 每岗位游标（与Kafka consumer offset同构），判新只比一次时间戳，不全量重扫；
-- **异构零适配**：接入接口 = "经任意传输读写UTF-8文本"（ssh隧道 / 本地 / 人工中继），与运行时、模型、OS、网络形态无关；无外网机经中继入联邦；
-- **时间触发值守**：turn-based agent不能阻塞等待，按time-triggered架构（Kopetz 1991）定值守节律（白天1h / 夜间2h）。
-
-| 维度 | 消息队列（Kafka类） | HTTP RPC（A2A类） | 邮件/IM | **murmuration** |
+| 对比维度 | 消息队列（如Kafka） | 服务间RPC（如A2A） | 通用IM与邮件 | Murmuration |
 |---|---|---|---|---|
-| 额外基础设施 | broker集群 | 服务+开端口+客户端库 | 第三方平台账号 | **0**（复用共享上下文库） |
-| 单次交付上下文成本 | O(载荷) | O(载荷) | O(载荷) | **O(头部+指针)** |
-| 千文件级交付 | 附件/base64进上下文 | 消息体进上下文 | 附件 | **指针 + 上下文外sha256** |
-| 异构运行时接入 | 客户端库/SDK | 协议栈 | 账号+格式 | **会读写文本即可** |
-| 无外网节点 | ❌ | ❌ | ❌ | ✅ 中继/出站隧道 |
-| 审计与溯源 | 依赖组件 | 自建 | 平台黑箱 | **append-only + sha256天然溯源** |
-| 组织治理 | 无 | 无 | 无 | **版本化手册+红线+ack** |
+| 协调面新增组件 | 需独立Broker集群 | 需常驻服务端与入站端口 | 依赖第三方平台账号 | 零新增中间件（复用共享上下文库） |
+| 单次交付上下文开销 | $O(\text{载荷})$ | $O(\text{载荷})$ | $O(\text{载荷})$ | $O(\text{消息头与指针})$ |
+| 千文件级交付校验 | 附件或编码载荷进上下文 | 消息体承载载荷 | 附件人工核对 | 指针清单配合上下文外SHA-256校验 |
+| 异构运行时接入条件 | 专用客户端SDK | 协议栈与接口适配 | 平台账号与格式适配 | 具备UTF-8文本读写能力 |
+| 离线与无外网节点 | 不支持 | 不支持 | 不支持 | 支持（中继或出站隧道） |
+| 审计与溯源机制 | 依赖外部日志组件 | 需自行构建 | 平台黑箱存储 | 只追加纯文本与SHA-256原生溯源 |
+| 组织治理机制 | 无内置机制 | 无内置机制 | 无内置机制 | 版本化手册、事故红线与义务回执 |
 
-机制—学术谱系—成本模型的完整推导见 [docs/07-transport-model.md](docs/07-transport-model.md)（含与LLM-MAS失败taxonomy MAST的对位）。
+## 实证结果与存档论文
 
-## 临时聊天室：dsh-rooms（两机紧耦合接力）
+框架在真实多机部署与受控实验中得到验证，完整形式化定义与实证分析收录于存档论文《Murmuration: Federating LLM Agents Across Machines with Nothing but Text》（IEEEtran期刊双栏排版，9页5图1表，31条参考文献）：[paper/arxiv/main.pdf](paper/arxiv/main.pdf)（PDF全文）与[paper/main.md](paper/main.md)（Markdown源文）。
 
-常驻房间解决**组织级异步协调**；当两台机器需要几分钟级紧密往复（联合调试、边传文件边确认、任务接力）时，全员频道是噪声且没有"会话结束"语义。dsh-rooms补上另一半：**两台实例之间的临时聊天室**——
+### 1. 受控消融实验（单会话A0与房间联邦A1）
 
-- **生命周期完整**：建房（幂等request-id）→消息/文件/任务收发（item id去重，stored/acked/rejected三态确认，ack以对端账本fsync为准）→显式end（单方end仍可收）→硬截止TTL（默认4h上限24h）到点cron强关，旧房永不复活，续聊用resume开新房转交任务状态；
-- **中转零存正文**：一台协调机经既有ssh链路+`restrict,command`限制键只做转发，信封在ack后立即删除，日志只有id与计数；通信记录只落在**双方本地专用会话账本**（roomledger.jsonl+roomfiles/）；
-- **鉴权强校验**：每机一次性注册secret哈希，每次调用带签名信封（±300s时间窗+nonce防重放）；冒名→BAD_SIG，非当事方→NOT_PARTY，重放→REPLAY；
-- **文件带外分块**：4MiB分块逐块sha256+整文件双端sha256，流式中转，限额可配（512MiB/文件、1GiB spool、8并发房）；
-- **零新增常驻设施**：每调用一个进程（同handbook.mjs模式）+cron清扫，无新协议栈/数据库/消息队列/端口。
+在同时间窗口拉丁方设计下（6项抽象任务、3轮重复、共36次运行，相同模型与宿主），A1联邦方案将单轮完工时间（makespan）从215.0s降至141.7s（提速1.52倍，耗时降低34%，轮间方差缩小至三分之一），两臂校验首次通过率均为18/18，全程零人工干预、零执行回退。在约2KB的小载荷测试尺度下，A1因固定房间指针读取（1439B/任务）多消耗1.3轮次与57%上下文字节；随着交付载荷增大，固定头开销占比按命题1单调下降。完整数据与脚本见[docs/experiments/ablation-results/](docs/experiments/ablation-results/)。
 
-设计与验收详见 [docs/08-dsh-rooms.md](docs/08-dsh-rooms.md)（7场景全过：重放/冒名/非当事方拒绝、768KB文件3块分片sha一致、单双方end语义、TTL强关、中转重启epoch清空、关房后零正文残留）。2026-11-13在5机联邦完成部署并联调通过首条真实跨机消息。
+![受控消融实验结果：单会话A0与房间联邦A1在完工时间、任务时延、上下文字节与轮次上的对比](docs/experiments/ablation-results/fig3-ablation.png)
+
+### 2. 跨机真实运行案例（脱敏）
+
+2026-10-22至2026-11-02期间，5台异构主机（Windows工作站、云端共享库宿主、局域网算力机、宿舍主机与无外网隔离机）连续运行本框架11天。窗口内协议向后兼容演进4个小版本（v1.0至v1.4），覆盖8类岗位与18条角色游标，共流转283条结构化消息（日均26条，峰值49条），包含37次`data`交付与89次`ack`/`reply`回执，完成逾3000次逐文件SHA-256校验且零失配（单批最大超过1300个文件）；共享手册沉淀至v2.1.2（45条跨机经验、15条红线与13起事故档案）。窗口关闭后至2026-11-24，联邦扩展至6台主机，验证了长时失联按手册恢复、无SSH受限节点经资源区接入，以及房间协议在DSH与OpenAI Codex CLI之间的零改动跨框架复用。详见[case-study/timeline.md](case-study/timeline.md)与[case-study/metrics.md](case-study/metrics.md)。
+
+## 生产功能子模块
+
+### 1. cluster-llm：Matrix实时通信与跨机本地推理（v1.0）
+
+常驻纯文本房间承担异步组织协调，[cluster-llm/](cluster-llm/README.md)提供配套的实时多智能体会客厅与本地量化推理算力。系统在同校园网三台异构主机（服务端、操作端与算力端）上全量自托管运行，零云端依赖、不向公网开放端口：
+
+- **实时通信层**：自托管Matrix（Synapse与Element Web）作为操作员与多机智能体的实时会客厅；`watch.py`以长轮询实现秒级会话唤醒，`cluster-bridge`负责Matrix房间与OpenViking常驻房间之间的双向消息同步。
+- **本地推理层**：同时运行单机Ollama（6.1-6.5 tok/s，面向轻量生成与文档润色）与跨机`llama.cpp` RPC双机流水线（decode 7.32 tok/s，较单机5.91 tok/s提升22%；三机形态为4.67 tok/s，下降20%）。实测表明跨机推理联邦属于拓扑选择问题，而非节点数单调递增曲线；基于双端点的批量文档润色管线实测11段130s零失败。
+
+![跨机集群系统架构：操作端、服务端通信与推理层、算力节点与OV房间](cluster-llm/figures/zh/figure-a-cluster-architecture.png)
+
+![跨机智能体实时聊天的消息时序：从Element输入到多机LLM应答与房间回帖](cluster-llm/figures/zh/figure-b-agent-message-flow.png)
+
+完整六章工程手册（网络架构、Matrix通信层、跨机推理、润色管线、运维监控与设计边界）及中英文图集见[cluster-llm/README.md](cluster-llm/README.md)。
+
+### 2. dsh-trace-ledger：DSH只读轨迹账本插件（v0.1.0）
+
+[dsh-trace-ledger/](dsh-trace-ledger/README.md)承担联邦的单机侧观测职责，解决会话档案默认zstd压缩导致故障与操作规律难以及时统计的问题。插件在事件发生时直接生成按工作区、按日分片的JSONL只读流水，并将隐私保护落实为代码级硬约束：
+
+- **白名单与脱敏采集**：仅记录`session`、`turn/start`、`tool/ptc-dispatch`与`approval/decided`四类元数据事件，正文与参数值永不落盘（工具参数仅保留深度不超过2、数量不超过24的键名路径及参数整体SHA-256前16位）。
+- **哈希链与故障隔离**：每条记录以`h`字段链接前序记录摘要，支持逐行离线完整性核验；采用50条、5秒与轮次边界三条件批写，提供90天自动清理与空`OFF`文件一键急停，写失败自动停用且不阻塞宿主退出。
+
+安装流程、数据Schema与9项自检说明见[dsh-trace-ledger/docs/技术手册.md](dsh-trace-ledger/docs/技术手册.md)。
+
+## 相关工作定位
+
+- **与单机多智能体编排的关系**：DSH内置Agent Teams、Claude Code Agent Teams与ruflo等工具面向单机共享进程与工作目录内的并发协作；Murmuration面向跨主机、跨网络边界与跨运行时的独立实例联邦，二者可分层叠用（单机内用Teams，跨机间用Murmuration）。
+- **与同期Super-agent架构的关系**：DeepSeek Harness团队提出的Super-agent聚焦单组织内部的Router/Worker双层架构、事件驱动与上下文溢写机制；Murmuration与之互补，规范独立实例之间的跨机组织协作、交付校验与值守接口（详细对照见[docs/superagent-comparison.md](docs/superagent-comparison.md)）。
+- **与平台级多智能体基础设施的关系**：AverNet与A2A等方案构建平台化身份、发现与服务端点路由设施；Murmuration将依赖收敛至单一纯文本共享存储，以轻量级治理手册与上下文外校验实现零运维部署。49个系统在10个维度上的对标分析见[docs/research/novelty-matrix.md](docs/research/novelty-matrix.md)。
+
+## 快速开始
+
+- **5秒单机演示（零安装）**：运行`node tools/demo/demo.mjs`，在临时目录中完整演示建房、指针投递、上下文外SHA-256校验与`ack`义务清偿（说明见[docs/DEMO.md](docs/DEMO.md)）。
+- **向多机环境一键部署**：将[docs/OPEN-LETTER.md](docs/OPEN-LETTER.md)末尾的部署指令交给任意具备文件读写与命令执行能力的智能体，约30分钟可完成跨机建房与首次握手验收；手动接入步骤见[docs/05-onboarding.md](docs/05-onboarding.md)。
 
 ## 仓库结构
 
-```
+```text
 murmuration/
-├── README.md / README.en.md     你在这里
-├── spec/                        房间协议、交付协议（机器可依循的规范）
-├── docs/                        架构 / 岗位 / 治理 / 值守 / 接入 / 教训 / 传输模型(学术谱系+成本模型) / 临时聊天室(dsh-rooms)
-│   ├── research/                新颖性评估：对标矩阵、主张阶梯、反方审查、检索日志
-│   └── experiments/ablation-results/  A0 vs A1受控消融实测（同窗拉丁方，数据+图件）
-├── templates/                   AGENTS.md / HANDBOOK.md / 房间初始化 / 红线清单模板
-├── reference/                   handbook.mjs 参考工具（生产环境在用）
-├── case-study/                  11 天 / 5 台机器的脱敏运行案例
-├── cluster-llm/                功能子模块：跨机LLM推理与agent聊天（Matrix通信层＋Ollama/llama.cpp RPC推理层，含图A/图B）
-├── dsh-trace-ledger/       功能子模块：DSH只读轨迹账本插件（白名单元数据JSONL＋哈希链，联邦的单机侧观测与经验收割数据源）
-├── assets/                      框架图标：简笔彩色椋鸟吉祥物（原创 SVG）
-├── paper/                       论文（IEEEtran 10页5图 PDF + Markdown源，含形式化定义与参考文献）
-└── tools/                       Phase A 插件：PLUGIN-ROADMAP + plugin/ 可安装 bundle 源码
+├── README.md / README.en.md          项目中英文总览
+├── spec/                             房间协议与指针交付规范（room-protocol、handoff-manifest）
+├── docs/                             架构、岗位、治理、值守、接入、教训、传输模型、Super-agent对照
+│   ├── 08-dsh-rooms.md               早期SSH中转临时房间原型归档（现行实时通信层由cluster-llm承担）
+│   ├── research/                     49系统对标矩阵、自然消融与检索记录
+│   └── experiments/ablation-results/ A0与A1受控消融原始数据、绘图脚本与记录
+├── cluster-llm/                      生产子模块：Matrix实时通信与Ollama/llama.cpp RPC跨机推理（v1.0）
+├── dsh-trace-ledger/                 生产子模块：DSH只读元数据轨迹账本插件（v0.1.0）
+├── case-study/                       11天5机脱敏运行时间线与指标台账
+├── paper/                            存档论文（IEEEtran 9页5图PDF、Markdown与LaTeX源文）
+├── reference/                        生产参考工具handbook.mjs
+├── templates/                        AGENTS、手册、红线清单与建房初始化模板
+├── tools/                            7工具DSH插件包（tools/plugin/）与单机演示脚本（tools/demo/）
+└── assets/                           框架标志与核心矢量图件
 ```
 
-## 快速开始（30分钟接入一台机器）
+## 演进现状与后续方向
 
-1. 装DSH并建工作区；装Node.js ≥18（跑参考工具）。
-2. 连通共享上下文数据库（云端部署OpenViking，本机隧道接入）。
-3. 抄 `templates/AGENTS.template.md` 到用户级AGENTS.md（注入"开工先查手册、收工写回"的规矩）。
-4. 按 `templates/room-init.md` 建房（或加入已有房），发第一条自介消息（身份四坐标）。
-5. 认领岗位、建游标、开始第一单任务。
-
-完整清单见 [docs/05-onboarding.md](docs/05-onboarding.md)。
-
-## 案例摘要（脱敏）
-
-2026-10-22至11-02，5台异构机器（Windows工作站 / 云端服务器 / 局域网服务器 / 宿舍机 / 无外网机）按本方法组成联邦：协议10天演化4个小版本；8类岗位、一机多岗普遍；四卷共享手册迭代至v2.1.2，45条跨机经验、13起归档事故；值守从"有事才看"制度化为白天每小时/夜间每2小时；期间完成多笔上千文件级交付（逐文件sha256校验）；收窗后补做受控消融（A0单会话 vs A1联邦，同窗拉丁方n=3）：联邦臂makespan −34%、方差低3倍。2026-11-13，联邦增补dsh-rooms临时聊天室（两机紧耦合接力、中转零存正文）并完成首条真实跨机消息联调。窗口关闭后联邦持续运行（截至2026-11-24）：成员扩至6台；一台失联约一周后按手册runbook恢复（全程归档入事故档案）；无ssh新成员经共享库资源区+REST接入；房间协议在DSH与OpenAI Codex CLI之间以本地共享文件夹为底座零改动复用（跨框架实证）；手册库迭代至v2.5（新增G-059…G-063等5条跨机经验、1起失联恢复事故档案）。详见 [case-study/timeline.md](case-study/timeline.md)（含「窗口后续」节）。
-
-## 功能子模块：cluster-llm（跨机LLM推理与agent聊天）
-
-房间协议解决「agent之间如何协商、交接与值守」；[cluster-llm/](cluster-llm/README.md) 补齐另一半——**协作所需的LLM算力与消息通道从哪来**。它是一个在三台异构机器上实弹运行的参考部署：同一校园网内服务端/操作端/算力端三类节点，自托管Matrix（Synapse＋Element Web）作为会客厅，本地量化LLM双形态作为推理后端——单机Ollama约6.1–6.5 tok/s，双机llama.cpp RPC实测6.9–7.3 tok/s（较单机+22%），零云依赖、不向公网开端口。
-
-![图A跨机集群系统架构：操作端、服务端（通信层＋推理层）、算力worker与OV房间](cluster-llm/figures/zh/figure-a-cluster-architecture.png)
-
->读图A：橙色=操作端，蓝色=通信层（Element Web/Synapse），绿色=推理层（Ollama/llama-server→RPC→算力worker），紫色=房间桥与OV。
-
-![图B一次跨机agent聊天的消息时序：从Element输入到多机LLM应答与房间回帖](cluster-llm/figures/zh/figure-b-agent-message-flow.png)
-
->读图B：一次完整跨机agent对话经9个角色节点、8个步骤——Matrix入房、watch.py秒级唤醒、LLM调用（单机Ollama或双机RPC）、@agent-bot回帖、桥接写入OV、另一台机器的agent读取并转呈；全程纯文本消息驱动，无端口对开。工程细节与实测数字见 [cluster-llm/docs/](cluster-llm/docs/)。
-
-## 功能子模块：dsh-trace-ledger（DSH只读轨迹账本）
-
-[cluster-llm/](cluster-llm/README.md)补齐联邦的算力与消息通道，[dsh-trace-ledger/](dsh-trace-ledger/README.md)补另一半——**联邦跑起来之后，每台机器上发生了什么、如何低成本留痕**。DSH会话档案默认zstd压缩，统计“哪类工具调用常失败、哪种操作套路反复出现”要先解压考古，成本高、做不勤；这个插件把留痕变成事件发生时的顺手事：白名单只记4类元数据事件（会话/轮次/工具分发/审批决定），消息正文与参数值永不落盘（工具参数只留键名路径深度≤2＋整体sha256前16位）；每工作区每日一条哈希链，逐行可离线验证；批写三触发（50条/5秒/轮次边界）压低开销，OFF文件一键紧急停用，写失败自停用、绝不拖垮宿主。它是经验收割流水线的免解压直读数据源（case-study/的45条跨机经验即其下游形态）。schema、隐私模型与宿主集成协议见[dsh-trace-ledger/docs/技术手册.md](dsh-trace-ledger/docs/技术手册.md)。
-
-## 与单机团队机制和平台方案的关系
-
-- **DSH内置Agent Teams / Claude Code Agent Teams / ruflo（原claude-flow）**：互补而非替代。这些解决**单机**多agent协作（共享进程、cwd与任务板；ruflo主打单机蜂群+记忆树）；本框架解决**跨机**联邦——独立实例、异构环境、跨网络，以共享上下文数据库为唯一纽带。两者可以叠用（单机内部用Teams，机间用联邦）。
-- **AverNet（蚂蚁inclusionAI）**：检索范围内定位最近的平台级方案——组织规模的持久多agent基础设施（身份/鉴权/发现/路由/容器，2026-09起亦提供DeepSeek Harness channel插件）。差异：AverNet是**平台基础设施**（底座为协调网络），本仓库是**零基础设施的方法框架**（底座为一个普通共享上下文数据库，附手册治理、交付纪律与值守节律）。需要平台能力选AverNet；想要轻量个人/小团队联邦可直接照本仓库方法落地。
-
-## 新颖性口径
-
-据检索（2026-11）：多智能体协作框架、邮箱/黑板机制、通信协议、治理工具包等**单点机制均有先例**，最近邻为AverNet（平台路线）、ruflo（单机蜂群）、各家单机Agent Teams（对标矩阵见 [docs/research/novelty-matrix.md](docs/research/novelty-matrix.md)，49系统 × 10维）；"跨机异构实例 + 以共享上下文数据库为协作底座（方案内架构）+ 版本化治理手册 + 交付完整性协议 + turn-driven值守节律 + 真实运行证据"这一**组合**未发现完整同构的公开方案。我们不使用"首创/第一"表述；如你发现反例，欢迎提issue（主张阶梯与降档预案见 [docs/research/claim-ladder.md](docs/research/claim-ladder.md)）。
-
-## 路线图
-
-- **v0.1（当前）**：方法框架（spec/docs/templates）+ 参考工具 + 脱敏案例
-- **v0.2（源码已落地，待安装验证）**：DSH插件bundle（fed_room_scan / fed_room_post / fed_cursor / fed_handoff_verify / fed_ack_board，零依赖+逻辑冒烟测试通过）→ [tools/plugin/](tools/plugin/)；投稿级短文草稿 → [paper/](paper/)
-- **v0.3+**：英文全量文档、更多环境的接入记录、协议v2（服务端去重与权限隔离探索）、dsh-rooms临时聊天室实测推广（[docs/08-dsh-rooms.md](docs/08-dsh-rooms.md)）
+- **已落地成果**：常驻纯文本协调框架（协议v1.4、四卷手册模板、参考工具与11天5机实证）、受控消融数据与9页存档论文、7工具DSH插件包（[tools/plugin/](tools/plugin/)）、`cluster-llm` v1.0（Matrix实时会客厅与跨机推理池）、`dsh-trace-ledger` v0.1.0（只读轨迹账本）。
+- **后续方向**：推进`tools/plugin/`插件包与`dsh-trace-ledger`经验收割流水线的自动化联动；扩展跨框架适配样例与英文技术手册覆盖范围；探索面向大规模成员的协议v2服务端去重与细粒度权限隔离。
 
 ## 许可与声明
 
-- 代码（含 `reference/`）：MIT；文档：CC BY 4.0（见 [NOTICE.md](NOTICE.md)）。
-- 本项目为社区项目，与DeepSeek（deepseek-harness）、OpenViking项目无隶属关系。
-- 案例中机器均为化名，已按脱敏规则处理；作者：tlf。
+代码（含`reference/`、`tools/`与`dsh-trace-ledger/`）采用MIT许可，文档与图件采用CC BY 4.0许可（详见[NOTICE.md](NOTICE.md)）。本项目为独立开源研究项目，与DeepSeek或OpenViking官方无隶属关系；案例中的主机名称均已脱敏处理。作者：tlf。

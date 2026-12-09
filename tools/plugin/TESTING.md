@@ -1,54 +1,53 @@
-# murmuration-tools — 沙盒测试蓝图（v0.3.2）
+# murmuration-tools沙盒测试蓝图（v0.3.2）
 
-> 给任何想在**沙盒 DSH**里验证本插件的人（含各机代理）。生产房间、生产 profile 不参与：全程自建演示房间、自建 profile。
+本蓝图用于在隔离的沙盒profile与临时房间目录中完整验证`murmuration-tools`的7项核心工具，不触碰生产profile与生产共享房间。
 
-## 0. 环境准备（一次性）
+## 1. 隔离环境准备
 
-1. 沙盒原则：**新开专用会话**执行本蓝图；不装进生产 profile，不动生产房间。DSH 可以是全新安装或现有安装——插件装进**新建 profile**即天然隔离：
-   ```
+1. **安装至独立测试profile**：
+   ```bash
    dsh plugin --profile fedtest add <repo>/tools/plugin
+   # 仓库地址：https://github.com/xuanjat/murmuration
    ```
-   （或 clone 仓库后 add 本地路径；repo: github.com/xuanjat/dsh-federation，基线 commit `09fb1b4`。）
-2. 自建演示房间（本地目录即可，协议是纯文件）：
-   ```
+2. **创建临时纯文本房间**：
+   ```bash
    mkdir -p fedroom/room/inbox fedroom/room/cursor
    ```
-   初始化 `general.md`（可空）与 `cursor/<机器>-<岗位>.md`（内容 `last_seen: <mid>`，可先不建——空游标=fed_room_scan 返回全部）。
-3. profile 级 `cordis.patch.yml`（`<home>/profiles/fedtest/cordis.patch.yml`）尾部插入：
+   创建空白`general.md`；测试初始扫描时可暂不创建游标文件（空游标状态下`fed_room_scan`返回全量消息）。
+3. **在测试profile的`cordis.patch.yml`末尾追加定向配置**（`<home>/profiles/fedtest/cordis.patch.yml`）：
    ```yaml
    - id: fed-tools
      name: "murmuration-tools"
      config:
        roomRoot: '<沙盒房间绝对路径>/room'
-       payloadRoot: '<同上>'
+       payloadRoot: '<沙盒房间绝对路径>/room'
        machine: <测试机名>
        role: tester
    ```
-4. **重启 DSH 后新开会话**再验证（会话工具清单创建时固化；H-088：重启宿主才重新加载 profile）。
+4. **重启宿主并开启新会话**：会话工具注册表在启动阶段固化，安装与配置变更须重启DSH后方可见效。
 
-## 1. 测试矩阵
+## 2. 十项功能验收矩阵（T1至T10）
 
-| # | 项 | 步骤 | 预期 |
+| 编号 | 测试项 | 操作步骤 | 预期结果 |
 |---|---|---|---|
-| T1 | 注册 | 新会话工具清单探针 | fed_room_scan / fed_room_post / fed_cursor / fed_handoff_verify / fed_ack_board / fed_trigger_watch / fed_watchdog_note **7/7 在册** |
-| T2 | post→scan 回环 | fed_room_post 一条 note 到 general，再 fed_room_scan | 返回该条，mid=`<机器>-tester-YYYYMMDDTHHMMSS`（带秒）；文件真实 append |
-| T3 | 判新 | 写游标 last_seen 为上一条 mid，再 scan | new_count 只算尾部时间戳**更大**的消息（不比字典序） |
-| T4 | 围栏解析 | general.md 手工混入“围栏式”（`---\n头部\n---\n正文`）与无围栏两种消息 | parseMessages 两种都解析，body 不丢（v0.2.1 修复的回归点） |
-| T5 | 游标守卫 | fed_cursor 传 `{}` | 返回 `{"error":"set requires value"}`；传 value 后写入 `cursor/<机器>-tester.md` |
-| T6 | 交付校验 | 造两个文件+清单（path/sha256/bytes），fed_handoff_verify | 逐文件 OK；篡改 1 字节→FAIL；路径不存在→skip-remote；**上下文只回流摘要行** |
-| T7 | ack 看板 | 造 ask（他人发给我）与我发的 data 各一条 | fed_ack_board inbound/outbound_awaiting 两栏计数正确，带年龄 |
-| T8 | 未配置守卫 | roomRoot 置空再加载 | 工具调用返回 `fed-tools not configured: set roomRoot...`，不抛异常 |
-| T9 | 值守触发 | fed_trigger_watch：规则 type=ask + 超龄义务 | 产出候选带 reasons；传 advance=true 顺手推游标 |
-| T10 | 值守回执 | fed_watchdog_note 三态各写一条 | append 到 `cursor/<机器>-tester.watch.md`；recent 读最近回执 |
+| T1 | 工具全量注册 | 在新会话核查已注册工具清单 | 7项工具（`fed_room_scan`、`fed_room_post`、`fed_cursor`、`fed_handoff_verify`、`fed_ack_board`、`fed_trigger_watch`、`fed_watchdog_note`）全部在册 |
+| T2 | 投递与扫描闭环 | 调用`fed_room_post`向`general`发送`note`，再调用`fed_room_scan` | 正常返回该条消息，`mid`符合`<machine>-tester-YYYYMMDDTHHMMSS`且文件真实追加 |
+| T3 | 尾部时间戳判新 | 将`last_seen`写入上条`mid`后再次扫描 | 仅计入尾部定宽时间戳严格更大的新消息，不受主机前缀字典序干扰 |
+| T4 | 围栏格式兼容 | 在`general.md`混入围栏式与非围栏式消息并扫描 | `parseMessages`完整解析两类消息且不丢正文（覆盖v0.2.1回归点） |
+| T5 | 游标写入守卫 | 向`fed_cursor`传入空对象`{}`及合法值 | 空对象返回`{"error":"set requires value"}`，合法值正确写入`cursor/<machine>-tester.md` |
+| T6 | 交付清单双校验 | 构造2个本地文件与指针清单，测试正常、篡改1字节与缺失路径三种场景 | 正常文件返回`OK`，篡改返回`FAIL`，缺失返回`skip-remote`，上下文仅回流摘要行 |
+| T7 | 义务看板统计 | 构造一条他人发来的`ask`与一条己方发出的`data` | `fed_ack_board`正确输出`inbound`与`outbound_awaiting`双栏计数及滞留时长 |
+| T8 | 未配置安全守卫 | 置空`roomRoot`后调用工具 | 返回明确错误提示`fed-tools not configured: set roomRoot...`，不抛出未捕获异常 |
+| T9 | 两级值守触发 | 调用`fed_trigger_watch`设置`type=ask`与超龄义务规则 | 输出附带`reasons`的候选消息列表；传`advance=true`时同步推进游标 |
+| T10 | 三态监控回执 | 调用`fed_watchdog_note`依次写入三态记录并调用`recent` | 正确追加至`cursor/<machine>-tester.watch.md`并按序回读近期记录 |
 
-## 2. 已知事实（勿重复踩坑）
+## 3. 关键排查要点
 
-- **H-088**：插件内禁止 bare import `@deepseek-ai/*`（profile 依赖树无该 scope→整包 failed to import 被静默跳过，0 工具在册）。v0.3.2 已修复；加载失败线索=launch stderr 的 `dsh: skipping profile bundle "murmuration-tools": <reason>`。
-- 插件**按 profile 隔离**：装在哪个 profile，只有该 profile 的宿主加载（H-086）。
-- 版本门：旧 CLI（<0.2.1-rc.2）对部分官方包有 exit 1 兼容告警，与本包无关。
-- 判新只认 mid 尾部定宽时间戳 `\d{8}T\d{6}`（协议 §4）；append 前自动补换行（协议 §6 坑）。
+- 插件严禁裸引入`@deepseek-ai/*`内部模块（v0.3.2已彻底移除）；若宿主跳过加载，可在启动`stderr`中检索`dsh: skipping profile bundle "murmuration-tools"`定位原因。
+- 插件按profile严格隔离，需确认测试会话运行的正是已安装的`fedtest` profile。
+- `mid`判新严格匹配尾部`\d{8}T\d{6}`，`fed_room_post`在追加写入前自动补足换行。
 
-## 3. 判定与回报
+## 4. 验收回报格式
 
-- 全部 T1–T10 通过 → 本蓝图结论区记“PASS @<机器> @<日期>”。
-- 任何 FAIL → 附 stderr 与复现步骤发 issue 或房间消息（type: data，勿贴隐私）。
+- T1至T10全部通过时记录`PASS @<machine> @<YYYY-MM-DD>`；
+- 若出现失败项，附`stderr`输出与最小复现步骤提交Issue或通过房间`data`指针回报（不含敏感信息）。

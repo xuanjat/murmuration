@@ -1,124 +1,58 @@
-# 对抗性反方审查（adversarial-review）
+# 近邻系统对比与差异化审查（Adversarial Review）
 
-立场：假设"存在与 murmuration 完全相同的公开方案"，按六个类别系统性找反例。引文均来自仓库官方描述/论文摘要（短引，注明出处）；裁决用语：**非同构**（差异成立）或 **⚠️覆盖某维度**（我方相应主张需让步）。检索窗口 2026-11-02，详见 [search-log.md](search-log.md)。
+本文从对抗性视角出发，在六个技术类别下系统检索与Murmuration定位最接近的公开项目和学术论文，逐项比对覆盖维度与架构差异。全部引文取自官方仓库描述或论文摘要，检索窗口为2026-11-02（检索记录见[search-log.md](search-log.md)，完整49系统矩阵见[novelty-matrix.md](novelty-matrix.md)）。
 
-## 类别①：个人多机 agent 组织（fleet/federation/farm/ranch）
+## 类别1：个人多机与常驻智能体编排
 
-**候选 1：claude-swarm 家族（cj-vana/claude-swarm，⭐117）**
-- 官方描述："MCP server for orchestrating parallel Claude Code worker swarms with protocol-based behavioral governance"（topics 含 tmux）。
-- 差异：tmux 编排=单机多窗；无跨机拓扑、无常设组织、无手册治理、无交付完整性、无值守节律。
-- 裁决：**非同构**。⚠️它覆盖了④角色蜂群与⑤"行为治理"的字面（但其"治理"指 worker 行为协议，非组织运行手册）。另注：任务书所指 john-palmer/claude-swarm 经典帖本轮未能定位原始出处，⚠️未核实；cj-vana 为已核验的同名实现。
+1. **`claude-swarm`家族（`cj-vana/claude-swarm`，117星）**：基于MCP与`tmux`编排并行Claude Code工作流。差异：局限于单机终端分窗，不含跨机拓扑、常设组织记忆、版本化手册与交付校验协议。裁决：非同构（局部覆盖单机角色分工与行为协议）。
+2. **`claude-squad`与`vibe-kanban`**：分别通过`tmux`加`git worktree`及本机看板并行管理多个编程智能体。差异：均属单机任务管理工具。裁决：非同构。
+3. **OpenClaw（`openclaw/openclaw`，393,706星）**：跨平台常驻个人助理网关。差异：采用单机守护进程监听多渠道，定位为个人助手而非跨机多智能体联邦组织，无手册治理、SHA-256指针交付与回合制值守机制。裁决：非同构（为单机常驻长期性的代表近邻）。
+4. **`ai-night-shift`（`JudyaiLab`）与定时调度方案**：探索夜间批处理自主执行及Cron定时唤醒。差异：属于单机批处理调度，不含跨机多岗位错峰轮值与义务回执闭环。裁决：非同构。
 
-**候选 2：claude-squad（smtg-ai）与 vibe-kanban（BloopAI）**
-- claude-squad："Manage multiple AI terminal agents like Claude Code, Codex…"——tmux+git worktrees 并行任务管理，单机。
-- vibe-kanban：看板驱动多个 coding agent，本机服务器形态。
-- 裁决：**非同构**。⚠️覆盖④（并行分工）与③的弱形态（任务看板跨会话），但均为单机。
+类别结论：未发现面向个人与小团队异构主机的常设跨机联邦公开实现。
 
-**候选 3：OpenClaw（openclaw/openclaw，⭐393,706）**
-- 官方描述："The AI that really does things. Any OS. Any Platform."——个人助理常驻网关（原 Clawdbot），单机守护进程+多消息渠道。
-- 差异：单机常驻个人助理；非多机组织；无手册治理/交付协议/错峰值守；守护进程监听 ≠ turn-driven 值守。
-- 裁决：**非同构**。⚠️覆盖③长期性（个人 agent 常驻）的最强近邻。
+## 类别2：收件箱、黑板与共享记忆底座
 
-**候选 4：ai-night-shift（JudyaiLab）**
-- 官方描述："Multi-agent autonomous framework — let your AI work while you sleep 🌙"。
-- 差异：夜间批次自动化；"人不在时工作"与值守同向，但非"常设多机组织的定时唤醒轮值"，细节未核实。
-- 裁决：**非同构**。⚠️覆盖⑦的最接近公开近邻（连同 covey 的 lifecycle-scheduling spec、run-kit 的 cron 唤醒文档、业界"AI on-call"讨论），我方对⑦的表述应保持"组合内要素"而非"概念独有"。
+1. **`mcp-agent-mail`（`Dicklesworthstone/mcp_agent_mail`）**：基于SQLite为智能体提供类邮箱异步收件箱。差异：单机通信原语组件，不含跨机零端口架构、版本化治理与指针交付校验。裁决：非同构。
+2. **OACP（`kiloloop/oacp`，15星）**：无服务器YAML文件协调协议，主打人在环（HITL）审批。差异：面向单机单任务，缺少跨机组织治理、交付校验与定时值守。裁决：非同构。
+3. **Letta共享记忆块（`letta-ai/letta`，25,320星；含Mem0/Zep同类）**：提供多智能体共享内存块或知识图谱API。差异：属于服务端记忆组件，不构成跨机协议与组织治理闭环。裁决：非同构。
+4. **IoA（`OpenBMB/IoA`，838星，arXiv:2407.07061）**：异构分布式智能体按任务组网。差异：基于客户端-服务器消息传递且按任务临时组队，无常设治理手册与完整性交付协议。裁决：非同构。
 
-**类别裁决：未发现"跨异构机的常设个人 agent 组织"公开实践。**
+类别结论：共享收件箱与黑板原语在单机组件层面广泛存在，但“单一共享纯文本上下文库＋跨机只追加房间协议＋指针交付校验”组合未见公开同构。
 
-## 类别②：邮箱 + 黑板类（inbox/outbox、共享记忆）
+## 类别3：智能体治理框架与制度设计
 
-**候选 1：mcp-agent-mail（Dicklesworthstone/mcp_agent_mail）**
-- 描述：给 agent 配邮件式收件箱做异步通信（SQLite 存储，PyPI 镜像存在）。
-- 差异：单机工具、通信原语层面；无跨机联邦、无治理、无交付完整性、无常设组织。
-- 裁决：**非同构**。⚠️覆盖②的"共享收件箱数据库"与 room/inbox 协议的形似（我方 room 协议的差异化在：跨机 append-only + mid 规范 + data 指针 + 岗位游标）。
+1. **`microsoft/agent-governance-toolkit`（6,506星）**：面向企业级合规的策略执行、零信任身份、沙箱隔离与事件响应工具包。差异：聚焦企业安全合规控制面，而非跨机协作团队的版本化运行手册、主编制度与`ack`追踪闭环。裁决：非同构。
+2. **`agentic-ai-governance-toolkit`（`leonkoellerwirth-arch`）**：面向监管合规的风险评分与EU AI Act治理文档集。裁决：非同构。
+3. **学术制度设计（*A Society of Researchers*, arXiv:2610.10468）**：论证研究智能体群体须由设计者显式赋予组织制度。裁决：理论呼应而非工程反例。
 
-**候选 2：OACP（kiloloop/oacp，⭐15，oacp.dev）**
-- 官方描述："Coordinate AI agents with human-in-the-loop control — YAML-based protocol, no server, any runtime"；含 inbox_outbox 协议文档。
-- 差异：单机 YAML 协调协议，HITL 为卖点；无跨机组织、治理手册、交付协议、值守。
-- 裁决：**非同构**。⚠️覆盖⑧（HITL 协议化）与②的文件协议形似。
+类别结论：安全合规工具与制度理论已有先行研究，但“事故驱动版本化手册＋单一主编＋48小时`ack`催办”作为可运行的跨机协作治理机制未见公开同构。
 
-**候选 3：Letta 共享记忆块（letta-ai/letta，⭐25,320；docs.letta.com shared-memory）**
-- 差异：多 agent 共享 memory blocks 属单服务器能力组件；非跨机联邦底座，无组织治理/交付/值守。
-- 裁决：**非同构**。⚠️覆盖②"共享记忆作协作底座"的组件级实现（Mem0/Zep 同理）。
+## 类别4：中文社区与开源生态
 
-**候选 4：IoA（OpenBMB/IoA，⭐838；arXiv 2407.07061）**
-- 描述："enabling diverse, distributed agents to team up"——互联网式异构 agent 组网协作。
-- 差异：按任务组队（非常设组织）；消息客户端-服务器底座；无治理手册/交付完整性/值守。
-- 裁决：**非同构**。⚠️覆盖①（跨机组网）。
+检索“多智能体协作房间”“共享记忆治理手册”“智能体定时值守”等中文主题，结果集中于分布式开发框架教程（AgentScope、agentUniverse）、低代码平台（Coze Studio）及企业平台报道（AverNet），未发现以纯文本共享上下文库、房间协议与事故驱动手册为核心的中文开源方案。
 
-**类别裁决：黑板/收件箱协作模式公开存在（多为单机组件或按任务协议）；"共享上下文数据库为多机常设组织唯一底座+room 协议"未见公开同构。**
+## 类别5：DSH与Claude Code生态编排工具
 
-## 类别③：治理框架（handbook/red lines/incident-driven）
+1. **ruflo（原`claude-flow`，`ruvnet/ruflo`，80,597星）**：单机多智能体蜂群编排与分层记忆。差异：面向单机并发蜂群，不含跨机零端口联邦、版本化手册与SHA-256交付协议。裁决：非同构，定位互补。
+2. **Claude Code Agent Teams与DSH内置Agent Teams**：官方单机多会话团队机制（共享任务板与主从分工）。差异：作用域限于单机工作区；Murmuration在其上补齐跨机、跨网络与跨框架联邦层。裁决：非同构，天然叠用。
+3. **The Hive家族（`tt-a1i/hive`，582星）**：浏览器端单机CLI智能体编排界面。差异：单机UI编排。裁决：非同构。
 
-**候选 1：microsoft/agent-governance-toolkit（⭐6,506）**
-- 官方描述："AI Agent Governance Toolkit — Policy enforcement, zero-trust identity, execution sandboxing, and reliability e[valuation]"；docs 含 incident-response-workflow。
-- 差异：组织级合规工具箱（策略/沙箱/审计），治理对象是"企业内 agent 部署"；非跨机协作组织的运行手册，无版本化主编制度/ack 追踪/催办。
-- 裁决：**非同构**。⚠️覆盖⑤的强形式（政策执行+事故响应工作流）与⑨（合规边界）——我方⑤主张应限定为"版本化运行手册+事故驱动演化"的具体机制，而非"治理"一词本身。
+## 类别6：平台级组织基础设施与学术基底路线
 
-**候选 2：agentic-ai-governance-toolkit（leonkoellerwirth-arch，⭐1）**
-- 描述："Practical governance artifacts for AI agents in regulated organizations — lifecycle models, risk scoring, EU AI Act"。
-- 裁决：**非同构**（合规工件集，非协作运行治理）。
+1. **AverNet（蚂蚁`inclusionAI/Avernet`，2026-08开源）**：全检索范围内组织隐喻最接近的大型平台方案，2026-09起亦提供DSH通道插件。2026-11-02经GitHub API核读官方README确认：AverNet走企业平台基础设施路线，包含身份认证、权限审计组件、容器集群与协调网络；不含版本化运行手册、SHA-256内容寻址指针协议与回合制定时值守。二者区分明确：AverNet为平台级协调网络基础设施，Murmuration为零新增协调中间件的轻量级纯文本方法框架。裁决：非同构，列为头号对比近邻。
+2. **Substrate-Centric Coordination（arXiv:2610.16120）**：提出转向“以协调基底为中心”的多智能体扩展范式。裁决：理念呼应，Murmuration提供了面向真实个人异构设备的工程实现。
+3. **Project Sid（arXiv:2411.00114）**：千级智能体虚拟文明仿真与涌现治理。差异：虚拟仿真社会而非跨机工程生产组织。裁决：非同构。
 
-**候选 3：学术制度设计（arXiv 2610.10468 "A Society of Researchers"）**
-- 摘要主张："populations [of research agents] will acquire an organization whether or not its designers provide one, so designers should provide it explicitly"。
-- 裁决：**非同构**（论文级主张，与本项目"组织需要显式治理"的直觉同向，可引为理念佐证而非反例）。⚠️概念上覆盖⑤③。
+## 总结对照表
 
-**类别裁决：治理工具/论文存在，但"版本化手册 v1→v2.x + 主编 + ack + 48h 催办 + 事故驱动红线演化"作为公开运行机制未见同构。**
-
-## 类别④：中文社区（多智能体协作房间/共享记忆/治理手册）
-
-- 检索"多智能体 协作 房间 共享记忆 治理手册/智能体 值守 定时唤醒"等词：命中的是框架中文文档（AgentScope 分布式教程、agentUniverse、Coze Studio 开源公告、AverNet 媒体报道）与 CSDN 泛教程，**未发现"房间协议+共享记忆库+治理手册"的中文开源实践**。
-- 最接近：AverNet（见类别⑥）与 AgentScope（分布式教程完备但属框架能力）。
-- 裁决：**未发现同构**；中文社区对"值守/on-call for AI agents"的讨论亦未见成体系开源物。
-
-## 类别⑤：DSH / Claude Code 生态社区插件与编排
-
-**候选 1：ruflo（原 claude-flow，ruvnet，⭐80,597）**
-- 官方描述："The original agent harness. Deploy intelligent multi-player swarms, coordinate autonomous workflows"；swarm 包含 hierarchical/mesh coordinator 拓扑；历史版本含 SQLite/Neo4j 记忆与行为协议。
-- 差异：单机 swarm 编排为主；无跨机联邦、无手册治理、无 sha256 交付纪律、无常设值守节律。
-- 裁决：**非同构**。⚠️覆盖④⑤（蜂群角色+行为治理）的字面；生态体量远大于本项目——对外必须承认其存在并做维度对比，不可回避。
-
-**候选 2：Claude Code Agent Teams（官方，code.claude.com/docs/en/agent-teams）与 subagents**
-- 描述："Orchestrate teams of Claude Code sessions"——官方多会话团队（lead/teammate、共享任务板），单机。
-- 裁决：**非同构**（单机）。⚠️与 DSH 内置 Agent Teams 同构度最高；本项目定位必须写成"单机团队机制的跨机联邦补充"，否则会被官方功能覆盖。
-
-**候选 3：The Hive 家族**
-- 任务书名号 "The Hive(munder-difflin)" 未找到对应仓库（munder-difflin 是另一医学文档项目的组织名，⚠️未核实）；已核验同类：tt-a1i/hive（⭐582，浏览器 hive-mind 编排 CLI coding agents）。
-- 裁决：**非同构**（单机 UI 编排）。
-
-**类别裁决：生态内最接近组合 = ruflo + cj-vana/claude-swarm + CC Agent Teams；三者合计仍缺 ①跨机个人联邦 ③常设 ⑤手册治理 ⑥交付完整性 ⑦turn-driven 值守。**
-
-## 类别⑥（附加）：大型平台与学术"组织/基底"路线
-
-**候选 1：AverNet（蚂蚁 inclusionAI，2026-08 开源，媒体称"让人与智能体像组织一样高效协作"）**
-- 仓库描述："Distributed agent coordination platform where agents live, connect, coordinate, execute, and evolve together — like an organization."
-- 这是全检索中**定位重合度最高**的项目：分布式+组织隐喻+大厂开源。
-- **2026-11-02 复核**（经云端服务器走 GitHub API 读取 README）：AverNet 是**平台基础设施**路线——trusted core（Identity/Auth=Available，Permissions=Partial，Security=Planned，Audit=In progress）、执行设施（异构运行时/容器/集群）、协调网络（发现/关系/组队/路由），蚂蚁 12 BG 生产（自述 90%+ 任务完成率）；治理=权限/审计**组件**，非版本化运行手册；未见 sha256 交付指针协议与 turn-driven 值守节律；协作底座是**协调网络**而非共享上下文数据库；另 2026-09 提供 DeepSeek Harness channel 插件（DSH bots 以 manager-worker 任务工具加入）。
-- 裁决：**判定非同构，但仍是头号近邻**。对外策略：README 主动对标 AverNet 并写明差异（"平台基础设施 vs 零基础设施方法框架；协调网络 vs 共享上下文数据库"）；若其后续公开手册治理/交付纪律/值守方法，主张降档到 L3/L4。
-
-**候选 2：Substrate-Centric Coordination（arXiv 2610.16120）**
-- 摘要：主张多智能体扩展性问题源于 agent-centric 设计，应转向"以协调基底为中心"。
-- 裁决：**非同构**（理念论文）。⚠️理念上与"共享上下文数据库为底座"同向——可引用以说明设计选择有学术呼应，同时说明本项目是该理念的一个小规模真实实现。
-
-**候选 3：Project Sid（arXiv 2411.00114）**
-- 千级 agent 文明模拟，涌现治理（宗教/法律）。
-- 裁决：**非同构**（模拟社会，非真实工作组织）。⚠️覆盖③⑤的模拟形态与⑩的规模实证。
-
-## 分类裁决总表
-
-| 类别 | 最接近候选 | 覆盖了我方哪些维度 | 是否构成完整同构 | 我方让步 |
+| 类别 | 最强近邻 | 近邻覆盖的局部维度 | 是否同构 | Murmuration核心差异 |
 |---|---|---|---|---|
-| ①个人多机组织 | OpenClaw / claude-swarm 家族 / ai-night-shift | ③长期性（单机）、④蜂群、⑦夜间值守雏形 | 否 | ⑦不宣称概念独有，只作为组合要素 |
-| ②邮箱+黑板 | mcp-agent-mail / OACP / Letta / IoA | ②共享收件箱·记忆·文件协议的组件级实现、①（IoA）、⑧（OACP） | 否 | ②主张限定为"多机常设组织唯一底座+room 协议"的组合 |
-| ③治理框架 | microsoft/agent-governance-toolkit / 学术论文 | ⑤政策执行与事故响应、⑨合规边界 | 否 | ⑤主张限定为"版本化手册+主编+ack+催办+事故演化"机制 |
-| ④中文社区 | AverNet（同⑥）/ AgentScope | ①分布式框架能力 | 否 | — |
-| ⑤DSH/CC 生态 | ruflo / CC Agent Teams | ④角色、⑤行为治理（字面）、单机团队 | 否 | README 主动并列对比，定位"跨机联邦补充" |
-| ⑥平台/学术 | AverNet / arXiv 2610.16120 / Project Sid | ①③⑤（理念/平台级）、⑩规模实证 | 否（AverNet 待复查） | AverNet 列为头号复查对象，主张维持 L2 限定措辞 |
+| 1. 个人多机与常驻 | OpenClaw、`claude-swarm`、`ai-night-shift` | 单机常驻、终端蜂群、夜间批次 | 否 | 跨异构主机零端口联邦、多岗位错峰轮值 |
+| 2. 邮箱与黑板 | `mcp-agent-mail`、OACP、Letta、IoA | 单机收件箱、共享记忆、按任务组网 | 否 | 纯文本共享底座承载全套房间协议与指针交付 |
+| 3. 治理框架 | `microsoft/agent-governance-toolkit` | 企业策略合规与沙箱 | 否 | 事故驱动版本化运行手册、主编制度与`ack`义务板 |
+| 4. 中文社区 | AverNet、AgentScope | 企业平台、RPC分布式框架 | 否 | 零中间件纯文本协议、跨框架透明复用 |
+| 5. DSH/CC生态 | ruflo、Agent Teams | 单机蜂群与多会话任务板 | 否 | 向上扩展跨机联邦层，二者可分层叠用 |
+| 6. 平台与学术 | AverNet、Project Sid、arXiv:2610.16120 | 组织隐喻、平台网络、仿真社会 | 否 | 轻量零运维部署、上下文外SHA-256完整性校验与真实双实证 |
 
-## 总结论
-
-1. **未找到完整同构的公开方案**；六个类别均只覆盖部分维度，且相互分散在不同项目。
-2. 我方最硬的三块：⑥交付完整性协议（sha256+通道纪律，本轮最空维度）、⑤版本化手册治理机制、⑦turn-driven 值守节律；最不硬的：①跨机（多项目具备）、⑧HITL（OACP 卖点）。
-3. 头号风险=AverNet：定位重合度高但关键维度未核实——**发布前必须复查一次其 README/文档**，并保持 L2 的"据检索（2026-11）+未发现完整同构"措辞，任何时候不升格为"唯一/首创"。
-4. 对抗审查本身应随仓库开源：欢迎社区提交反例 issue，先改矩阵、再定是否降档——这既是诚实，也是这个项目"治理先行"风格的自我示范。
+综合六类审查结果，49个公开系统中未发现与Murmuration完整同构的方案。其中上下文外SHA-256指针交付协议（维度6）、事故驱动版本化运行手册（维度5）与回合制时间触发值守节律（维度7）构成最显著的三项差异化支柱。

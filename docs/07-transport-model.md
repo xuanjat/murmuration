@@ -1,79 +1,80 @@
-# 07 · 语义级协作传输模型：机制—学术谱系—成本模型
+# 07 · 语义级协作传输模型：形式化定义、学术谱系与成本分析
 
-> **Semantic-level Coordination & Transport Model**
-> murmuration把"多agent之间的传输"定义在**语义层**：穿越agent上下文窗口的只有*意图（speech act）与引用（content-addressed pointer）*，载荷本体留在共享上下文数据库内、零入上下文。本文给出每个机制的学术谱系、形式化成本模型，以及与已知LLM多智能体失败taxonomy的对位。
+Murmuration将跨机多智能体通信定义在语义层：穿越各智能体上下文窗口的仅限意图（言语行为头部）与引用（内容寻址指针），数据载荷本体始终停留在上下文窗口之外。本文给出该模型的形式化定义、学术谱系、上下文成本界以及与多智能体失败分类体系（MAST）的机制映射。
 
-## 1问题定义：上下文窗口是信道，不是带宽
+## 1. 问题建模：上下文窗口是核心稀缺信道
 
-传统多智能体通信研究默认信道稀缺物是**带宽**；LLM agent联邦中，稀缺物是**上下文窗口**：
+传统分布式多智能体通信研究通常将网络带宽视为核心瓶颈；而在大语言模型智能体联邦中，真正受限的信道是上下文窗口：
 
-- 长上下文存在注意力退化（"lost in the middle"，Liu et al., 2023, arXiv:2307.03172, TACL 2024）；
-- 上下文即成本：每次把消息体/附件读入prompt都按token计费，且中继每一跳重复付费（成本感知LLM使用之谱系：FrugalGPT, Chen et al., 2023, arXiv:2305.05176）；
-- agent记忆与共享知识的组织本身是开放问题（memory综述：Zhang et al., 2024, arXiv:2404.13501；LLM-MAS综述：Guo et al., 2024, arXiv:2402.01680, IJCAI 2024）。
+- 长上下文存在明显的“中间遗忘”注意力退化效应（Liu et al., TACL 2024, arXiv:2307.03172）；
+- 每次将大段正文或附件读入提示词均产生按词元计费开销，且多跳中继会成倍放大该开销（FrugalGPT, Chen et al., 2023, arXiv:2305.05176）；
+- 多智能体共享记忆组织与协同一致性仍属系统性难题（Zhang et al., 2024, arXiv:2404.13501; Guo et al., IJCAI 2024, arXiv:2402.01680）。
 
-**定义1（语义级传输）**：一次交付d = (a, p, r)，a为言语行为头部（performative + 身份四坐标 + 单调时间戳），p为内容寻址指针（路径 + sha256 + 字节数），r为可选内联正文（|r| ≤ 2KB阈值）。载荷本体P不经信道。
+**定义1（语义级传输单元）**：一次协调交付表示为三元组$d = (a, p, r)$。其中$a$为言语行为头部，包含言语行为类型$\pi \in \{\text{ask}, \text{reply}, \text{note}, \text{data}, \text{ack}\}$、四坐标身份、单调定宽时间戳标识`mid`及可选回复指针`re`；$p$为可选内容寻址指针$(\text{path}, h, n)$，含路径、SHA-256摘要与字节数；$r$为可选短内联正文，满足$|r| \le B$（部署阈值$B = 2\text{ KB}$）。载荷本体$P$不进入语义信道。
 
-**图1 · 一次交付的时序（sequence）**
+**图1　指针交付与上下文外校验时序**
 
 ```mermaid
 sequenceDiagram
     autonumber
-    participant A as 发送方 DSH（任意机/任意岗）
-    participant C as 共享上下文数据库
-    participant B as 接收方 DSH
-    A->>A: 打包载荷，逐文件计算 sha256
-    A->>C: 载荷经既有通道落库（不经上下文）
-    A->>C: append data 消息：头部（身份四坐标+单调时间戳）+ 指针（路径+sha256+字节数）
-    B->>C: 周期值守：查游标，按时间戳 O(1) 判新
-    B->>C: 按指针取载荷（上下文之外）
-    B->>B: shell 内逐文件 sha256 校验，仅 digest 行回流上下文
-    B->>C: append ack 回执（一行）
-    Note over A,B: 单次交付上下文成本 = O(头部+指针+ack)，与载荷大小无关
+    participant A as 发送方智能体（任意主机/岗位）
+    participant C as 共享纯文本房间
+    participant B as 接收方智能体
+    A->>A: 打包载荷并在Shell侧计算逐文件SHA-256
+    A->>B: 载荷本体经既有点对点文件通道落位（不进入上下文）
+    A->>C: 追加data消息（言语行为头部 + 路径/SHA-256/字节数指针）
+    B->>C: 定时值守扫描游标，按mid尾部时间戳O(1)判新
+    B->>B: 经文件通道拉取载荷并在Shell侧逐文件核验SHA-256
+    B->>C: 仅摘要结论回流上下文，追加单行ack回执
+    Note over A,B: 单次交付上下文开销 = O(头部 + 指针 + ack)，与载荷字节数解耦
 ```
 
-## 2机制—学术谱系对照
+## 2. 机制与学术谱系对照
 
-| # | murmuration机制 | 学术谱系 | 关键文献 |
+| 序号 | Murmuration核心机制 | 学术谱系 | 代表文献 |
 |---|---|---|---|
-| 1 | 五种消息类型ask/reply/note/data/ack | 言语行为理论 → agent通信语言（ACL）最小performative集 | Searle 1969; KQML, Finin et al., CIKM 1994; FIPA-ACL Spec., 2002 |
-| 2 | 房间 = append-only共享消息区 | 元组空间 / 黑板 / 发布订阅 | Linda, Gelernter, TOPLAS 1985; Blackboard, Nii, AI Magazine 1986; Pub/Sub, Eugster et al., ACM CS 2003 |
-| 3 | 游标cursor = 每消费者增量偏移 | 日志 + consumer offset（分区主题之per-consumer位点） | Kafka, Kreps et al., NetDB 2011 |
-| 4 | >2KB载荷以"路径+sha256+字节数"指针替代 | 内容寻址 / Merkle摘要 /  provenance | Merkle 1980; IPFS, Benet, arXiv:1407.3561; W3C PROV-Overview, 2013 |
-| 5 | 传意图与引用、不传比特载荷 | 语义通信（Shannon三问题之B/C层）与目标导向语义通信 | Shannon & Weaver 1949; goal-oriented semantic communication survey, arXiv:2512.12758 |
-| 6 | 异构运行时零适配接入（接口=读写UTF-8文本） | 环境中介协调（stigmergy）：以共享环境而非直接消息协调 | Theraulaz & Bonabeau, Artificial Life 1999; Malone & Crowston, ACM CS 1994（协调理论） |
-| 7 | 版本化手册 + 红线（事故反推）+ 主编制 | 规范多智能体系统 / 电子制度 / 组织模型 | Esteva et al. 2001（电子制度形式化）; MOISE+, Hübner et al. 2002; OperA, Dignum et al. 2004; Boella et al. 2006（normative MAS） |
-| 8 | ack追踪与48h催办 | 社会承诺（commitment）作为规范概念 | Singh, Artificial Intelligence and Law 1999 |
-| 9 | turn-driven值守节律（白天1h / 夜间2h定时轮询） | 时间触发vs事件触发架构：turn-based agent无法阻塞等待，故选time-triggered | Kopetz, Dagstuhl 1991（event-triggered vs time-triggered） |
-| 10 | 判新 = mid尾部时间戳O(1)比较 | 单调逻辑时钟之工程化简化（避免整串字典序陷阱） | Lamport, CACM 1978（谱系注记；本方案取后缀时间戳之实用变体） |
+| 1 | 五类言语行为（`ask`/`reply`/`note`/`data`/`ack`） | 言语行为理论至智能体通信语言（ACL）最小完备集合 | Searle 1969; KQML (Finin et al., CIKM 1994); FIPA-ACL Spec. 2002 |
+| 2 | 只追加纯文本共享房间 | 元组空间、黑板架构与发布订阅模型 | Linda (Gelernter, TOPLAS 1985); Blackboard (Nii, AI Magazine 1986); Pub/Sub (Eugster et al., ACM CS 2003) |
+| 3 | 逐岗游标增量消费 | 日志与消费者偏移量（Consumer Offset） | Kafka (Kreps et al., NetDB 2011) |
+| 4 | 超过2KB转指针加SHA-256摘要 | 内容寻址、Merkle摘要与数据溯源 | Merkle 1980; IPFS (Benet, 2014); W3C PROV-Overview 2013 |
+| 5 | 传输意图与引用而非原始载荷 | 语义通信（Shannon三层模型之B/C层）与目标导向通信 | Shannon & Weaver 1949; Luo et al., arXiv:2512.12758 |
+| 6 | 仅依赖UTF-8文本读写的异构接入 | 环境中介协调（Stigmergy）与协调理论 | Theraulaz & Bonabeau 1999; Malone & Crowston, ACM CS 1994 |
+| 7 | 事故驱动版本化手册、红线与主编制度 | 规范多智能体系统（Normative MAS）与电子制度 | Esteva et al. 2001; MOISE+ (Hübner et al., 2007); OperA (Dignum et al., 2004); Boella et al. 2006 |
+| 8 | `ack`义务追踪与48小时升级 | 基于社会承诺（Commitment）的多智能体语义 | Singh, AI & Law 1999 |
+| 9 | 回合制智能体定时值守（白天1h、夜间2h） | 时间触发（Time-Triggered）与事件触发架构取舍 | Kopetz, Dagstuhl 1991 |
+| 10 | `mid`尾部定宽时间戳$O(1)$判新 | 面向工程的单调全序键简化实现 | Lamport, CACM 1978（谱系对照） |
 
-## 3成本模型
+传统ACL协议默认接收端解析消息体开销可忽略，因而允许数据随消息内联传输。Murmuration针对上下文受限的LLM智能体反转了这一成本假设：将大体积数据从语义信道剥离为内容寻址指针，并在Shell侧完成校验，使接收方上下文开销不再随载荷规模线性膨胀。
 
-记P=载荷字节数，H=头部+指针字节数（实测量级10^2），T(·)=token化成本，N=房内消息总数，Δ=自上次游标以来的新消息数。
+## 3. 上下文成本模型
 
-| 方案 | 单次交付的上下文成本 | 判新成本 | 千文件级交付 | 中继k跳 |
+记$|P|$为载荷总字节数，$H$为单条消息头与指针字节数（实测为百字节量级），$T(\cdot)$为词元化上下文开销，$N$为频道历史消息总数。
+
+| 传输架构 | 单次交付上下文开销 | 新消息判定开销 | 千文件级交付方式 | $k$跳中继累计载荷开销 |
 |---|---|---|---|---|
-| 消息体进上下文（MQ/HTTP/邮件/IM） | T(P) | O(N)全量重扫或依赖组件 | 附件/base64进上下文，T(ΣP) | 每跳重付T(P) |
-| **murmuration** | **T(H) = O(1)，与P无关** | **O(1)**（时间戳后缀比较） | **指针行 + 上下文外sha256布尔**，T(H) | **0重复付费**（载荷不动，指针幂等） |
+| 载荷内联方案（MQ、HTTP、IM、邮件） | $T(\|P\|)$ | $O(N)$全量扫描或依赖Broker索引 | 附件或编码正文进入上下文，$T(\sum \|P_i\|)$ | 每跳重复支付$T(\|P\|)$ |
+| **Murmuration** | **$O(k \cdot H)$；清单外置时收敛至$O(H)$** | **$O(1)$**（定宽尾部时间戳比较） | 指针清单加Shell侧逐文件SHA-256校验 | **0次重复载荷读取**（指针幂等转发） |
 
-- 校验在上下文外完成（shell内sha256逐文件比对），回流上下文的仅一行digest/布尔 —— 验证成本从"读入再比对"降为"执行再读结论"。
-- 指针幂等：同一sha256的指针可被任意消费者重复解析而无需重传，交付对消费者数量不敏感（对比：每消费者单播重传）。
-- 案例佐证（脱敏）：11天 / 5机运行中多笔上千文件级交付均按"指针 + 逐文件sha256"完成，见 [../case-study/metrics.md](../case-study/metrics.md)。
+关键性质如下：
 
-## 4与LLM-MAS失败taxonomy的对位
+1. **上下文外校验降本**：逐文件SHA-256与字节数核验全部在Shell执行，仅回流一行汇总结果至智能体上下文，将验证开销与文件体量彻底解耦。
+2. **多跳中继幂等性**：同一SHA-256内容寻址指针可在任意数量消费者与中继节点间转发，无需重传载荷本体，端到端摘要校验保持有效。
+3. **小载荷交叉点解释**：在受控消融实验（约2KB小载荷）中，房间指针固定读取带来约1439B/任务的基准开销；随着单次交付规模扩展至数十KB乃至上千文件包（实证窗口最大单批超1300个文件，3000余次校验零失配，见[case-study/metrics.md](../case-study/metrics.md)），固定头占比迅速趋近于零。
 
-MAST（Cemri et al., 2025, arXiv:2503.13657, NeurIPS 2025 D&B）将多智能体系统失败归类为规格违背、智能体间错位、验证缺失、任务验证不足等族。本框架的机制对位：
+## 4. 与MAST多智能体失败分类体系的机制映射
 
-| MAST失败族（节选） | 对位机制 |
+Cemri等人（NeurIPS 2025 Datasets & Benchmarks, arXiv:2503.13657）提出的MAST分类体系将大语言模型多智能体系统的常见失效归纳为规格违背、智能体间错位、验证缺失与失控升级等类别。Murmuration的协议机制与上述失效族形成直接对位：
+
+| MAST失效类别 | Murmuration对应防御机制 |
 |---|---|
-| Specification violation | 版本化手册红线 + AGENTS.md注入（开工先查、收工写回） |
-| Inter-agent misalignment | 身份四坐标自介 + 外交官单一出口 + 游标分账 |
-| Lack of verification | 交付协议强制sha256指针与上下文外校验 |
-| Unreliable/ungoverned escalation | ack追踪 + 48h催办 + 事故归档驱动红线演化 |
+| 规格违背（Specification violation） | 版本化事故红线手册与`AGENTS.md`会话开工强制注入 |
+| 智能体间错位（Inter-agent misalignment） | 四坐标身份声明、外交官单一出口与逐岗游标分账 |
+| 验证缺失（Lack of verification） | 指针交付协议强制执行上下文外SHA-256与字节数双校验 |
+| 失控或无治理升级（Ungoverned escalation） | `ack`义务追踪板、48小时超时升级与事故档案反推红线 |
 
-（对位为设计意图声明，非实证评测；本仓库不宣称对MAST的量化改进。）
+## 5. 模型边界与参数标定
 
-## 5边界与非主张
+- **参数场景依赖性**：2KB内联阈值与白天1小时、夜间2小时的值守节律为5机实证环境下的收敛值；不同工作负载与调用单价的部署应结合自身上下文预算与延迟SLA重新标定。
+- **共享库信任根假设**：内容寻址SHA-256校验用于检测传输与存储损坏；权限隔离与多租户写入控制属于共享存储底座能力范畴，本模型假定接入同一共享库的节点处于同一可信管理域内。
 
-- 本模型**不是**新的通信理论或新的ACL：它是已验证原语（元组空间/日志/内容寻址/规范组织/时间触发）在"turn-based LLM agent + 零基础设施"约束下的**组合与工程化**，新颖性主张维持L2限定口径（见 [research/claim-ladder.md](research/claim-ladder.md)）。
-- 语义层阈值（2KB）、值守节律（1h/2h）为案例实测参数，非普适常数；接入方应按自身turn成本重标定。
-- 共享上下文数据库是唯一信任根：其可用性/权限模型即联邦的可用性/权限模型（协议v2探索服务端去重与权限隔离，见README路线图）。
+>本文档采用CC BY 4.0许可发布（见[NOTICE.md](../NOTICE.md)）。

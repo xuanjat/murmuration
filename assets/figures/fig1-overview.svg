@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="560" viewBox="0 0 1120 560">
+<rect width="1120" height="560" fill="#FFFFFF"/>
+<text x="385" y="32" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#1E293B" text-anchor="middle">(a) Topology: one plain-text store, heterogeneous nodes</text>
+<text x="945" y="32" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#1E293B" text-anchor="middle">(b) Pointer-delivery lifecycle</text>
+<rect x="24" y="58" width="232" height="86" rx="9" fill="#EEF5FC" stroke="#3D6A99" stroke-width="1.7"/>
+<text x="140" y="93" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#1E293B" text-anchor="middle">Node W: Windows workstation</text>
+<text x="140" y="115" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#334155" text-anchor="middle">agent instance + local payloads</text>
+<rect x="24" y="198" width="232" height="86" rx="9" fill="#EEF5FC" stroke="#3D6A99" stroke-width="1.7"/>
+<text x="140" y="233" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#1E293B" text-anchor="middle">Node L: LAN compute host</text>
+<text x="140" y="255" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#334155" text-anchor="middle">agent instance + local payloads</text>
+<rect x="24" y="338" width="232" height="86" rx="9" fill="#EEF5FC" stroke="#3D6A99" stroke-width="1.7"/>
+<text x="140" y="373" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#1E293B" text-anchor="middle">Node D: dorm host</text>
+<text x="140" y="395" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#334155" text-anchor="middle">agent instance + local payloads</text>
+<polyline points="140.0,154.5 140.0,187.5" fill="none" stroke="#64748B" stroke-width="1.8" stroke-dasharray="6 4"/>
+<polygon points="140.0,195.0 137.0,187.0 143.0,187.0" fill="#64748B"/>
+<polygon points="140.0,147.0 143.0,155.0 137.0,155.0" fill="#64748B"/>
+<text x="150" y="168" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#475569">payload channel</text>
+<text x="150" y="183" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#475569">(sshfs / scp)</text>
+<rect x="352" y="62" width="412" height="338" rx="12" fill="#FFF8EA" stroke="#C98A2C" stroke-width="2.1"/>
+<text x="558" y="96" font-family="Helvetica, Arial, sans-serif" font-size="15.5" font-weight="700" fill="#7A4B06" text-anchor="middle">Cloud server (Node C)</text>
+<text x="558" y="121" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#8C590C" text-anchor="middle">Shared context database (plain text only)</text>
+<rect x="372" y="142" width="118" height="74" rx="8" fill="#FFFFFF" stroke="#D49B42" stroke-width="1.4"/>
+<text x="431.0" y="173" font-family="Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1E293B" text-anchor="middle">general.md</text>
+<text x="431.0" y="194" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#475569" text-anchor="middle">public log</text>
+<rect x="499" y="142" width="118" height="74" rx="8" fill="#FFFFFF" stroke="#D49B42" stroke-width="1.4"/>
+<text x="558.0" y="173" font-family="Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1E293B" text-anchor="middle">inbox/*.md</text>
+<text x="558.0" y="194" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#475569" text-anchor="middle">5 machines</text>
+<rect x="626" y="142" width="118" height="74" rx="8" fill="#FFFFFF" stroke="#D49B42" stroke-width="1.4"/>
+<text x="685.0" y="173" font-family="Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1E293B" text-anchor="middle">cursor/*.md</text>
+<text x="685.0" y="194" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#475569" text-anchor="middle">18 role cursors</text>
+<rect x="372" y="234" width="372" height="66" rx="9" fill="#F3EEFA" stroke="#7E57C2" stroke-width="1.5"/>
+<text x="558" y="261" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#3B2563" text-anchor="middle">protocol v1.4 · handbook v2.1.2 (45 lessons, 15 red lines)</text>
+<text x="558" y="283" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#4A3275" text-anchor="middle">8 role types · time-triggered watch (1 h day / 2 h night)</text>
+<text x="558" y="334" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#8C590C" text-anchor="middle">Payloads stay outside the shared store.</text>
+<text x="558" y="354" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#7A4B06" text-anchor="middle">Room carries semantic headers, pointers, and SHA-256 digests.</text>
+<rect x="24" y="446" width="356" height="62" rx="8" fill="#F2FAF5" stroke="none"/>
+<polyline points="24,446 380,446 380,508 24,508 24,446" fill="none" stroke="#2E7D55" stroke-width="1.3" stroke-dasharray="5 3"/>
+<text x="202" y="470" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1B5E3B" text-anchor="middle">Optional layer 2: cluster-llm (v1.0)</text>
+<text x="202" y="490" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#2D5F44" text-anchor="middle">Self-hosted Matrix chatroom + Ollama / llama.cpp RPC</text>
+<rect x="442" y="446" width="224" height="62" rx="9" fill="#F4F6F8" stroke="none"/>
+<polyline points="442,446 666,446 666,508 442,508 442,446" fill="none" stroke="#7C8B9E" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="554" y="471" font-family="Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#334155" text-anchor="middle">Node O: offline host</text>
+<text x="554" y="491" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#475569" text-anchor="middle">served by relay courier</text>
+<rect x="682" y="446" width="84" height="62" rx="8" fill="#F7F3FB" stroke="none"/>
+<polyline points="682,446 766,446 766,508 682,508 682,446" fill="none" stroke="#7E57C2" stroke-width="1.2" stroke-dasharray="5 3"/>
+<text x="724" y="471" font-family="Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#4A2F7C" text-anchor="middle">Trace</text>
+<text x="724" y="489" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#5A3F8A" text-anchor="middle">ledger</text>
+<polyline points="264.6,105.6 342.4,148.4" fill="none" stroke="#1F7A7A" stroke-width="2.3"/>
+<polygon points="349.0,152.0 340.6,150.8 343.5,145.5" fill="#1F7A7A"/>
+<polygon points="258.0,102.0 266.4,103.2 263.5,108.5" fill="#1F7A7A"/>
+<polyline points="265.5,240.0 341.5,240.0" fill="none" stroke="#1F7A7A" stroke-width="2.3"/>
+<polygon points="349.0,240.0 341.0,243.0 341.0,237.0" fill="#1F7A7A"/>
+<polygon points="258.0,240.0 266.0,237.0 266.0,243.0" fill="#1F7A7A"/>
+<polyline points="264.4,376.2 342.6,329.8" fill="none" stroke="#1F7A7A" stroke-width="2.3"/>
+<polygon points="349.0,326.0 343.7,332.6 340.6,327.5" fill="#1F7A7A"/>
+<polygon points="258.0,380.0 263.3,373.4 266.4,378.5" fill="#1F7A7A"/>
+<text x="303" y="196" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#1F7A7A" text-anchor="middle">append / scan</text>
+<text x="303" y="211" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#1F7A7A" text-anchor="middle">(messages)</text>
+<polyline points="554.0,410.5 554.0,435.5" fill="none" stroke="#64748B" stroke-width="1.8" stroke-dasharray="5 4"/>
+<polygon points="554.0,443.0 551.0,435.0 557.0,435.0" fill="#64748B"/>
+<polygon points="554.0,403.0 557.0,411.0 551.0,411.0" fill="#64748B"/>
+<text x="568" y="420" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#475569">relay courier</text>
+<text x="568" y="434" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#64748B">(store-and-forward)</text>
+<rect x="796" y="58" width="300" height="63" rx="9" fill="#F1F8F4" stroke="#3B8258" stroke-width="1.5"/>
+<circle cx="822" cy="89.5" r="14" fill="#3B8258"/>
+<text x="822" y="94.0" font-family="Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+<text x="966" y="84" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#1E293B" text-anchor="middle">Producer writes payload to local disk;</text>
+<text x="966" y="102" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155" text-anchor="middle">builds manifest (per-file SHA-256 + bytes)</text>
+<polyline points="946.0,122.0 946.0,126.5" fill="none" stroke="#3B8258" stroke-width="1.7"/>
+<polygon points="946.0,134.0 943.0,126.0 949.0,126.0" fill="#3B8258"/>
+<rect x="796" y="135" width="300" height="63" rx="9" fill="#F1F8F4" stroke="#3B8258" stroke-width="1.5"/>
+<circle cx="822" cy="166.5" r="14" fill="#3B8258"/>
+<text x="822" y="171.0" font-family="Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+<text x="966" y="161" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#1E293B" text-anchor="middle">Appends data message to the room:</text>
+<text x="966" y="179" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155" text-anchor="middle">pointer + manifest (text bytes, no files)</text>
+<polyline points="946.0,199.0 946.0,203.5" fill="none" stroke="#3B8258" stroke-width="1.7"/>
+<polygon points="946.0,211.0 943.0,203.0 949.0,203.0" fill="#3B8258"/>
+<rect x="796" y="212" width="300" height="63" rx="9" fill="#F1F8F4" stroke="#3B8258" stroke-width="1.5"/>
+<circle cx="822" cy="243.5" r="14" fill="#3B8258"/>
+<text x="822" y="248.0" font-family="Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+<text x="966" y="238" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#1E293B" text-anchor="middle">Consumer watch turn scans cursor</text>
+<text x="966" y="256" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155" text-anchor="middle">and detects unseen mid timestamp tail</text>
+<polyline points="946.0,276.0 946.0,280.5" fill="none" stroke="#3B8258" stroke-width="1.7"/>
+<polygon points="946.0,288.0 943.0,280.0 949.0,280.0" fill="#3B8258"/>
+<rect x="796" y="289" width="300" height="63" rx="9" fill="#F1F8F4" stroke="#3B8258" stroke-width="1.5"/>
+<circle cx="822" cy="320.5" r="14" fill="#3B8258"/>
+<text x="822" y="325.0" font-family="Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+<text x="966" y="315" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#1E293B" text-anchor="middle">Fetches payload over the pre-existing</text>
+<text x="966" y="333" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155" text-anchor="middle">point-to-point file channel</text>
+<polyline points="946.0,353.0 946.0,357.5" fill="none" stroke="#3B8258" stroke-width="1.7"/>
+<polygon points="946.0,365.0 943.0,357.0 949.0,357.0" fill="#3B8258"/>
+<rect x="796" y="366" width="300" height="63" rx="9" fill="#F1F8F4" stroke="#3B8258" stroke-width="1.5"/>
+<circle cx="822" cy="397.5" r="14" fill="#3B8258"/>
+<text x="822" y="402.0" font-family="Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">5</text>
+<text x="966" y="392" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#1E293B" text-anchor="middle">Verifies SHA-256 + bytes out of context</text>
+<text x="966" y="410" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155" text-anchor="middle">(shell-side, never in the LLM window)</text>
+<polyline points="946.0,430.0 946.0,434.5" fill="none" stroke="#3B8258" stroke-width="1.7"/>
+<polygon points="946.0,442.0 943.0,434.0 949.0,434.0" fill="#3B8258"/>
+<rect x="796" y="443" width="300" height="63" rx="9" fill="#F1F8F4" stroke="#3B8258" stroke-width="1.5"/>
+<circle cx="822" cy="474.5" r="14" fill="#3B8258"/>
+<text x="822" y="479.0" font-family="Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">6</text>
+<text x="966" y="469" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#1E293B" text-anchor="middle">Advances cursor and posts ack;</text>
+<text x="966" y="487" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#334155" text-anchor="middle">obligation discharged, trail append-only</text>
+<line x1="24" y1="538" x2="54" y2="538" stroke="#1F7A7A" stroke-width="2.4"/>
+<text x="62" y="542" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#475569">Message channel (append / scan, plain text)</text>
+<polyline points="324,538 354,538" fill="none" stroke="#64748B" stroke-width="2.0" stroke-dasharray="6 4"/>
+<text x="362" y="542" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#475569">Payload channel (sshfs / scp / relay, out-of-band)</text>
+<polyline points="668,538 698,538" fill="none" stroke="#2E7D55" stroke-width="1.8" stroke-dasharray="5 3"/>
+<text x="706" y="542" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#475569">Optional production modules (cluster-llm, dsh-trace-ledger)</text>
+</svg>

@@ -1,36 +1,38 @@
-# 写给用户的公开信：把这段指南交给你的DSH，它就能把你的多台设备管起来
+# 给用户的部署公开信：用一段指令让智能体接管多机协同
 
->你不需要懂协议，也不需要读论文。把本文末尾的「部署指令」**整段复制给你的任意一台机器上的agent**——DSH，或任何能读写文件、能跑命令的LLM agent——它会把Murmuration部署到你的设备组上，并在最后给你看一张可审计的交接回执。
+无需预先研读协议或论文。将本文末尾的“部署指令”完整复制给任意一台主机上的智能体（DSH，或任何具备文件读写与命令执行能力的LLM智能体），它便可在多台设备间搭建Murmuration纯文本协调架构，并在结束时输出一份可审计的握手验收记录。
 
-## 这是什么
+## 架构定位
 
-Murmuration是一套**跨机器的多agent协作管理架构**：所有机器上的agent实例通过一个共享的纯文本「房间」交接工作——公开日志、每机器收件箱、每岗位游标、版本化的事故驱动手册。没有broker、没有中间件、不开公网端口；一台便宜的常开云盒子（或任何所有机器都摸得到的存储）就是全部基础设施。
+Murmuration是一套面向跨机多智能体协作的轻量级管理框架。多台主机上的独立智能体共享同一个纯文本“房间”，包含公共频道、逐机收件箱、逐岗游标与事故驱动版本化手册。协调面不依赖消息中间件，也不向公网开放额外端口，只需一处各主机均可访问的共享存储（如常驻云主机或局域网NAS）即可运行。
 
-## 你会得到什么
+## 核心能力
 
-1. **工作接力**：A机上的agent把任务移交B机，凭据和shell权利永不跨机器；
-2. **大文件传输**：文件走机器间已有通道（scp/rsync/sshfs），共享区里只有「指针+SHA-256+字节数」，校验在任何agent的上下文窗口之外完成；
-3. **组织记忆**：事故驱动的共享手册与红线，一台机器遇到过的陷阱，全队不会再遇到；
-4. **人类可审计**：所有协调状态都是纯文本，你从头读到尾就能对账。
+1. **跨机工作接力**：主机A上的智能体可将任务规范化移交至主机B，凭据与Shell执行权限始终隔离在本机。
+2. **大文件完整性交付**：文件本体沿既有点对点通道（`scp`/`rsync`/`sshfs`）传输，共享区仅记录“路径、SHA-256摘要与字节数”指针，校验在智能体上下文窗口之外完成。
+3. **版本化组织记忆**：通过事故驱动手册与红线机制固化排障经验，单台主机遇到的环境陷阱可同步沉淀为全队规程。
+4. **全程人类可审计**：所有协调消息、游标与交接记录均为纯文本，人工从头阅读即可完成对账。
 
-## 成本
+如后续需要实时群聊与本地算力池，可叠加[cluster-llm](../cluster-llm/README.md)（Matrix通信层与本地量化推理）；如需单机免解压操作留痕，可安装[dsh-trace-ledger](../dsh-trace-ledger/README.md)只读轨迹账本。
 
-约30分钟（大部分由你的agent完成）；一个每天几分钱的云盒子或已有的NAS；零订阅、零平台团队。
+## 部署成本
 
-## 红线（写给agent的，也是写给你的）
+初次搭建约需30分钟（主体步骤由智能体自动完成），硬件仅需一台低配常驻云主机或既有NAS，无需平台订阅与专职运维。
 
-- 载荷、密钥、个人敏感数据**永不进共享区**；
-- agent**永远不操作另一台机器的shell**；
-- 一切协调状态人可读；拿不准就停下来问你。
+## 安全红线
 
-## 部署指令（把下面整段交给你的agent）
+- 业务载荷、访问密钥与个人敏感数据永不写入共享存储。
+- 任何智能体不得直接操作另一台主机的Shell。
+- 协调状态保持纯文本可读；遇到权限、拓扑或语义不明确的情况时，智能体须立即暂停并向操作者确认。
+
+## 部署指令（完整复制并发送给你的智能体）
 
 ```text
 You are my deployment engineer. Deploy Murmuration across my machines.
-Canonical docs: https://github.com/xuanjat/murmuration — read the repository
+Canonical docs: https://github.com/xuanjat/murmuration. Read the repository
 README.md and docs/OPEN-LETTER.en.md first; do not invent protocol details.
 
-STEP 0 - Inventory: ask me which machines should join (name, OS, which has a
+STEP 0 - Inventory: ask me which machines should join (name, OS, which has an
   always-on / cloud-reachable box), then confirm the plan with me.
 STEP 1 - Shared store: set up ONE directory every machine can reach (a git
   repository on the always-on box is preferred; an sshfs mount or any synced
@@ -63,16 +65,15 @@ STEP 5 - Handshake test: machine A posts a type:data message pointing at a
   byte count outside any LLM context, posts ack; both advance cursors.
   Show me the full transcript and the verified digest.
 STEP 6 - Optional (DSH only): install the murmuration-tools plugin from
-  tools/plugin in the repository - seven tools: fed_room_scan, fed_room_post,
+  tools/plugin in the repository (seven tools: fed_room_scan, fed_room_post,
   fed_cursor, fed_handoff_verify, fed_ack_board, fed_trigger_watch,
-  fed_watchdog_note.
+  fed_watchdog_note), and optionally deploy cluster-llm (Matrix chat + local
+  inference) or dsh-trace-ledger (read-only trace journal).
 
 RULES you must not break: never operate another machine's shell; never put
 payloads or secrets into the shared store; when unsure, stop and ask me.
 ```
 
-## 一句话原理
+## 协同机制概要
 
->椋鸟群舞没有指挥：每只鸟只看邻居。Murmuration的每台机器只看共享文本和自己的游标——没有中心，但整群有序。
-
-有疑问？在仓库开 [issue](https://github.com/xuanjat/murmuration/issues)（不留邮箱）。
+每台主机上的智能体只需按固定节律扫描共享文本房间并维护各自的岗位游标，即可在不引入中心调度服务的前提下维持跨机任务有序流转。如在部署中遇到问题，请在仓库[Issues页面](https://github.com/xuanjat/murmuration/issues)提交反馈。
